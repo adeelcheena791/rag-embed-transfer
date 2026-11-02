@@ -153,3 +153,8 @@ v0.6 adds the results of the registered Phase 3 session (S5-NQ, run 17 October 2
   2026 (ECIR 2026, DOI 10.1007/978-3-032-21289-4_38; arXiv record), Banerjee et al. 2026 (arXiv abstract page),
   Qwen3 and Gemma 3 technical reports (arXiv records), Ollama (software, version recorded by the run).
 - Independent check of Phase 4 (independent_check_v07.py): 0 mismatches.
+
+## v0.7.1 (2 November 2026) — figures, tables and placement
+- New system figure (fig17_system) for all four phases; phases figure colour key; legend fixes in figures 14 and 15.
+- New related-work comparison table (Table 1); predictions summary table in the main paper, full table moved to the
+  supplement (S11). No number changed; checks: 0 mismatches (153 macros), independent check 0 mismatches, no hard failures.

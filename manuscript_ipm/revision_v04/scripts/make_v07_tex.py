@@ -73,7 +73,71 @@ def predictions_table():
                         "\\caption{Registered predictions and the pre-specified scaling question: whether each stated criterion was met.}")
     body = body.replace("\\begin{tabular}{lllp{0.55\\linewidth}}", "\\begin{tabular}{lp{0.26\\linewidth}lp{0.44\\linewidth}}")
     body = body.replace("\\centering\n\\small", "\\centering\n\\footnotesize")
+    body = body.replace("\\begin{table*}[t]", "\\begin{table*}[htbp]")
     (TEX7 / "tables/tab_predictions.tex").write_text(body)
+    predictions_summary(body)
+
+
+STATEMENT = {
+    "P1": ("2", r"Every reportable dense-encoder $T(R)$ has an upper bound below 1"),
+    "P2": ("2", r"bge-large and Qwen3-Emb-0.6B give no Holm-significant EM gain over e5-base-v2"),
+    "P3": ("2", r"The nDCG@10 order of four retrievers holds on the full NQ corpus"),
+    "P4": ("2", r"EM at $k=1$ is lower than at $k=5$"),
+    "P5": ("2", r"Gold plus four hard negatives gives lower EM than gold plus four random passages"),
+    "P6": ("2", r"The position of the gold passage changes EM"),
+    "P7": ("3", r"On full-corpus retrieval, every dense-encoder $T(R)$ has an upper bound below 1"),
+    "P8": ("3", r"The full-corpus $T$ of e5-base-v2 lies inside its sub-corpus interval"),
+    "P9": ("4", r"Every NQ dense-encoder $T(R)$ has an upper bound below 1 (Qwen3 1.7--8B)"),
+    "P9-G": ("4", r"As P9, for Gemma~3 1B and 4B"),
+    "P10": ("4", r"Every HotpotQA $T(R)$ with Both@5 has an upper bound below 1 (Qwen3 1.7--8B)"),
+    "P11": ("4", r"Closed-book EM of Qwen3-8B exceeds that of Qwen3-1.7B"),
+    "Q4": ("4", r"Does $\bar T$ change from Qwen3-1.7B to Qwen3-8B? (two-sided)"),
+    "Q4-G": ("4", r"Does $\bar T$ change from Gemma~3 1B to 4B? (two-sided)"),
+}
+
+
+def predictions_summary(full):
+    """One row per prediction, verdicts counted from the rows of the full table (Supplementary)."""
+    import re as _re
+    groups = {}
+    for line in full.splitlines():
+        m = _re.match(r"^(P\d+(?:-G)?|Q4(?:-G)?)(?:\\textsuperscript\{\\S\})? & (.+?) & (.+?) & ", line)
+        if m:
+            groups.setdefault(m.group(1), []).append((m.group(2), m.group(3)))
+    rows = []
+    for key, (phase, stmt) in STATEMENT.items():
+        g = groups[key]
+        if key.startswith("Q4"):
+            out = "; ".join(f"{sc.split(',')[0] if 'Both' not in sc else 'Both@5'}: {v}" for sc, v in g)
+        else:
+            bad = [sc for sc, v in g if "not met" in v]
+            n = len(g)
+            if not bad:
+                out = "met" if n == 1 else ("met in both scopes" if n == 2 else f"met in all {n} scopes")
+            elif len(bad) == n:
+                out = r"\textbf{not met}" if n == 1 else rf"\textbf{{not met}} in all {n} scopes"
+            else:
+                clean = [_re.sub(r"\$\^\\dagger\$", "", b) for b in bad]
+                out = rf"met in {n - len(bad)} of {n}; \textbf{{not met}}: {'; '.join(clean)}"
+        rows.append(f"{key} & {phase} & {stmt} & {out} \\\\")
+        if key in ("P6", "P8"):
+            rows.append(r"\midrule")
+    body = r"""\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Registered predictions and the pre-specified scaling question, one row per prediction. Phase: the phase whose design document registered it. Supplementary Table~\ref{S-tab:predictions} gives every scope with its evidence.}
+\label{tab:predsum}
+\begin{tabular}{lcL{0.47\linewidth}L{0.33\linewidth}}
+\toprule
+ID & Phase & Prediction & Outcome \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Q4 and Q4-G are two-sided questions without a predicted direction; ``rises'' means that the 95\% interval of the paired difference of $\bar T$ excludes 0 with a positive estimate. P1, P2 and P4 in the Phase~1 Qwen2.5--NQ cell are not confirmatory (Section~\ref{sec:prereg}).}
+\end{table*}
+"""
+    (TEX7 / "tables/tab_pred_summary.tex").write_text(body)
 
 
 def main():

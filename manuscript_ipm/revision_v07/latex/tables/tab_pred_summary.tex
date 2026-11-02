@@ -1,0 +1,29 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Registered predictions and the pre-specified scaling question, one row per prediction. Phase: the phase whose design document registered it. Supplementary Table~\ref{S-tab:predictions} gives every scope with its evidence.}
+\label{tab:predsum}
+\begin{tabular}{lcL{0.47\linewidth}L{0.33\linewidth}}
+\toprule
+ID & Phase & Prediction & Outcome \\
+\midrule
+P1 & 2 & Every reportable dense-encoder $T(R)$ has an upper bound below 1 & met in 3 of 4; \textbf{not met}: HotpotQA, Llama \\
+P2 & 2 & bge-large and Qwen3-Emb-0.6B give no Holm-significant EM gain over e5-base-v2 & met in 2 of 4; \textbf{not met}: HotpotQA, Qwen; HotpotQA, Llama \\
+P3 & 2 & The nDCG@10 order of four retrievers holds on the full NQ corpus & met \\
+P4 & 2 & EM at $k=1$ is lower than at $k=5$ & met \\
+P5 & 2 & Gold plus four hard negatives gives lower EM than gold plus four random passages & met \\
+P6 & 2 & The position of the gold passage changes EM & \textbf{not met} \\
+\midrule
+P7 & 3 & On full-corpus retrieval, every dense-encoder $T(R)$ has an upper bound below 1 & met in both scopes \\
+P8 & 3 & The full-corpus $T$ of e5-base-v2 lies inside its sub-corpus interval & met in both scopes \\
+\midrule
+P9 & 4 & Every NQ dense-encoder $T(R)$ has an upper bound below 1 (Qwen3 1.7--8B) & met in all 3 scopes \\
+P9-G & 4 & As P9, for Gemma~3 1B and 4B & met in both scopes \\
+P10 & 4 & Every HotpotQA $T(R)$ with Both@5 has an upper bound below 1 (Qwen3 1.7--8B) & met in all 3 scopes \\
+P11 & 4 & Closed-book EM of Qwen3-8B exceeds that of Qwen3-1.7B & met in both scopes \\
+Q4 & 4 & Does $\bar T$ change from Qwen3-1.7B to Qwen3-8B? (two-sided) & NQ: no change detected; HotpotQA: rises; Both@5: rises \\
+Q4-G & 4 & Does $\bar T$ change from Gemma~3 1B to 4B? (two-sided) & NQ: no change detected; HotpotQA: rises; Both@5: rises \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Q4 and Q4-G are two-sided questions without a predicted direction; ``rises'' means that the 95\% interval of the paired difference of $\bar T$ excludes 0 with a positive estimate. P1, P2 and P4 in the Phase~1 Qwen2.5--NQ cell are not confirmatory (Section~\ref{sec:prereg}).}
+\end{table*}

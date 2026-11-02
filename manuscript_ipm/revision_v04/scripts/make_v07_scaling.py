@@ -283,8 +283,9 @@ def fig_scaling():
                Line2D([], [], color=FAM_COL["gemma3"], marker="o", lw=1.2, ms=4.5, label="Gemma 3"),
                Line2D([], [], color=M.INK2, marker="o", mfc="white", lw=0, ms=4.5,
                       label="1,000 queries, or mostly sentence answers (0.6B)"),
-               Line2D([], [], color=M.INK3, marker="s", mfc="none", lw=0, ms=3.8, label="Phases 1–3 readers (vLLM)")]
-    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.03), handletextpad=0.3, columnspacing=1.2)
+               Line2D([], [], color=M.INK3, marker="s", mfc="none", lw=0, ms=3.8, label="Qwen2.5-7B (vLLM)"),
+               Line2D([], [], color=M.INK3, marker="D", mfc="none", lw=0, ms=3.4, label="Llama-3.1-8B (vLLM)")]
+    fig.legend(handles=handles, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.03), handletextpad=0.3, columnspacing=1.2)
     fig.tight_layout(rect=(0, 0.08, 1, 1), w_pad=1.0)
     save(fig, "fig14_reader_scaling")
 
@@ -311,8 +312,8 @@ def fig_conditional():
         M.ygrid(ax)
     axes[0].set_ylabel("Exact match")
     axes[0].set_ylim(0, 0.65)
-    handles = [Line2D([], [], color=FAM_COL["qwen3"], lw=1.2, label="Qwen3"),
-               Line2D([], [], color=FAM_COL["gemma3"], lw=1.2, label="Gemma 3"),
+    handles = [Line2D([], [], color=FAM_COL["qwen3"], lw=4, label="Qwen3"),
+               Line2D([], [], color=FAM_COL["gemma3"], lw=4, label="Gemma 3"),
                Line2D([], [], color=M.INK2, marker="o", lw=1.2, ms=3.8, label="EM given a hit (e5-base-v2)"),
                Line2D([], [], color=M.INK2, marker="o", mfc="white", ls="--", lw=1.2, ms=3.8, label="EM given a miss"),
                Line2D([], [], color=M.INK2, ls=":", lw=1.0, label="closed book")]
@@ -344,9 +345,42 @@ def fig_phases():
             M._box(ax, x, y, w, 1.3, tx, fc=c, fs=6.4)
             if i:
                 M._arrow(ax, x - 0.22, y + 0.65, x, y + 0.65)
-    ax.text(12.35, 2.75, "one analysis script per phase\n→ all tables and figures", ha="right", fontsize=6.3, color=M.INK2,
-            style="italic")
+    for i, (c, t) in enumerate((("#ffffff", "design document"), ("#e9f1fb", "retrieval runs"),
+                                ("#fdeee5", "reader runs"), ("#f2f2f2", "checks and audits"))):
+        y0 = 3.05 - i * 0.42
+        ax.add_patch(plt.Rectangle((10.2, y0), 0.32, 0.26, fc=c, ec=M.INK3, lw=0.7))
+        ax.text(10.62, y0 + 0.13, t, va="center", fontsize=6.4, color=M.INK2)
     save(fig, "fig16_phases")
+
+
+def fig_system():
+    """System under test for all four phases (query counts read from the analysis files)."""
+    nq = S["cells"]["qwen_nq"]["n_queries"]
+    hp = S["cells"]["qwen_hp"]["n_queries"]
+    fig, ax = plt.subplots(figsize=(M.DOUBLE, 2.85))
+    ax.set_xlim(-0.15, 13.3), ax.set_ylim(-0.2, 4.95), ax.axis("off")
+    fs = 6.3
+    M._box(ax, 0.0, 1.7, 1.9, 1.3, f"Question\nNQ ({nq:,})\nHotpotQA\n({hp:,})", fs=fs)
+    M._box(ax, 2.25, 2.75, 2.85, 1.25, "Retriever (1 of 7)\nBM25 or dense\nencoder, exact search", fc="#e9f1fb", fs=fs)
+    M._box(ax, 2.25, 0.0, 2.85, 1.45, "Corpus per dataset\n300,000-passage\nsub-corpus\n(full NQ in Phase 3)", fs=fs)
+    M._box(ax, 5.45, 1.7, 1.85, 1.3, "Top-$k$ passages\n$k$ = 5\n(stored ids)", fs=fs)
+    M._box(ax, 5.45, 0.0, 1.85, 1.2, "Reference\ninputs: closed\nbook, gold only", fc="#f2f2f2", fs=fs)
+    M._box(ax, 7.65, 2.5, 3.1, 1.35, "Phases 1–3 readers\nQwen2.5-7B,\nLlama-3.1-8B (vLLM)", fc="#fdeee5", fs=fs)
+    M._box(ax, 7.65, 0.95, 3.1, 1.35, "Phase 4 readers\nQwen3 0.6–14B,\nGemma 3 1–12B (Ollama)", fc="#fdeee5", fs=fs)
+    ax.text(9.2, 0.7, "greedy decoding,\nshort-answer prompt", ha="center", va="top", fontsize=6.0, color=M.INK2)
+    M._box(ax, 11.1, 1.7, 2.1, 1.3, "EM, F1, AC\nagainst\nreference answers", fc="#eaf6ef", fs=fs)
+    M._arrow(ax, 1.9, 2.6, 2.25, 3.2)
+    M._arrow(ax, 3.67, 1.45, 3.67, 2.75)
+    M._arrow(ax, 5.1, 3.2, 5.7, 3.0)
+    M._arrow(ax, 7.3, 2.65, 7.65, 3.0)
+    M._arrow(ax, 7.3, 2.05, 7.65, 1.7)
+    M._arrow(ax, 7.3, 0.6, 7.62, 2.4)
+    M._arrow(ax, 10.75, 3.1, 11.1, 2.65)
+    M._arrow(ax, 10.75, 1.6, 11.1, 2.05)
+    ax.text(3.67, 4.25, "Phases 1–3: retriever varies, reader fixed\ncost measured here (throughput, latency, index, memory)",
+            ha="center", fontsize=6.2, color=M.INK2, style="italic")
+    ax.text(9.2, 4.25, "Phase 4: passages fixed, reader varies", ha="center", fontsize=6.2, color=M.INK2, style="italic")
+    save(fig, "fig17_system")
 
 
 def main():
@@ -358,6 +392,7 @@ def main():
     fig_scaling()
     fig_conditional()
     fig_phases()
+    fig_system()
 
 
 if __name__ == "__main__":

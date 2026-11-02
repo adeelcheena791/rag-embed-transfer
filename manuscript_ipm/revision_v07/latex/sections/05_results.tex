@@ -41,7 +41,7 @@ The decomposition of Eq.~\ref{eq:decomp} explains the difference between the dat
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/fig15_hit_miss_scaling.pdf}
-\caption{Exact match of e5-base-v2 on questions with a Hit@5 hit (solid) and with a miss (dashed), and closed-book EM (dotted), against reader size. Qwen3-14B and Gemma~3 12B: first 1,000 queries.}
+\caption{Exact match of e5-base-v2 on questions with a Hit@5 hit (solid) and with a miss (dashed), and closed-book EM (dotted), against reader size. Qwen3-14B and Gemma~3 12B: leading 1,000 queries. Qwen3-0.6B mostly answered in sentences, so its EM is near zero in every condition.}
 \label{fig:hitmiss}
 \end{figure}
 
@@ -76,6 +76,6 @@ Throughput on one T4 fell from \ev{E7.tp.R1} passages per second for MiniLM-L6 t
 The context experiments, reported in Supplementary Section~\ref{S-sec:context}, confirm earlier findings. One passage gave lower EM than five for every retriever (P4 met), four top-ranked non-gold passages next to the gold passage lowered EM by \ev{P5.abs} against four random passages (P5 met), and the position of the gold passage among five showed no detectable effect (P6 not met). Reranking raised the EM of BM25 and did not detectably change that of e5-base-v2, and approximate search returned nearly the same top passages as exact search.
 
 \subsection{Summary of the predictions}
-Table~\ref{tab:predictions} lists all registered criteria. Of the eleven predictions, P3--P5 and P7--P11 were met in every scope tested; P1 was not met in one of four cells, P2 in both HotpotQA cells, and P6 not at all. The scaling question Q4 read ``no change detected'' on NQ and ``rises'' on HotpotQA in both reader families.
+Table~\ref{tab:predsum} summarises all registered criteria, and Supplementary Table~\ref{S-tab:predictions} gives every scope with its evidence. Of the eleven predictions, P3--P5 and P7--P11 were met in every scope tested; P1 was not met in one of four cells, P2 in both HotpotQA cells, and P6 not at all. The scaling question Q4 read ``no change detected'' on NQ and ``rises'' on HotpotQA in both reader families.
 
-\input{tables/tab_predictions}
+\input{tables/tab_pred_summary}
