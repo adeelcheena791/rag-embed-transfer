@@ -31,3 +31,21 @@ and must not be described as peer review anywhere.
 | F3 | Editor | MAJOR | PDF used bitmap (Type 3) fonts and lost ligatures in copied text ("dierence", "ve") | Times/Helvetica/Courier Type 1 fonts, glyph-to-Unicode mapping; 0 Type 3 fonts; text extraction checked | FIXED |
 | F4 | Editor | MINOR | Reference titles lower-cased by the style ("llama", "7b"); hyphenated given names split ("tau Yih"); very long first-citation author lists | Titles keep source case; names stored as Last, First; short author-year citations | FIXED |
 | F5 | Full read-through | MINOR | Wording beyond the evidence ("supports", "most of", "will overrate", "cheaper lever", "public record") | Softened to match the evidence; macros for every number | FIXED |
+
+## Internal review of the ESWA v0.7.1 manuscript (2 November 2026)
+Blind review by a separate agent that had not seen the writing (AI review; not human peer review). Recommendation: major revision.
+| ID | Severity | Issue | Resolution |
+|---|---|---|---|
+| MJ1 | major | NQ "flat" concluded from non-significant contrasts; no direct dataset test | Post hoc analysis src/v05/posthoc.py (F1/AC ratios, like-for-like 1,000-query ratios, HotpotQA-NQ difference, slopes); Table 4 added; abstract, highlights, 5.3, 6.1, conclusion reworded: NQ far below 1, no change detected in Qwen3, Gemma 3 rose under lenient metrics and at 12B; dataset difference significant for Qwen3 with Hit@5, not with Both@5 |
+| MJ2 | major | serving stack shifted T(e5) 0.15 -> 0.32 | paired difference reported (+0.17 [-0.01, 0.38]); cross-stack markers removed from Fig. 4; "nine readers" claim limited to within-stack; quantisation caveat in 6.4 and limitations |
+| MJ3 | major | 14B/12B on a different basis | like-for-like values (Suppl. table) and contrasts (Table 4 cols 3-4); Fig. 4 caption |
+| MJ4 | major | causal/bounding language for the decomposition; Gemma CB sentence wrong; n of misses missing | "because"/"bounds" removed; Gemma closed-book corrected; miss counts and Wilson interval reported; 6.4 rewritten |
+| MD1 | moderate | Hit@5 weak on HotpotQA | Both@5 reported with every HotpotQA result; discussion notes the dataset difference depends on it |
+| MD2 | moderate | registered predictions low-risk | stated as consistency checks in 3.7 and 5.7; Q4 the informative test |
+| MD3 | moderate | P1 failures under-reported | text now names three encoders failing P1 in Llama-HotpotQA; Qwen bound 0.996 printed |
+| MD4 | moderate | audit called blinded although labels were editable | disclosed in 3.8 and limitations; "blinded" removed |
+| MD5 | moderate | prompt invites guessing | stated in 6.1 and limitations |
+| MD6 | moderate | RAGGED missing from Table 1 | row added |
+| MN1-MN6 | minor | highlights wording, citation claims (Samuel, Peng), Banerjee/Hitl verification, single-author wording, APA style, captions, labels, footer | fixed; Banerjee verified via arXiv API, Hitl via publisher page (now 60(3-4), 578-596); eswa-apa.bst; arXiv DOIs added |
+| MN7 | minor | anonymised code access for reviewers | open: needs the author (anonymous mirror) |
+Checks after the fixes: 178 macros 0 mismatches; independent check incl. post hoc 0 mismatches; no hard failures; tests pass.

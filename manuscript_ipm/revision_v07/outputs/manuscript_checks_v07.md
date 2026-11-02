@@ -6,26 +6,32 @@
 
 ## Notes
 
-- abstract words (macros expanded): 246 (limit 250)
+- abstract words (macros expanded): 249 (limit 250)
 - keywords: 7 (limit 1-7)
-- highlight 72 chars: On NQ, dense encoders bought 0.16--0.27 EM points per Hit@5 point gained
-- highlight 78 chars: With passages fixed, single-hop transfer stayed low for readers from 1B to 14B
+- highlight 72 chars: On NQ, dense encoders gained 0.16--0.27 EM points per Hit@5 point gained
+- highlight 81 chars: With passages fixed, single-hop transfer stayed far below 1 for readers up to 14B
 - highlight 66 chars: Multi-hop transfer rose with reader size in both Qwen3 and Gemma 3
 - highlight 66 chars: Larger readers answered more NQ questions without the gold passage
-- highlight 81 chars: Encoder throughput differed 27-fold; base-size encoders matched larger ones on NQ
+- highlight 77 chars: Encoder throughput differed 27-fold; larger encoders gave no detected NQ gain
 - cited references: 61 of 83 in references.bib
 - overfull hboxes > 5pt: 1 (max 117pt)
-- numbers typed in prose (design constants etc., review manually): 309
+- numbers typed in prose (design constants etc., review manually): 353
 
 ## Typed numbers (lexical screen)
 
 - 00_abstract.tex: 5
 - 00_abstract.tex: 7
-- 00_abstract.tex: 2.68
 - 00_abstract.tex: 0.6
 - 00_abstract.tex: 3
 - 00_abstract.tex: 1
 - 00_abstract.tex: 1
+- 00_abstract.tex: 12
+- 00_abstract.tex: 8
+- 00_abstract.tex: 3
+- 00_abstract.tex: 1
+- 00_abstract.tex: 4
+- 00_abstract.tex: 3
+- 00_abstract.tex: 12
 - 00_abstract.tex: 5,
 - 00_abstract.tex: 5
 - 00_abstract.tex: 1
@@ -38,6 +44,7 @@
 - 01_introduction.tex: 0.6
 - 01_introduction.tex: 14
 - 01_introduction.tex: 5
+- 01_introduction.tex: 1
 - 02_related.tex: 5
 - 02_related.tex: 7
 - 02_related.tex: 4
@@ -141,6 +148,7 @@
 - 03_method.tex: 2
 - 03_method.tex: 100
 - 03_method.tex: 3
+- 03_method.tex: 100
 - 03_method.tex: 1
 - 03_method.tex: 200
 - 04_setup.tex: 1
@@ -165,8 +173,9 @@
 - 04_setup.tex: 1
 - 04_setup.tex: 500
 - 04_setup.tex: 4
+- 04_setup.tex: 1
 - 04_setup.tex: 4
-- 04_setup.tex: 2
+- 04_setup.tex: 4
 - 04_setup.tex: 1
 - 04_setup.tex: 5
 - 04_setup.tex: 3
@@ -203,10 +212,10 @@
 - 05_results.tex: 1
 - 05_results.tex: 1
 - 05_results.tex: 3
-- 05_results.tex: 1,000
 - 05_results.tex: 3
 - 05_results.tex: 12
-- 05_results.tex: 2
+- 05_results.tex: 1,000
+- 05_results.tex: 1
 - 05_results.tex: 1.7
 - 05_results.tex: 4
 - 05_results.tex: 8
@@ -223,17 +232,33 @@
 - 05_results.tex: 3
 - 05_results.tex: 5
 - 05_results.tex: 1
+- 05_results.tex: 1.7
+- 05_results.tex: 8
+- 05_results.tex: 3,
+- 05_results.tex: 1
+- 05_results.tex: 4
+- 05_results.tex: 1
+- 05_results.tex: 12
+- 05_results.tex: 1,000
+- 05_results.tex: 5
+- 05_results.tex: 3
+- 05_results.tex: 5
+- 05_results.tex: 1
+- 05_results.tex: 5,
 - 05_results.tex: 3
 - 05_results.tex: 1
 - 05_results.tex: 4
 - 05_results.tex: 95
-- 05_results.tex: 1,000
 - 05_results.tex: 3
 - 05_results.tex: 12
-- 05_results.tex: 2
+- 05_results.tex: 1,000
 - 05_results.tex: 1.7
 - 05_results.tex: 1
-- 05_results.tex: 3.
+- 05_results.tex: 14
+- 05_results.tex: 12
+- 05_results.tex: 3
+- 05_results.tex: 1
+- 05_results.tex: 4
 - 05_results.tex: 5
 - 05_results.tex: 3
 - 05_results.tex: 12
@@ -250,10 +275,10 @@
 - 05_results.tex: 5
 - 05_results.tex: 1
 - 05_results.tex: 10
-- 05_results.tex: 4,
-- 05_results.tex: 1
-- 05_results.tex: 14
+- 05_results.tex: 2
+- 05_results.tex: 4
 - 05_results.tex: 3
+- 05_results.tex: 1
 - 05_results.tex: 2
 - 05_results.tex: 300,000
 - 05_results.tex: 2
@@ -263,16 +288,29 @@
 - 05_results.tex: 5,
 - 05_results.tex: 2
 - 05_results.tex: 2
+- 05_results.tex: 1
+- 05_results.tex: 1,
+- 05_results.tex: 5
+- 05_results.tex: 2
+- 05_results.tex: 5
+- 05_results.tex: 1
+- 05_results.tex: 4.
 - 06_discussion.tex: 5
 - 06_discussion.tex: 1
 - 06_discussion.tex: 8
 - 06_discussion.tex: 14
 - 06_discussion.tex: 12
 - 06_discussion.tex: 2
+- 06_discussion.tex: 3
+- 06_discussion.tex: 1
+- 06_discussion.tex: 12
 - 06_discussion.tex: 5
 - 06_discussion.tex: 100
 - 06_discussion.tex: 5
 - 06_discussion.tex: 5,
+- 06_discussion.tex: 5
+- 06_discussion.tex: 5,
+- 06_discussion.tex: 5
 - 06_discussion.tex: 5
 - 06_discussion.tex: 5
 - 06_discussion.tex: 5
@@ -281,6 +319,7 @@
 - 06_discussion.tex: 5
 - 06_discussion.tex: 1
 - 06_discussion.tex: 4
+- 06_discussion.tex: 500
 - 06_discussion.tex: 3
 - 06_discussion.tex: 14
 - 06_discussion.tex: 12
@@ -300,8 +339,11 @@
 - 07_limitations.tex: 14
 - 07_limitations.tex: 12
 - 07_limitations.tex: 1,000
+- 07_limitations.tex: 500
+- 07_limitations.tex: 1
 - 07_limitations.tex: 100
 - 07_limitations.tex: 5
+- 07_limitations.tex: 1
 - 07_limitations.tex: 3
 - 07_limitations.tex: 4
 - 085_ethics.tex: 17
@@ -325,6 +367,8 @@
 - 08_conclusion.tex: 3
 - 08_conclusion.tex: 1
 - 08_conclusion.tex: 4
+- 08_conclusion.tex: 3
+- 08_conclusion.tex: 12
 - 08_conclusion.tex: 3
 - 08_conclusion.tex: 5
 - 09_declarations.tex: 4

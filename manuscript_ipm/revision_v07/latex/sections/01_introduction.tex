@@ -17,7 +17,7 @@ We ask four research questions.
 The study contributes the following.
 \begin{itemize}
 \item Paired estimates, with intervals and a reporting rule fixed in advance, of the answer gain per unit of retrieval gain for six retrievers on two datasets, with a registered full-corpus replication (Sections~\ref{sec:res-transfer} and~\ref{sec:res-stable}).
-\item A controlled reader-scaling experiment over two model families with fixed retrieved passages, showing that single-hop transfer stayed low at every reader size while multi-hop transfer rose with reader size in both families (Section~\ref{sec:res-scaling}).
+\item A controlled reader-scaling experiment over two model families with fixed retrieved passages, showing that single-hop transfer stayed far below 1 at every reader size and changed little with it, while multi-hop transfer rose with reader size in both families, together with post hoc tests of how firmly the two datasets differ (Section~\ref{sec:res-scaling}).
 \item An exact decomposition of the ratio into a hit--miss gap and changes in conditional EM, which locates the reader's effect: larger readers answered more single-hop questions without the gold passage, but few multi-hop questions without their supporting passages (Section~\ref{sec:res-where}).
 \item Measured retrieval-stage cost of each encoder and practical guidelines for choosing encoder and reader together (Sections~\ref{sec:res-cost} and~\ref{sec:discussion}), with all code, prompts, raw outputs and design documents in one repository.
 \end{itemize}

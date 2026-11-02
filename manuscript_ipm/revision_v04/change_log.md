@@ -158,3 +158,9 @@ v0.6 adds the results of the registered Phase 3 session (S5-NQ, run 17 October 2
 - New system figure (fig17_system) for all four phases; phases figure colour key; legend fixes in figures 14 and 15.
 - New related-work comparison table (Table 1); predictions summary table in the main paper, full table moved to the
   supplement (S11). No number changed; checks: 0 mismatches (153 macros), independent check 0 mismatches, no hard failures.
+
+## v0.7.2 (2 November 2026) — response to an internal blind review
+- Post hoc reader-size analysis (src/v05/posthoc.py, paper_outputs/v05/v05_posthoc.json): new Table 4 and Supplementary
+  table; single-hop claim reworded to match intervals (see records/review-log.md).
+- Stack-bridge effect on T reported; cross-stack markers removed from Fig. 4; decomposition language corrected; audit
+  procedure disclosed; P1 failures fully reported; RAGGED in Table 1; Hitl reference completed; APA-adapted bst.

@@ -67,7 +67,7 @@ def transfer_full():
     ax.set_xlabel("$T$ vs MiniLM-L6 ($\\Delta$EM / $\\Delta$Hit@5)")
     ax.plot([], [], "o", color=M.INK2, mfc="white", ms=4, label="sub-corpus")
     ax.plot([], [], "s", color=M.INK2, ms=4, label="full corpus")
-    ax.legend(loc="lower right", frameon=False, handletextpad=0.3)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2, frameon=False, handletextpad=0.3)
     ax.spines["left"].set_visible(False), ax.tick_params(axis="y", length=0)
     fig.tight_layout()
     M.save(fig, "fig13_fullcorpus_T")

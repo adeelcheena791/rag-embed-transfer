@@ -74,3 +74,9 @@ abstract.
 ## 6. Open questions
 - Author spot-check of L01 (NeocorRAG) definitions before submission is recommended because it is the closest metric.
 - No search was run in Scopus/Web of Science (no access); IP&M back-issues were not searched separately.
+
+## Additions (2026-11-02, after internal review)
+| ID | Work | Type | Setting | Source-reported finding | Relation to this manuscript | Level |
+|---|---|---|---|---|---|---|
+| L21 | Banerjee et al. 2026 (arXiv:2610.26951, v1 18 Oct 2026) | preprint | MultiHop-RAG, QASPER-MP, synthetic two-hop haystack, NoLiMa; 10 proprietary + 3 open LLMs | "similarity retrieval surfaces any relevant chunk far more reliably than all required chunks for multi-fact queries" (abstract) | Matches the Hit@5 vs Both@5 gap on HotpotQA | AB (record checked via arXiv API 2026-11-02) |
+| L22 | Hitl, Bagić Babac & Mornar 2026, Data Technologies and Applications 60(3-4), 578-596, DOI 10.1108/DTA-07-2025-0609 | journal | embedding models x Llama-3-8B, Mistral-7B, Gemma-2-9B; SQuAD, HotpotQA | "Retrieval quality remained the main determinant of end-to-end RAG quality" (abstract, publisher page read 2026-11-02) | Counter-evidence to a "retrieval does not matter" reading; cited as such | AB |

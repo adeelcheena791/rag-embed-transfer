@@ -260,13 +260,10 @@ def fig_scaling():
             ax.plot([xs[i] for i in full], [ps[i]["tbar"] for i in full], "-", color=col, lw=1.2)
             for i, lb in enumerate(labs):
                 p = ps[i]
-                hollow = RD[lb]["sample"] != "all" or lb == "Qwen3-0.6B"
+                hollow = RD[lb]["sample"] != "all"
+                mk = "x" if lb == "Qwen3-0.6B" else "o"
                 ax.plot([xs[i], xs[i]], [p["ci_lo"], p["ci_hi"]], color=col, lw=1.0, alpha=0.8)
-                ax.plot(xs[i], p["tbar"], "o", color=col, mfc="white" if hollow else col, mec=col, mew=1.0, ms=4.5)
-        if hm == "hit@5":
-            for cell, mk, nm in ((f"qwen_{ds}", "s", "Qwen2.5-7B"), (f"llama_{ds}", "D", "Llama-3.1-8B")):
-                x = 7.0 if nm.startswith("Qwen") else 8.0
-                ax.plot(x * (0.9 if nm.startswith("Qwen") else 1.1), old_tbar(cell), mk, color=M.INK3, ms=3.8, mfc="none", mew=0.9)
+                ax.plot(xs[i], p["tbar"], mk, color=col, mfc="white" if hollow else col, mec=col, mew=1.0, ms=4.5)
         ax.axhline(1.0, color=M.INK2, lw=0.8, ls=(0, (3, 2)))
         ax.axhline(0.0, color=M.INK3, lw=0.6)
         ax.set_xscale("log")
@@ -281,11 +278,9 @@ def fig_scaling():
     axes[0].set_ylim(-0.15, 1.25)
     handles = [Line2D([], [], color=FAM_COL["qwen3"], marker="o", lw=1.2, ms=4.5, label="Qwen3"),
                Line2D([], [], color=FAM_COL["gemma3"], marker="o", lw=1.2, ms=4.5, label="Gemma 3"),
-               Line2D([], [], color=M.INK2, marker="o", mfc="white", lw=0, ms=4.5,
-                      label="1,000 queries, or mostly sentence answers (0.6B)"),
-               Line2D([], [], color=M.INK3, marker="s", mfc="none", lw=0, ms=3.8, label="Qwen2.5-7B (vLLM)"),
-               Line2D([], [], color=M.INK3, marker="D", mfc="none", lw=0, ms=3.4, label="Llama-3.1-8B (vLLM)")]
-    fig.legend(handles=handles, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.03), handletextpad=0.3, columnspacing=1.2)
+               Line2D([], [], color=M.INK2, marker="o", mfc="white", lw=0, ms=4.5, label="leading 1,000 queries, two encoders"),
+               Line2D([], [], color=M.INK2, marker="x", lw=0, ms=4.5, label="Qwen3-0.6B (mostly sentence answers)")]
+    fig.legend(handles=handles, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.03), handletextpad=0.3, columnspacing=1.2)
     fig.tight_layout(rect=(0, 0.08, 1, 1), w_pad=1.0)
     save(fig, "fig14_reader_scaling")
 

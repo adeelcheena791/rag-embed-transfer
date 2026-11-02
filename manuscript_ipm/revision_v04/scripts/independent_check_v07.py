@@ -43,6 +43,20 @@ def em(out, done, golds):
     return float(any(norm(out) == norm(g) for g in golds))
 
 
+def f1(out, done, golds):
+    if out is None or done == "length" or re.match(r"^\s*i\s+do(?:n['’]?t|\s+not)\s+know\b", out, re.I) or not norm(out):
+        return 0.0
+    best = 0.0
+    p = norm(out).split()
+    for g in golds:
+        t = norm(g).split()
+        common = sum(min(p.count(w), t.count(w)) for w in set(p))
+        if common:
+            pr, rc = common / len(p), common / len(t)
+            best = max(best, 2 * pr * rc / (pr + rc))
+    return best
+
+
 def jl(path):
     return [json.loads(x) for x in open(path, encoding="utf-8") if x.strip()]
 
@@ -102,6 +116,51 @@ def main():
             ok = abs(lo - ref["ci_lo"]) < 1e-9 and abs(hi - ref["ci_hi"]) < 1e-9
             bad += not ok
             REP.append(f"- {key} {k}: diff {tb[(a, ds, hm)][0] - tb[(b, ds, hm)][0]:+.4f} [{lo:.4f}, {hi:.4f}] {'agrees' if ok else 'MISMATCH'}")
+    # ---- post hoc (v05_posthoc.json): like-for-like ratios, F1 ratios, dataset difference of Q4
+    PH = json.load(open(ROOT / "paper_outputs/v05/v05_posthoc.json"))
+    store = {}
+    for lb, stem in STEMS.items():
+        rows = [json.loads(x) for x in io.TextIOWrapper(z.open(f"results/{stem}.jsonl"), encoding="utf-8") if x.strip()]
+        by = {(r["dataset"], r["condition"], r["qid"]): r for r in rows}
+        for ds in ("nq", "hp"):
+            for samp, rs in (("first1000", ["R4", "R5"]), ("all", DENSE)):
+                if samp == "all" and A["readers"][lb]["sample"] != "all":
+                    continue
+                qs = samples[f"{ds}_{samp}"]
+                hms = ["hit@5"] + (["both@5"] if ds == "hp" else [])
+                for m, fn in (("em", em), ("f1", f1)):
+                    E = {c: np.array([fn(by[(ds, c, q)]["output"], by[(ds, c, q)].get("done_reason"), joined[ds][q]["answers"]) for q in qs]) for c in ["R1"] + rs}
+                    for hm in hms:
+                        H = {r: np.array([float((gold[ds][q] <= set(items[ds][(r, q)][:5])) if hm == "both@5"
+                                                else bool(gold[ds][q] & set(items[ds][(r, q)][:5]))) for q in qs]) for r in ["R1"] + rs}
+                        dh = sum(H[r] - H["R1"] for r in rs)
+                        de = sum(E[r] - E["R1"] for r in rs)
+                        t = de.mean() / dh.mean()
+                        key = f"{ds}|{hm}"
+                        if m in PH["pooled"][samp] and key in PH["pooled"][samp][m] and lb in PH["pooled"][samp][m][key]:
+                            ref = PH["pooled"][samp][m][key][lb]["tbar"]
+                            ok = abs(t - ref) < 1e-9
+                            bad += not ok
+                            if not ok:
+                                REP.append(f"- MISMATCH post hoc {samp} {m} {key} {lb}: {t} vs {ref}")
+                        store[(samp, m, ds, hm, lb)] = (dh, de)
+    REP.append("- post hoc pooled ratios (like-for-like EM, all-query EM/F1) recomputed")
+    for key, (a, b), samp, rs in (("Q4", ("Qwen3-8B", "Qwen3-1.7B"), "all", DENSE),):
+        n = {ds: len(samples[f"{ds}_{samp}"]) for ds in ("nq", "hp")}
+        idx = {"nq": np.random.default_rng(0).integers(0, n["nq"], size=(10_000, n["nq"]), dtype=np.int32),
+               "hp": np.random.default_rng(1).integers(0, n["hp"], size=(10_000, n["hp"]), dtype=np.int32)}
+        bt = {}
+        for ds in ("nq", "hp"):
+            for lb in (a, b):
+                dh, de = store[(samp, "em", ds, "hit@5", lb)]
+                bt[(ds, lb)] = boot(de, idx[ds]) / boot(dh, idx[ds])
+        d = (bt[("hp", a)] - bt[("hp", b)]) - (bt[("nq", a)] - bt[("nq", b)])
+        d = d[np.isfinite(d)]
+        lo, hi = np.quantile(d, [0.025, 0.975])
+        ref = PH["dataset_difference"][key]["em"]["hp|hit@5 - nq|hit@5"]
+        ok = abs(lo - ref["ci_lo"]) < 1e-9 and abs(hi - ref["ci_hi"]) < 1e-9
+        bad += not ok
+        REP.append(f"- dataset difference {key} EM: [{lo:.4f}, {hi:.4f}] {'agrees' if ok else 'MISMATCH'}")
     out = ROOT / "manuscript_ipm/revision_v04/outputs/independent_check_v07.md"
     out.write_text("# Independent check of Phase 4 (v0.7)\n\n" + "\n".join(REP) + f"\n\n**Result: {bad} mismatches.**\n")
     print("\n".join(REP))

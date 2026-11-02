@@ -1,11 +1,11 @@
 \begin{table*}[t]
 \centering
 \small
-\caption{Transfer ratio $T(R)=\Delta\mathrm{EM}/\Delta\mathrm{Hit@5}$ relative to MiniLM-L6, with 95\% bootstrap intervals.}
+\caption{Transfer ratio $T(R)=\Delta\mathrm{EM}/\Delta\mathrm{Hit@5}$ relative to MiniLM-L6 for the Phase~2 readers (Qwen2.5-7B, Llama-3.1-8B), $k=5$, with 95\% bootstrap intervals; NQ: \ev{N.nq.joined} queries, HotpotQA: \ev{N.hp.gen}.}
 \label{tab:transfer}
 \begin{tabular}{lcccc}
 \toprule
-Retriever & NQ Qwen & NQ Llama & HotpotQA Qwen & HotpotQA Llama \\
+Retriever & NQ Qwen2.5 & NQ Llama-3.1 & HotpotQA Qwen2.5 & HotpotQA Llama-3.1 \\
 \midrule
 BM25 & 0.37 [0.31, 0.43] & 0.36 [0.30, 0.42] & n.e. & n.e. \\
 bge-small & 0.19 [$-$0.07, 0.44] & 0.18 [$-$0.08, 0.43] & 0.66 [0.52, 0.82] & 0.69 [0.55, 0.85] \\
