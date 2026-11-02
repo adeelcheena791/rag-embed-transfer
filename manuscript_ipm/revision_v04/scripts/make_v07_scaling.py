@@ -321,6 +321,34 @@ def fig_conditional():
     save(fig, "fig15_hit_miss_scaling")
 
 
+def fig_phases():
+    fig, ax = plt.subplots(figsize=(M.DOUBLE, 4.15))
+    ax.set_xlim(-0.15, 12.45), ax.set_ylim(0, 7.95), ax.axis("off")
+    p1 = [("Design v0.2\n(registered)", "#ffffff"), ("Retrieval\n7 methods, NQ\n+ cost", "#e9f1fb"),
+          ("Reader Qwen2.5\nNQ, 9\nconditions", "#fdeee5"), ("Ablations\ntop-k,\nabstention", "#fdeee5"),
+          ("LLM judge\n(excluded)", "#f2f2f2")]
+    p2 = [("Addendum v0.3\nP1–P6\n(registered)", "#ffffff"), ("HotpotQA\nretrieval", "#e9f1fb"),
+          ("Both readers\non HotpotQA", "#fdeee5"), ("Llama on NQ,\ntop-k", "#fdeee5"),
+          ("Reranker, HNSW,\nfull-corpus\nretrieval, cost,\ncontext", "#e9f1fb")]
+    p3 = [("Addendum v0.4\nP7–P8\n(registered)", "#ffffff"), ("Full NQ corpus\n3 encoders", "#e9f1fb"),
+          ("Both readers,\nfull-corpus\nretrieval", "#fdeee5"), ("Answer strings,\nhuman audit\nof 100 misses", "#f2f2f2")]
+    p4 = [("Addendum v0.5,\nv0.5.1, P9–P11,\nQ4 (registered)", "#ffffff"), ("Frozen inputs:\nstored top-5\npassage ids", "#e9f1fb"),
+          ("Qwen3 0.6–14B,\nGemma 3 1–12B\n(Ollama)", "#fdeee5"), ("Stack bridge,\ndeterminism", "#f2f2f2")]
+    w = 1.85
+    rows = ((p1, 6.2, "Phase 1 (Kaggle T4)"), (p2, 4.15, "Phase 2 (Kaggle T4)"), (p3, 2.1, "Phase 3 (Kaggle T4)"),
+            (p4, 0.05, "Phase 4 (laptop GPU)"))
+    for items, y, lab in rows:
+        ax.text(0.0, y + 1.5, lab, fontsize=7.5, weight="bold", color=M.INK)
+        for i, (tx, c) in enumerate(items):
+            x = 0.0 + i * (w + 0.22)
+            M._box(ax, x, y, w, 1.3, tx, fc=c, fs=6.4)
+            if i:
+                M._arrow(ax, x - 0.22, y + 0.65, x, y + 0.65)
+    ax.text(12.35, 2.75, "one analysis script per phase\n→ all tables and figures", ha="right", fontsize=6.3, color=M.INK2,
+            style="italic")
+    save(fig, "fig16_phases")
+
+
 def main():
     tab_scaling()
     tab_scaling_em()
@@ -329,6 +357,7 @@ def main():
     tab_bridge()
     fig_scaling()
     fig_conditional()
+    fig_phases()
 
 
 if __name__ == "__main__":

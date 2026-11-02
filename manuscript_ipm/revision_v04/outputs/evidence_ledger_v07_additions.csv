@@ -1,0 +1,192 @@
+claim_id,description,value,source,script,status
+V7.tb.q06.nq,pooled T-bar (hit@5) Qwen3-0.6B nq,0.01,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q06.nq.ci,95% CI pooled T-bar (hit@5) Qwen3-0.6B nq,"[\ensuremath{-}0.03, 0.04]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q06.nq.R5,EM e5-base-v2 Qwen3-0.6B nq,0.015,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q06.nq.CB,closed-book EM Qwen3-0.6B nq,0.003,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q06.nq.GOLD,gold-passage EM Qwen3-0.6B nq,0.060,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.q06.nq,"EM given hit, e5, Qwen3-0.6B nq",0.02,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.q06.nq,"EM given miss, e5, Qwen3-0.6B nq",0.01,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q06.hp,pooled T-bar (hit@5) Qwen3-0.6B hp,0.06,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q06.hp.ci,95% CI pooled T-bar (hit@5) Qwen3-0.6B hp,"[0.02, 0.11]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q06.hp.both,pooled T-bar (both@5) Qwen3-0.6B hp,0.03,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q06.hp.both.ci,95% CI pooled T-bar (both@5) Qwen3-0.6B hp,"[0.01, 0.05]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q06.hp.R5,EM e5-base-v2 Qwen3-0.6B hp,0.036,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q06.hp.CB,closed-book EM Qwen3-0.6B hp,0.059,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q06.hp.GOLD,gold-passage EM Qwen3-0.6B hp,0.105,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.q06.hp,"EM given hit, e5, Qwen3-0.6B hp",0.04,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.q06.hp,"EM given miss, e5, Qwen3-0.6B hp",0.00,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q17.nq,pooled T-bar (hit@5) Qwen3-1.7B nq,0.19,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q17.nq.ci,95% CI pooled T-bar (hit@5) Qwen3-1.7B nq,"[0.06, 0.32]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q17.nq.R5,EM e5-base-v2 Qwen3-1.7B nq,0.384,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q17.nq.CB,closed-book EM Qwen3-1.7B nq,0.067,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q17.nq.GOLD,gold-passage EM Qwen3-1.7B nq,0.530,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.q17.nq,"EM given hit, e5, Qwen3-1.7B nq",0.43,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.q17.nq,"EM given miss, e5, Qwen3-1.7B nq",0.17,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q17.hp,pooled T-bar (hit@5) Qwen3-1.7B hp,0.44,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q17.hp.ci,95% CI pooled T-bar (hit@5) Qwen3-1.7B hp,"[0.33, 0.56]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q17.hp.both,pooled T-bar (both@5) Qwen3-1.7B hp,0.19,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q17.hp.both.ci,95% CI pooled T-bar (both@5) Qwen3-1.7B hp,"[0.14, 0.24]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q17.hp.R5,EM e5-base-v2 Qwen3-1.7B hp,0.275,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q17.hp.CB,closed-book EM Qwen3-1.7B hp,0.099,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q17.hp.GOLD,gold-passage EM Qwen3-1.7B hp,0.459,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.q17.hp,"EM given hit, e5, Qwen3-1.7B hp",0.29,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.q17.hp,"EM given miss, e5, Qwen3-1.7B hp",0.01,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q4.nq,pooled T-bar (hit@5) Qwen3-4B nq,0.20,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q4.nq.ci,95% CI pooled T-bar (hit@5) Qwen3-4B nq,"[0.08, 0.32]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q4.nq.R5,EM e5-base-v2 Qwen3-4B nq,0.443,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q4.nq.CB,closed-book EM Qwen3-4B nq,0.108,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q4.nq.GOLD,gold-passage EM Qwen3-4B nq,0.560,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.q4.nq,"EM given hit, e5, Qwen3-4B nq",0.49,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.q4.nq,"EM given miss, e5, Qwen3-4B nq",0.23,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q4.hp,pooled T-bar (hit@5) Qwen3-4B hp,0.59,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q4.hp.ci,95% CI pooled T-bar (hit@5) Qwen3-4B hp,"[0.48, 0.71]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q4.hp.both,pooled T-bar (both@5) Qwen3-4B hp,0.26,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q4.hp.both.ci,95% CI pooled T-bar (both@5) Qwen3-4B hp,"[0.21, 0.30]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q4.hp.R5,EM e5-base-v2 Qwen3-4B hp,0.345,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q4.hp.CB,closed-book EM Qwen3-4B hp,0.130,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q4.hp.GOLD,gold-passage EM Qwen3-4B hp,0.568,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.q4.hp,"EM given hit, e5, Qwen3-4B hp",0.36,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.q4.hp,"EM given miss, e5, Qwen3-4B hp",0.04,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q8.nq,pooled T-bar (hit@5) Qwen3-8B nq,0.25,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q8.nq.ci,95% CI pooled T-bar (hit@5) Qwen3-8B nq,"[0.13, 0.37]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q8.nq.R5,EM e5-base-v2 Qwen3-8B nq,0.486,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q8.nq.CB,closed-book EM Qwen3-8B nq,0.167,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q8.nq.GOLD,gold-passage EM Qwen3-8B nq,0.608,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.q8.nq,"EM given hit, e5, Qwen3-8B nq",0.54,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.q8.nq,"EM given miss, e5, Qwen3-8B nq",0.24,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q8.hp,pooled T-bar (hit@5) Qwen3-8B hp,0.74,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q8.hp.ci,95% CI pooled T-bar (hit@5) Qwen3-8B hp,"[0.62, 0.88]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q8.hp.both,pooled T-bar (both@5) Qwen3-8B hp,0.32,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q8.hp.both.ci,95% CI pooled T-bar (both@5) Qwen3-8B hp,"[0.27, 0.37]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q8.hp.R5,EM e5-base-v2 Qwen3-8B hp,0.409,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q8.hp.CB,closed-book EM Qwen3-8B hp,0.179,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q8.hp.GOLD,gold-passage EM Qwen3-8B hp,0.621,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.q8.hp,"EM given hit, e5, Qwen3-8B hp",0.43,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.q8.hp,"EM given miss, e5, Qwen3-8B hp",0.04,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q14.nq,pooled T-bar (hit@5) Qwen3-14B nq,0.23,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q14.nq.ci,95% CI pooled T-bar (hit@5) Qwen3-14B nq,"[0.08, 0.37]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q14.nq.R5,EM e5-base-v2 Qwen3-14B nq,0.467,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q14.nq.CB,closed-book EM Qwen3-14B nq,0.185,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q14.nq.GOLD,gold-passage EM Qwen3-14B nq,0.590,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.q14.nq,"EM given hit, e5, Qwen3-14B nq",0.52,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.q14.nq,"EM given miss, e5, Qwen3-14B nq",0.24,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q14.hp,pooled T-bar (hit@5) Qwen3-14B hp,0.95,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q14.hp.ci,95% CI pooled T-bar (hit@5) Qwen3-14B hp,"[0.76, 1.18]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q14.hp.both,pooled T-bar (both@5) Qwen3-14B hp,0.35,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.q14.hp.both.ci,95% CI pooled T-bar (both@5) Qwen3-14B hp,"[0.29, 0.42]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q14.hp.R5,EM e5-base-v2 Qwen3-14B hp,0.443,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q14.hp.CB,closed-book EM Qwen3-14B hp,0.203,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.q14.hp.GOLD,gold-passage EM Qwen3-14B hp,0.652,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.q14.hp,"EM given hit, e5, Qwen3-14B hp",0.46,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.q14.hp,"EM given miss, e5, Qwen3-14B hp",0.10,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g1.nq,pooled T-bar (hit@5) Gemma3-1B nq,0.06,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g1.nq.ci,95% CI pooled T-bar (hit@5) Gemma3-1B nq,"[\ensuremath{-}0.08, 0.19]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g1.nq.R5,EM e5-base-v2 Gemma3-1B nq,0.268,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g1.nq.CB,closed-book EM Gemma3-1B nq,0.065,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g1.nq.GOLD,gold-passage EM Gemma3-1B nq,0.486,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.g1.nq,"EM given hit, e5, Gemma3-1B nq",0.30,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.g1.nq,"EM given miss, e5, Gemma3-1B nq",0.11,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g1.hp,pooled T-bar (hit@5) Gemma3-1B hp,0.27,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g1.hp.ci,95% CI pooled T-bar (hit@5) Gemma3-1B hp,"[0.16, 0.38]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g1.hp.both,pooled T-bar (both@5) Gemma3-1B hp,0.12,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g1.hp.both.ci,95% CI pooled T-bar (both@5) Gemma3-1B hp,"[0.07, 0.16]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g1.hp.R5,EM e5-base-v2 Gemma3-1B hp,0.218,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g1.hp.CB,closed-book EM Gemma3-1B hp,0.096,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g1.hp.GOLD,gold-passage EM Gemma3-1B hp,0.405,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.g1.hp,"EM given hit, e5, Gemma3-1B hp",0.23,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.g1.hp,"EM given miss, e5, Gemma3-1B hp",0.02,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g4.nq,pooled T-bar (hit@5) Gemma3-4B nq,0.16,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g4.nq.ci,95% CI pooled T-bar (hit@5) Gemma3-4B nq,"[0.04, 0.28]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g4.nq.R5,EM e5-base-v2 Gemma3-4B nq,0.328,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g4.nq.CB,closed-book EM Gemma3-4B nq,0.074,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g4.nq.GOLD,gold-passage EM Gemma3-4B nq,0.469,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.g4.nq,"EM given hit, e5, Gemma3-4B nq",0.36,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.g4.nq,"EM given miss, e5, Gemma3-4B nq",0.17,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g4.hp,pooled T-bar (hit@5) Gemma3-4B hp,0.51,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g4.hp.ci,95% CI pooled T-bar (hit@5) Gemma3-4B hp,"[0.41, 0.62]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g4.hp.both,pooled T-bar (both@5) Gemma3-4B hp,0.22,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g4.hp.both.ci,95% CI pooled T-bar (both@5) Gemma3-4B hp,"[0.18, 0.27]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g4.hp.R5,EM e5-base-v2 Gemma3-4B hp,0.254,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g4.hp.CB,closed-book EM Gemma3-4B hp,0.080,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g4.hp.GOLD,gold-passage EM Gemma3-4B hp,0.455,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.g4.hp,"EM given hit, e5, Gemma3-4B hp",0.27,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.g4.hp,"EM given miss, e5, Gemma3-4B hp",0.03,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g12.nq,pooled T-bar (hit@5) Gemma3-12B nq,0.34,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g12.nq.ci,95% CI pooled T-bar (hit@5) Gemma3-12B nq,"[0.18, 0.49]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g12.nq.R5,EM e5-base-v2 Gemma3-12B nq,0.505,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g12.nq.CB,closed-book EM Gemma3-12B nq,0.235,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g12.nq.GOLD,gold-passage EM Gemma3-12B nq,0.609,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.g12.nq,"EM given hit, e5, Gemma3-12B nq",0.57,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.g12.nq,"EM given miss, e5, Gemma3-12B nq",0.24,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g12.hp,pooled T-bar (hit@5) Gemma3-12B hp,0.93,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g12.hp.ci,95% CI pooled T-bar (hit@5) Gemma3-12B hp,"[0.74, 1.16]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g12.hp.both,pooled T-bar (both@5) Gemma3-12B hp,0.35,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tb.g12.hp.both.ci,95% CI pooled T-bar (both@5) Gemma3-12B hp,"[0.28, 0.41]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g12.hp.R5,EM e5-base-v2 Gemma3-12B hp,0.423,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g12.hp.CB,closed-book EM Gemma3-12B hp,0.199,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.em.g12.hp.GOLD,gold-passage EM Gemma3-12B hp,0.621,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.hit.g12.hp,"EM given hit, e5, Gemma3-12B hp",0.44,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.g12.hp,"EM given miss, e5, Gemma3-12B hp",0.08,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tbr.q.nq,"range of pooled T-bar (hit@5), q core sizes, nq",0.19--0.25,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.missr.q.nq,"range EM given miss (e5), q core sizes, nq",0.17--0.24,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.cbr.q.nq,"range closed-book EM, q core sizes, nq",0.07--0.17,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tbr.q.hp,"range of pooled T-bar (hit@5), q core sizes, hp",0.44--0.74,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tbr.q.hp.both,"range of pooled T-bar (both@5), q core sizes, hp",0.19--0.32,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.missr.q.hp,"range EM given miss (e5), q core sizes, hp",0.01--0.04,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.cbr.q.hp,"range closed-book EM, q core sizes, hp",0.10--0.18,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tbr.g.nq,"range of pooled T-bar (hit@5), g core sizes, nq",0.06--0.16,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.missr.g.nq,"range EM given miss (e5), g core sizes, nq",0.11--0.17,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.cbr.g.nq,"range closed-book EM, g core sizes, nq",0.07,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tbr.g.hp,"range of pooled T-bar (hit@5), g core sizes, hp",0.27--0.51,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tbr.g.hp.both,"range of pooled T-bar (both@5), g core sizes, hp",0.12--0.22,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.missr.g.hp,"range EM given miss (e5), g core sizes, hp",0.02--0.03,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.cbr.g.hp,"range closed-book EM, g core sizes, hp",0.08--0.10,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.hp.max,largest EM given miss (e5) on HotpotQA over readers >= 1B,0.10,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.miss.nq.max,largest EM given miss (e5) on NQ over readers >= 1B,0.24,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.qcontr.nq,"Q4 paired difference of pooled T-bar, nq",+0.06,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.qcontr.nq.ci,"Q4 95% CI, nq","[\ensuremath{-}0.09, 0.20]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.qcontr.nq.read,"Q4 reading fixed in the design, nq",no change detected,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.qcontr.hp,"Q4 paired difference of pooled T-bar, hp",+0.30,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.qcontr.hp.ci,"Q4 95% CI, hp","[0.19, 0.43]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.qcontr.hp.read,"Q4 reading fixed in the design, hp",rises,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.qcontr.hp.both,"Q4 paired difference of pooled T-bar, hp_both@5",+0.13,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.qcontr.hp.both.ci,"Q4 95% CI, hp_both@5","[0.08, 0.18]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.qcontr.hp.both.read,"Q4 reading fixed in the design, hp_both@5",rises,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.gcontr.nq,"Q4-G paired difference of pooled T-bar, nq",+0.10,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.gcontr.nq.ci,"Q4-G 95% CI, nq","[\ensuremath{-}0.06, 0.27]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.gcontr.nq.read,"Q4-G reading fixed in the design, nq",no change detected,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.gcontr.hp,"Q4-G paired difference of pooled T-bar, hp",+0.24,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.gcontr.hp.ci,"Q4-G 95% CI, hp","[0.12, 0.37]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.gcontr.hp.read,"Q4-G reading fixed in the design, hp",rises,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.gcontr.hp.both,"Q4-G paired difference of pooled T-bar, hp_both@5",+0.11,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.gcontr.hp.both.ci,"Q4-G 95% CI, hp_both@5","[0.05, 0.16]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.gcontr.hp.both.read,"Q4-G reading fixed in the design, hp_both@5",rises,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.P9,P9 verdict,met,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.P9.ubmax,P9 largest upper bound,0.555,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.P10,P10 verdict,met,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.P10.ubmax,P10 largest upper bound,0.399,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.P9-G,P9-G verdict,met,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.P9-G.ubmax,P9-G largest upper bound,0.468,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.P11,P11 verdict,met,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.P11.nq.p,P11 McNemar p nq,$<$0.001,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.P11.hp.p,P11 McNemar p hp,$<$0.001,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.T.q.nq.range,"range of per-encoder T, Qwen3 1.7-8B, NQ",0.13--0.35,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.q06.nq.ac.R5,"answer containment e5, Qwen3-0.6B, NQ",0.421,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.br.R1.diff,"bridge EM difference Ollama - vLLM, R1",\ensuremath{-}0.024,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.br.R1.ci,bridge CI R1,"[\ensuremath{-}0.048, \ensuremath{-}0.002]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.br.R1.p,bridge McNemar p R1,0.058,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.br.R1.same,bridge identical normalised answers R1,0.762,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.br.R5.diff,"bridge EM difference Ollama - vLLM, R5",+0.006,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.br.R5.ci,bridge CI R5,"[\ensuremath{-}0.018, 0.030]",v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.br.R5.p,bridge McNemar p R5,0.743,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.br.R5.same,bridge identical normalised answers R5,0.744,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.br.T.vllm,"T(e5) vLLM, NQ first 500",0.15,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.br.T.ollama,"T(e5) Ollama, NQ first 500",0.32,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.det,determinism rerun qwen3:8b,97 of 100,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.n.out,Phase 4 generations (all reader runs),"250,770",v05_results_20261101_2218.zip,make_v07_tex.py,computed from committed outputs
+V7.q06.long,share of Qwen3-0.6B answers longer than ten words,0.38,v05_results_20261101_2218.zip,make_v07_tex.py,computed from committed outputs
+V7.lat.max,largest per-run median latency (s/prompt),1.38,v05_results_20261101_2218.zip,make_v07_tex.py,computed from committed outputs
+V7.lat.min,smallest per-run median latency (s/prompt),0.11,v05_results_20261101_2218.zip,make_v07_tex.py,computed from committed outputs
+V7.dec.q14,14B median latency first 200,1.69,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.dec.g12,12B median latency first 200,1.47,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.ollama,Ollama version,0.40.13,v05_analysis.json,make_v07_tex.py,computed from committed outputs
