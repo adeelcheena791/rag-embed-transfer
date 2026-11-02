@@ -34,3 +34,6 @@ paper/latex/main_author.fls
 paper/latex/main_author.fdb_latexmk
 paper/latex/main_author.out
 paper/export/
+
+# packed run kits (rebuilt from experiments/*/kit)
+experiments/*/v0*_kit.zip
