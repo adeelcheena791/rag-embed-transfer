@@ -16,3 +16,7 @@
 3. Terms to remove: `adeelcheena791`, `Muhammad Adeel`, `Adeel`, `adeelcheena791@gmail.com`, `muhammadadeel167`, `zzu`,
    `Zhengzhou`.
 4. Set an expiry after the expected review period. Send the generated link; it goes into the Data availability statement.
+
+## Status (2026-11-02)
+- Anonymous mirror: https://anonymous.4open.science/r/rag-embed-transfer-78F8/ (branch `review`, rebuilt from v03 by `tools/make_review_branch.sh`; checked: title page, cover letters and submission files absent; names redacted in text).
+- OSF registration of addendum v0.6: pending.
