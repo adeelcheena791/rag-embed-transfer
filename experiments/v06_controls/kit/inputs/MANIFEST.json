@@ -1,0 +1,9 @@
+{
+ "corpus_spec.json": "b516d104f3c56a5bf69d10647f3c178a1aedcdbc154f7ed337ffc19bac9a7424",
+ "items_hp.jsonl": "5d1ee612ddc96094c583fdececd6cbbf17bd77813bc3d9e7f407e64657e7b549",
+ "items_nq.jsonl": "079ab7b76c6b86e39a27fdacb73ec0bec93be7df53074bf5f66a8dc65027154d",
+ "items_x.jsonl": "4354c69602b5016707d25939a69b25d8578e7023c95f22fd22d4f74577db0f0a",
+ "phase4_passages.json": "6b7e956b1baf394a00a51c91777cd63bf5055bfcf45573ef29c4721068a9d208",
+ "samples.json": "9f1e8e8f714e771c1ada0759dca026fdbaff4939d958dd05ea21cb27050989ca",
+ "spotcheck_nq.json": "ee39c719488572deba3ca5b9f99b8c59897730b28f6a644cdbf7896c7c161f5a"
+}
