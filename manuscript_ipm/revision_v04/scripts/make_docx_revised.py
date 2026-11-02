@@ -6,20 +6,21 @@ Output: manuscript_ipm/latex/manuscript.docx
 """
 import csv
 import re
+import sys
 import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-TEX = ROOT / "manuscript_ipm/revision_v04/latex"
+TEX = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "manuscript_ipm/revision_v04/latex"
 LEDGER = {r["claim_id"]: r["value"] for r in csv.DictReader(open(ROOT / "manuscript_ipm/records/evidence-ledger.csv", encoding="utf-8"))}
-for _f in ("v04", "v05", "v06"):
+for _f in ("v04", "v05", "v06", "v07"):
     LEDGER.update({r["claim_id"]: r["value"] for r in csv.DictReader(open(ROOT / f"manuscript_ipm/revision_v04/outputs/evidence_ledger_{_f}_additions.csv", encoding="utf-8"))})
 
 
 def flatten(path):
     t = path.read_text()
     t = re.sub(r"(?<!\\)%.*", "", t)
-    return re.sub(r"\\input\{([^}]*)\}", lambda m: "" if m.group(1) in ("numbers", "numbers_v04", "numbers_v05", "numbers_v06", "glyphtounicode") else flatten(TEX / (m.group(1) + ".tex")), t)
+    return re.sub(r"\\input\{([^}]*)\}", lambda m: "" if m.group(1) in ("numbers", "numbers_v04", "numbers_v05", "numbers_v06", "numbers_v07", "glyphtounicode") else flatten(TEX / (m.group(1) + ".tex")), t)
 
 
 def main():

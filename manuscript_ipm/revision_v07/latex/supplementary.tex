@@ -1,0 +1,42 @@
+%% Supplementary material (anonymised) for the ESWA submission. Every number is written as \ev{ID}.
+\documentclass[a4paper,fleqn]{cas-sc}
+\usepackage[authoryear]{natbib}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage[expansion=false]{microtype}
+\usepackage{textcomp}
+\usepackage{xr}
+\externaldocument[M-]{manuscript}
+\input{numbers}
+\input{numbers_v04}
+\input{numbers_v05}
+\input{numbers_v06}
+\input{numbers_v07}
+\RenewDocumentCommand\printorcid{}{}
+\newcommand{\EM}{\mathrm{EM}}
+\newcommand{\Hit}{\mathrm{Hit@5}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S\arabic{section}}
+\ExplSyntaxOn
+\cs_set:Npn \__first_footerline: { }
+\ExplSyntaxOff
+\begin{document}
+\let\WriteBookmarks\relax
+\shorttitle{Supplementary material}
+\shortauthors{Anonymous}
+\title[mode=title]{Supplementary material for ``How much retrieval gain reaches the answer? Encoder choice, reader size and question type in retrieval-augmented question answering''}
+\begin{abstract}
+This file gives the detailed tables, secondary experiments and records referred to in the main paper: models, data and software (Section~\ref{sec:repro}); retrieval and answer quality of the Phase~2 readers (Section~\ref{sec:main}); sensitivity of the transfer ratios (Section~\ref{sec:sens}); additional Phase~4 results (Section~\ref{sec:phase4}); the query-level accounting, answer strings and human audit (Section~\ref{sec:decomp}); the full-corpus runs (Section~\ref{sec:full}); encoder comparisons and the pooled model (Section~\ref{sec:gee}); context experiments (Section~\ref{sec:context}); retrieval-stage cost on a CPU (Section~\ref{sec:deploy}); the excluded LLM judge (Section~\ref{sec:judge}); and all deviations from the registered designs (Section~\ref{sec:deviations}). Sections, tables and figures of the main paper are cited by their main-paper numbers.
+\end{abstract}
+\maketitle
+\input{supp_body}
+\bibliographystyle{cas-model2-names}
+\bibliography{references}
+\end{document}

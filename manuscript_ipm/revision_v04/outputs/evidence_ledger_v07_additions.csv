@@ -141,6 +141,7 @@ V7.tbr.g.hp,"range of pooled T-bar (hit@5), g core sizes, hp",0.27--0.51,v05_ana
 V7.tbr.g.hp.both,"range of pooled T-bar (both@5), g core sizes, hp",0.12--0.22,v05_analysis.json,make_v07_tex.py,computed from committed outputs
 V7.missr.g.hp,"range EM given miss (e5), g core sizes, hp",0.02--0.03,v05_analysis.json,make_v07_tex.py,computed from committed outputs
 V7.cbr.g.hp,"range closed-book EM, g core sizes, hp",0.08--0.10,v05_analysis.json,make_v07_tex.py,computed from committed outputs
+V7.tbr.all.nq,range of pooled T-bar on NQ over Qwen3 1.7-8B and Gemma 3 1-4B,0.06--0.25,v05_analysis.json,make_v07_tex.py,computed from committed outputs
 V7.miss.hp.max,largest EM given miss (e5) on HotpotQA over readers >= 1B,0.10,v05_analysis.json,make_v07_tex.py,computed from committed outputs
 V7.miss.nq.max,largest EM given miss (e5) on NQ over readers >= 1B,0.24,v05_analysis.json,make_v07_tex.py,computed from committed outputs
 V7.qcontr.nq,"Q4 paired difference of pooled T-bar, nq",+0.06,v05_analysis.json,make_v07_tex.py,computed from committed outputs

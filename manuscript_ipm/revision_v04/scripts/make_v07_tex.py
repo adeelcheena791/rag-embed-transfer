@@ -65,12 +65,14 @@ def predictions_table():
     for key, fam in (("Q4", "Qwen3 8B $-$ 1.7B"), ("Q4-G", "Gemma~3 4B $-$ 1B")):
         for ds, lab in (("nq", "NQ"), ("hp", "HotpotQA"), ("hp_both@5", "HotpotQA, Both@5")):
             c = P[key][ds]
-            rows.append(f"{key}$^\\S$ & {lab}, {fam} & {c['reading']} & $\\Delta\\bar T$ {fx(c['diff'], 2, True)} {ci(c['ci_lo'], c['ci_hi'])} \\\\")
+            rows.append(f"{key}\\textsuperscript{{\\S}} & {lab}, {fam} & {c['reading']} & $\\Delta\\bar T$ {fx(c['diff'], 2, True)} {ci(c['ci_lo'], c['ci_hi'])} \\\\")
     body = src.replace("\\bottomrule", "\\midrule\n" + "\n".join(rows) + "\n\\bottomrule")
     body = body.replace("P8: the full-corpus ratio of e5-base-v2 lies inside its sub-corpus 95\\% interval.",
-                        "P8: the full-corpus ratio of e5-base-v2 lies inside its sub-corpus 95\\% interval. P9 and P9-G (registered before Phase~4): every reportable NQ ratio of a dense encoder has an upper bound below 1, per reader. P10: the same for HotpotQA with Both@5. P11: closed-book EM of Qwen3-8B exceeds that of Qwen3-1.7B. $^\\S$Two-sided pre-specified question, not a directional prediction; reading: rises or falls if the interval of the paired difference of $\\bar T$ excludes 0, otherwise no change detected.")
+                        "P8: the full-corpus ratio of e5-base-v2 lies inside its sub-corpus 95\\% interval. P9 and P9-G (registered before Phase~4): every reportable NQ ratio of a dense encoder has an upper bound below 1, per reader. P10: the same for HotpotQA with Both@5. P11: closed-book EM of Qwen3-8B exceeds that of Qwen3-1.7B. \\textsuperscript{\\S}Two-sided pre-specified question, not a directional prediction; reading: rises or falls if the interval of the paired difference of $\\bar T$ excludes 0, otherwise no change detected.")
     body = body.replace("\\caption{Registered predictions: whether each stated criterion was met.}",
                         "\\caption{Registered predictions and the pre-specified scaling question: whether each stated criterion was met.}")
+    body = body.replace("\\begin{tabular}{lllp{0.55\\linewidth}}", "\\begin{tabular}{lp{0.26\\linewidth}lp{0.44\\linewidth}}")
+    body = body.replace("\\centering\n\\small", "\\centering\n\\footnotesize")
     (TEX7 / "tables/tab_predictions.tex").write_text(body)
 
 
@@ -102,6 +104,8 @@ def main():
             add(f"V7.missr.{fam}.{ds}", rng(mi), f"range EM given miss (e5), {fam} core sizes, {ds}")
             cb = [R[lb]["datasets"][ds]["em"]["CB"]["mean"] for lb in labs]
             add(f"V7.cbr.{fam}.{ds}", rng(cb), f"range closed-book EM, {fam} core sizes, {ds}")
+    v = [R[lb]["datasets"]["nq"]["pooled"]["hit@5"]["tbar"] for lb in CORE_Q + CORE_G]
+    add("V7.tbr.all.nq", rng(v), "range of pooled T-bar on NQ over Qwen3 1.7-8B and Gemma 3 1-4B")
     # all-reader extremes for EM given miss on HotpotQA (sizes >= 1B)
     hpm = [R[lb]["datasets"]["hp"]["decomposition"]["R5"]["em_given_miss_sys"] for lb in KEY if lb != "Qwen3-0.6B"]
     add("V7.miss.hp.max", fx(max(hpm)), "largest EM given miss (e5) on HotpotQA over readers >= 1B")

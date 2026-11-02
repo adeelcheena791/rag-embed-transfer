@@ -144,3 +144,12 @@ v0.6 adds the results of the registered Phase 3 session (S5-NQ, run 17 October 2
   manuscript PDF, compile-tested LaTeX source zip, highlights, competing-interest declaration, form text, guide.
 - Footer: template text 'Preprint submitted to Elsevier' (and 'Anonymous:') removed; page numbers only. Cover letter: preprint sentence removed.
 - Title page: Acknowledgements section added (Kaggle GPU sessions), as the IP&M submission form lists it.
+
+## v0.7 (2 November 2026): ESWA version (manuscript_ipm/revision_v07)
+- Phase 4 reader scaling added (addenda v0.5, v0.5.1; results archive in paper_inputs/v05_reader_scaling); new title,
+  abstract, highlights, introduction, related work, method, results, discussion, limitations and conclusion.
+- Main paper shortened from 36 to 21 pages; secondary material moved to a supplementary file.
+- New references verified at source: Mallen et al. 2023 (ACL Anthology), Press et al. 2023 (ACL Anthology), Ning et al.
+  2026 (ECIR 2026, DOI 10.1007/978-3-032-21289-4_38; arXiv record), Banerjee et al. 2026 (arXiv abstract page),
+  Qwen3 and Gemma 3 technical reports (arXiv records), Ollama (software, version recorded by the run).
+- Independent check of Phase 4 (independent_check_v07.py): 0 mismatches.
