@@ -19,4 +19,4 @@
 
 ## Status (2026-11-02)
 - Anonymous mirror: https://anonymous.4open.science/r/rag-embed-transfer-78F8/ (branch `review`, rebuilt from v03 by `tools/make_review_branch.sh`; checked: title page, cover letters and submission files absent; names redacted in text).
-- OSF registration of addendum v0.6: pending.
+- OSF registration of addendum v0.6: registered 3 November 2026 (OSF id 62sm9, embargo until 2 December 2027); addendum_v0.6.md attached (author confirmed). Committed to git on 2 November 2026 (a981608). Phase 5 runs had not started at registration. Anonymous view-only link: pending.
