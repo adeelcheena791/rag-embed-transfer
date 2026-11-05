@@ -125,4 +125,4 @@ after the author confirmations below.
 | Supplementary material (builds, no broken references) | Satisfactory |
 | Journal formatting (CAS template; abstract, keywords and highlights checked against the ESWA guide) | Needs minor correction — final check in Editorial Manager at upload |
 | Data and code availability | Satisfactory (anonymous mirror and OSF view-only link for review; public DOI on acceptance) |
-| Declarations (CRediT, competing interests, funding, AI use) | Cannot be verified — Haorui Fu must confirm name spelling, ORCID, roles and approval |
+| Declarations (CRediT, competing interests, funding, AI use) | Satisfactory — confirmed by Haorui Fu on 2026-11-05 (name, roles, competing interests, approval) |
