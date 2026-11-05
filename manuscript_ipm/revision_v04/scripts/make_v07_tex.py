@@ -73,7 +73,7 @@ def predictions_table():
             rows.append(f"{key}\\textsuperscript{{\\S}} & {lab}, {fam} & {c['reading']} & $\\Delta\\bar T$ {fx(c['diff'], 2, True)} {ci(c['ci_lo'], c['ci_hi'])} \\\\")
     body = src.replace("\\bottomrule", "\\midrule\n" + "\n".join(rows) + "\n\\bottomrule")
     body = body.replace("P8: the full-corpus ratio of e5-base-v2 lies inside its sub-corpus 95\\% interval.",
-                        "P8: the full-corpus ratio of e5-base-v2 lies inside its sub-corpus 95\\% interval. P9 and P9-G (registered before Phase~4): every reportable NQ ratio of a dense encoder has an upper bound below 1, per reader. P10: the same for HotpotQA with Both@5. P11: closed-book EM of Qwen3-8B exceeds that of Qwen3-1.7B. \\textsuperscript{\\S}Two-sided pre-specified question, not a directional prediction; reading: rises or falls if the interval of the paired difference of $\\bar T$ excludes 0, otherwise no change detected.")
+                        "P8: the full-corpus ratio of e5-base-v2 lies inside its sub-corpus 95\\% interval. P9 and P9-G (written before Phase~4): every reportable NQ ratio of a dense encoder has an upper bound below 1, per reader. P10: the same for HotpotQA with Both@5. P11: closed-book EM of Qwen3-8B exceeds that of Qwen3-1.7B. \\textsuperscript{\\S}Two-sided pre-specified question, not a directional prediction; reading: rises or falls if the interval of the paired difference of $\\bar T$ excludes 0, otherwise no change detected.")
     body = body.replace("\\caption{Registered predictions: whether each stated criterion was met.}",
                         "\\caption{Registered predictions and the pre-specified scaling question: whether each stated criterion was met.}")
     body = body.replace("\\begin{tabular}{lllp{0.55\\linewidth}}", "\\begin{tabular}{lp{0.26\\linewidth}lp{0.44\\linewidth}}")
@@ -150,7 +150,7 @@ def predictions_summary(full):
     body = r"""\begin{table*}[t]
 \centering
 \footnotesize
-\caption{Registered predictions and pre-specified two-sided questions, one row per prediction or question. Phase: the phase whose design document registered it (Phase~5 on OSF before its data existed). Table~\ref{tab:predictions} gives every scope with its evidence, and Table~\ref{tab:phase5pred} the Phase~5 outcomes in detail.}
+\caption{Pre-specified predictions and two-sided questions, one row per prediction or question. Phase: the phase whose design document stated it (Phases~1--4: dated repository documents; Phase~5: registered on OSF before its data existed). Table~\ref{tab:predictions} gives every scope with its evidence, and Table~\ref{tab:phase5pred} the Phase~5 outcomes in detail.}
 \label{tab:predsum}
 \begin{tabular}{lcL{0.47\linewidth}L{0.33\linewidth}}
 \toprule

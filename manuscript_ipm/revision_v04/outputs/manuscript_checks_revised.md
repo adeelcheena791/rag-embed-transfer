@@ -6,23 +6,26 @@
 
 ## Notes
 
-- abstract words (macros expanded): 249 (limit 250)
+- abstract words (macros expanded): 248 (limit 250)
 - keywords: 7 (limit 1-7)
 - highlight 78 chars: Frozen retrieved passages let readers be compared on identical retrieval gains
 - highlight 71 chars: Retrieval gains reached the answer only in part for every reader tested
-- highlight 64 chars: On single-hop questions, transfer varied little with reader size
+- highlight 72 chars: On single-hop questions, transfer rose at most modestly with reader size
 - highlight 73 chars: On multi-hop questions, larger readers gained more from complete evidence
 - highlight 71 chars: Retrieval scores ranked encoders well but overstated their answer gains
 - cited references: 64 of 86 in references.bib
 - overfull hboxes > 5pt: 1 (max 117pt)
-- numbers typed in prose (design constants etc., review manually): 337
+- numbers typed in prose (design constants etc., review manually): 344
 
 ## Typed numbers (lexical screen)
 
+- 00_abstract.tex: 5
 - 00_abstract.tex: 0.6
 - 00_abstract.tex: 5
-- 00_abstract.tex: 1
+- 00_abstract.tex: 7
 - 00_abstract.tex: 5
+- 00_abstract.tex: 1
+- 00_abstract.tex: 3
 - 01_introduction.tex: 5
 - 01_introduction.tex: 1
 - 01_introduction.tex: 5
@@ -215,6 +218,7 @@
 - 04_setup.tex: 16
 - 04_setup.tex: 4
 - 04_setup.tex: 5
+- 04_setup.tex: 5
 - 04_setup.tex: 1
 - 04_setup.tex: 2
 - 04_setup.tex: 4,
@@ -309,6 +313,7 @@
 - 05_results.tex: 5
 - 06_discussion.tex: 1,
 - 06_discussion.tex: 5
+- 06_discussion.tex: 3,
 - 06_discussion.tex: 5
 - 06_discussion.tex: 5,
 - 06_discussion.tex: 5
@@ -316,6 +321,7 @@
 - 06_discussion.tex: 5
 - 06_discussion.tex: 5
 - 06_discussion.tex: 14
+- 06_discussion.tex: 2
 - 06_discussion.tex: 0.6
 - 06_discussion.tex: 1
 - 07_limitations.tex: 0.6
@@ -353,6 +359,7 @@
 - 085_ethics.tex: 1
 - 085_ethics.tex: 4
 - 085_ethics.tex: 5
+- 08_conclusion.tex: 3.
 - 09_declarations.tex: 5
 - 09_declarations.tex: 4
 - 09_declarations.tex: 5

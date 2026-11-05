@@ -264,7 +264,7 @@ def predictions():
           "P1: every reportable EM transfer ratio of a dense encoder has an upper 95\\% bound below 1 (unrounded; a bound of exactly "
           "1.000 does not meet it). P2: no Holm-significant EM gain of bge-large or Qwen3-Emb-0.6B over e5-base-v2. P3: the full "
           "corpus keeps the nDCG@10 ordering. P4: EM at $k{=}1$ below $k{=}5$. P5: hard negatives lower EM. P6: gold position "
-          "changes EM. P7 (registered before Phase 3): every reportable full-corpus EM ratio of a dense encoder has an upper "
+          "changes EM. P7 (written before Phase 3): every reportable full-corpus EM ratio of a dense encoder has an upper "
           "95\\% bound below 1. P8: the full-corpus ratio of e5-base-v2 lies inside its sub-corpus 95\\% interval. "
           "$^\\dagger$Not confirmatory: observed in Phase 1, before registration. $^\\ddagger$Confirmatory for "
           "bge-small, bge-base, e5-base-v2 and Qwen3-Emb-0.6B only. The v0.3 analysis code also counted BM25 in the NQ P1 checks "
