@@ -25,5 +25,5 @@ compiled PDFs; every one is inserted from `numbers_v07.tex` by script.
 | U-charlie | κ mentioned but not reported | κ reported with CI (two annotators); judge κ in S. | M §5.3; S |
 | U-charlie | Regression of ΔEM on ΔHit across pairs | Not done; named in Limitations as an alternative summary. | M §7 |
 
-Not changed by design: authors and affiliations (awaiting co-author details), acknowledgement of the second annotator
-(awaiting the author's decision), English edit by a senior colleague.
+Authors: Haorui Fu added as co-author (second annotator; ran Phases 4–5); affiliation address added. Language edit done in-house
+(no external editor).
