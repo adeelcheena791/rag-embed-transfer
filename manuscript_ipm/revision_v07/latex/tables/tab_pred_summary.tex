@@ -1,7 +1,7 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{Registered predictions and the pre-specified scaling question, one row per prediction. Phase: the phase whose design document registered it. Supplementary Table~\ref{S-tab:predictions} gives every scope with its evidence.}
+\caption{Registered predictions and pre-specified two-sided questions, one row per prediction or question. Phase: the phase whose design document registered it (Phase~5 on OSF before its data existed). Supplementary Table~\ref{S-tab:predictions} gives every scope with its evidence.}
 \label{tab:predsum}
 \begin{tabular}{lcL{0.47\linewidth}L{0.33\linewidth}}
 \toprule
@@ -23,7 +23,15 @@ P10 & 4 & Every HotpotQA $T(R)$ with Both@5 has an upper bound below 1 (Qwen3 1.
 P11 & 4 & Closed-book EM of Qwen3-8B exceeds that of Qwen3-1.7B & met in both scopes \\
 Q4 & 4 & Does $\bar T$ change from Qwen3-1.7B to Qwen3-8B? (two-sided) & NQ: no change detected; HotpotQA: rises; Both@5: rises \\
 Q4-G & 4 & Does $\bar T$ change from Gemma~3 1B to 4B? (two-sided) & NQ: no change detected; HotpotQA: rises; Both@5: rises \\
+\midrule
+Q5 & 5 & Does $\bar T$ change from Qwen3-1.7B to 8B at higher precision? & n.c.\,/\,rises\,/\,rises \\
+P12 & 5 & The Q5 contrast on HotpotQA (Both@5) has a lower bound above 0 & met \\
+Q6 & 5 & Does precision change $\bar T$ at each Qwen3 size? & 1.7B: n.c.\,/\,rises\,/\,rises; 4B: n.c.\,/\,n.c.\,/\,n.c.; 8B: n.c.\,/\,n.c.\,/\,n.c. \\
+P13 & 5 & EM with both supporting passages exceeds EM with one (five 4-bit readers) & met for all five \\
+Q7 & 5 & Does that gain change with reader size? & Qwen3: rises; Gemma~3: rises \\
+Q8 & 5 & Does $\bar T$ change from Qwen3-1.7B to 8B under an abstention prompt (NQ)? & no change detected \\
+Q9 & 5 & Does two-encoder $\bar T$ change from the smallest to the largest reader (all queries)? & Qwen3: n.c.\,/\,rises\,/\,rises; Gemma~3: rises\,/\,rises\,/\,rises \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\footnotesize Q4 and Q4-G are two-sided questions without a predicted direction; ``rises'' means that the 95\% interval of the paired difference of $\bar T$ excludes 0 with a positive estimate. P1, P2 and P4 in the Phase~1 Qwen2.5--NQ cell are not confirmatory (Section~\ref{sec:prereg}).}
+\par\smallskip\parbox{\linewidth}{\footnotesize Q4--Q9 are two-sided questions without a predicted direction; ``rises'' means that the 95\% interval of the paired difference excludes 0 with a positive estimate; n.c.: no change detected. Readings are given as NQ\,/\,HotpotQA Hit@5\,/\,HotpotQA Both@5 where three are listed. P1, P2 and P4 in the Phase~1 Qwen2.5--NQ cell are not confirmatory (Section~\ref{sec:prereg}).}
 \end{table*}

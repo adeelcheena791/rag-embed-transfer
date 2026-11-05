@@ -77,9 +77,43 @@ Table~\ref{tab:scaling_em} gives EM for every Phase~4 reader and condition, Tabl
 \input{tables/tab_scaling_T}
 \input{tables/tab_bridge}
 
-Table~\ref{tab:posthoc_like} gives the post hoc pooled ratios behind main-paper Table~\ref{M-tab:posthoc}: every reader on the basis of the 14B and 12B readers, and every reader on all queries with token F1 or answer containment in the numerator.
+Fig.~\ref{fig:scaling} shows the Phase~4 pooled ratios over five encoders against reader size, and Fig.~\ref{fig:hitmiss} the EM on hits and misses behind main-paper Table~\ref{M-tab:scaling_cond}. Table~\ref{tab:posthoc} gives post hoc tests of reader size from the Phase~4 outputs, and Table~\ref{tab:posthoc_like} the pooled ratios behind it: every reader on the basis of the 14B and 12B readers in Phase~4 (the leading 1,000 queries), and every reader on all queries with token F1 or answer containment in the numerator. Phase~5 replaced the 1,000-query basis of the 14B and 12B readers by all queries (main-paper Table~\ref{M-tab:largefull}).
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig14_reader_scaling.pdf}
+\caption{Phase~4: pooled transfer ratio $\bar T$ (main-paper Eq.~\ref{M-eq:pooled}) against reader size, with 95\% bootstrap intervals. Filled circles: all queries, five dense encoders pooled. Open circles: Qwen3-14B and Gemma~3 12B on the leading 1,000 queries with bge-large and e5-base-v2 pooled, a different basis (Table~\ref{tab:posthoc_like}; all-query values in main-paper Table~\ref{M-tab:largefull}). Crosses: Qwen3-0.6B, which mostly answered in sentences and is not interpreted. Dashed line: $\bar T=1$.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig15_hit_miss_scaling.pdf}
+\caption{Exact match of e5-base-v2 on questions with a Hit@5 hit (solid) and with a miss (dashed), and closed-book EM (dotted), against reader size (Phase~4). Qwen3-14B and Gemma~3 12B: leading 1,000 queries. Qwen3-0.6B mostly answered in sentences, so its EM is near zero in every condition.}
+\label{fig:hitmiss}
+\end{figure}
+
+\input{tables/tab_posthoc}
 \input{tables/tab_posthoc_like}
+
+\section{Phase~5: additional results}\label{sec:phase5}
+Table~\ref{tab:phase5pred} gives the outcome of every Phase~5 question and prediction. Fig.~\ref{fig:precision} plots the precision control of main-paper Table~\ref{M-tab:precision}, and Table~\ref{tab:abstention} the abstention part. Under prompt A3 both readers rarely abstained, and EM on retrieval misses hardly changed (Qwen3-8B: \ev{V8.d.q8.missA1} under A1, \ev{V8.d.q8.missA3} under A3); the pooled ratios were somewhat higher under A3 for both readers, and the change with reader size was not detected under either prompt.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig18_precision.pdf}
+\caption{Precision control (Phase~5, Part~Q): pooled transfer ratio $\bar T$ (five dense encoders, all queries) of Qwen3 at 4 bits (open markers, Phase~4) and at higher precision (filled markers; 16 bits for 1.7B, 8 bits for 4B and 8B), with 95\% bootstrap intervals.}
+\label{fig:precision}
+\end{figure}
+
+\input{tables/tab_phase5pred}
+\input{tables/tab_abstention}
+
+\section{Post hoc analyses requested in review}\label{sec:review}
+Table~\ref{tab:variants} gives three post hoc variants of the pooled ratio, defined in main-paper Section~\ref{M-sec:ratio}: an answer-aware denominator, normalisation by gold-passage EM, and the ratio on closed-book failures. Table~\ref{tab:joinsel} compares the queries in the NQ generation set with the judged queries that did not join to NQ-open. All three variants keep the NQ ratio well below 1; the answer-aware ratio is higher than the label-based one because the answer-aware retrieval gain is smaller. On HotpotQA with Both@5, the headroom-normalised ratio rose with reader size in both families, as the unadjusted ratio did, and the closed-book-failure ratio was higher for the larger reader of each family (no contrast was computed for it, because the question sets differ between readers).
+
+\input{tables/tab_variants}
+\input{tables/tab_joinsel}
 
 \section{Where the gain sits: Phase~2 readers}\label{sec:decomp}
 \paragraph{Query-level accounting}
@@ -93,7 +127,7 @@ These groups are defined by retrieval outcomes and are not randomised, so they d
 Table~\ref{tab:answerstr} checks the label-sparsity reading for NQ. Among the Hit@5 misses of the dense encoders, \ev{V6.as.miss.sub.dense} had a reference answer string in their top five passages on the sub-corpus (e5-base-v2: \ev{V6.as.miss.sub.R5} \ev{V6.as.miss.sub.R5.ci} of \ev{V6.as.miss.sub.R5.n} misses) and \ev{V6.as.miss.full.dense} on the full corpus; for BM25 the share was \ev{V6.as.miss.sub.R0}. Among hits it was \ev{V6.as.hit.all}. The check is lexical and incomplete in both directions. A passage can mention the answer without supporting it, and the gold passages themselves contained an answer string for only \ev{V6.as.gold} \ev{V6.as.gold.ci} of the queries. Even so, a large part of what Hit@5 counts as a miss gave the reader a passage with the answer in it.
 
 \paragraph{Human audit of misses}
-The registered audit checks this by hand. From the \ev{V6.as.miss.sub.R5.n} sub-corpus Hit@5 misses of e5-base-v2, 100 were drawn with a fixed seed, and one of the authors labelled them without seeing the reader's answer or the automatic flag (Table~\ref{tab:humanaudit}). A retrieved passage contained a correct answer for \ev{V6.au.A.yes} of the 100 questions (Wilson 95\% interval \ev{V6.au.A.yes.ci}), none did for \ev{V6.au.A.no}, and \ev{V6.au.A.unsure} were unclear. All \ev{V6.au.B.yes} of these passages were about the question's subject, so they were relevant passages without a gold label rather than chance mentions. The automatic check had flagged \ev{V6.au.auto} of the same 100 and agreed with the human label on \ev{V6.au.agree} items labelled yes or no ($\kappa$ = \ev{V6.au.kappa}; not pre-specified). On a second screen, the annotator judged the reader's answer correct for \ev{V6.au.C.yes} of the 100 (\ev{V6.au.C.yes.ci}), against \ev{V6.au.EM} counted by EM. Of the \ev{V6.au.CyEM0} correct answers with EM 0, \ev{V6.au.D.yes} differed from a reference only by an alias or formatting, and \ev{V6.au.D.no} were correct answers that no reference listed. In this sample, Hit@5 counted relevant evidence as missing, and EM counted correct answers as wrong.
+The registered audit checks this by hand. From the \ev{V6.as.miss.sub.R5.n} sub-corpus Hit@5 misses of e5-base-v2, 100 were drawn with a fixed seed, and one of the authors labelled them without seeing the reader's answer or the automatic flag (Table~\ref{tab:humanaudit}). A retrieved passage contained a correct answer for \ev{V6.au.A.yes} of the 100 questions (Wilson 95\% interval \ev{V6.au.A.yes.ci}), none did for \ev{V6.au.A.no}, and \ev{V6.au.A.unsure} were unclear. All \ev{V6.au.B.yes} of these passages were about the question's subject, so they were relevant passages without a gold label rather than chance mentions. The automatic check had flagged \ev{V6.au.auto} of the same 100 and agreed with the human label on \ev{V6.au.agree} items labelled yes or no ($\kappa$ = \ev{V6.au.kappa}; not pre-specified). On a second screen, the annotator judged the reader's answer correct for \ev{V6.au.C.yes} of the 100 (\ev{V6.au.C.yes.ci}), against \ev{V6.au.EM} counted by EM. Of the \ev{V6.au.CyEM0} correct answers with EM 0, \ev{V6.au.D.yes} differed from a reference only by an alias or formatting, and \ev{V6.au.D.no} were correct answers that no reference listed. In this sample, Hit@5 counted relevant evidence as missing, and EM counted correct answers as wrong. In Phase~5 a second annotator, without access to the original annotator's labels, labelled the opening screen of the same 100 items. The second annotator marked \ev{V8.k.yes2} items yes and \ev{V8.k.unsure2} unsure. Agreement on yes against not-yes was \ev{V8.k.bin.agree} ($\kappa$ = \ev{V8.k.bin} \ev{V8.k.bin.ci}); over yes, no and unsure, $\kappa$ was \ev{V8.k.3} \ev{V8.k.3.ci}; and on the \ev{V8.k.dec.n} items both annotators decided, they agreed on every item. Disagreements were between a decided label and ``unsure''. Of the \ev{V8.k.bothyes} items both marked yes, both chose the same passage for \ev{V8.k.samep}. Intervals for $\kappa$ are percentile bootstrap intervals over items.
 
 \input{tables/tab_transitions}
 \input{tables/tab_transdetail}
@@ -228,6 +262,7 @@ We list every departure from the registered design.
 \item \textbf{Phase~1 deviations.} We dropped the planned RAGAS cross-check, because its local deployment needed infrastructure that was untested on our hardware. We did not run the planned Matryoshka dimension ablation for Qwen3-Embedding-0.6B, so dimension and model are confounded in our cost comparison. The design planned two annotators for the judge validation; one took part. One gold-passage output reached the token limit, so the judge scored 499 instead of 500 gold items. The initial Phase~1 reading session stopped before generating because a notebook cell ran before the restore step; it was rerun with unchanged code. We estimated the Phase~1 CPU benchmark at one hour; it took eight hours and 24 minutes. This used free quota but changed no data.
 \item \textbf{Failure log.} The design promised one machine-readable failure log. Failures were recorded instead in two dated design addenda and in the session logs.
 \item \textbf{Phase~3 human audit.} The audit ran as registered, with one change of tool: the annotator labelled the items in a web page instead of the planned spreadsheet, because the spreadsheet's selection lists did not work on the annotator's computer. The page showed the same items in the same order, showed neither the gold passage nor the automatic flag, and opened the reader's answers only after all 100 passage labels were complete. Passage labels could still be changed after that point, and the export records only the time of each item's last change. The Phase~3 session itself ran as registered, with no failed run.
+\item \textbf{Phase~5.} Phase~5 ran as registered in addendum v0.6, with every reader on its full sample; no fallback was used and no run failed. The second-annotator page had a display fault: a style rule overrode the hidden state of the second screen, so its questions about the reader's answer were visible on the opening screen, without the answer. The second annotator never opened the second screen, so those labels were made without the answer and are not used; the opening-screen labels are unaffected.
 \item \textbf{Phase~4.} Phase~4 ran as registered in addenda v0.5 and v0.5.1. Both large readers passed the latency check and ran on their full 1,000-query samples. The results archive lists a stale copy of its own manifest, a defect of the packing step that affects no data file. No run failed or was repeated.
 \end{enumerate}
 No run was repeated to obtain a different result, and no result was discarded.

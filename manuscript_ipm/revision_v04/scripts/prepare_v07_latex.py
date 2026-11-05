@@ -18,7 +18,7 @@ SRC = ROOT / "manuscript_ipm/revision_v04/latex"
 DST = ROOT / "manuscript_ipm/revision_v07/latex"
 MAIN_TABLES = {"tab_transfer", "tab_scaling", "tab_scaling_cond", "tab_cost"}
 MAIN_LABELS = {"eq:ratio", "eq:pooled", "eq:decomp", "tab:transfer", "tab:scaling", "tab:scaling_cond", "tab:cost",
-               "tab:predsum", "tab:related", "tab:posthoc", "sec:prereg", "sec:ratio", "app:prompts", "app:prereg"}
+               "tab:predsum", "tab:related", "sec:prereg", "sec:ratio", "app:prompts", "app:prereg"}
 RENAME = {"app:judge": "sec:judge"}
 TEXT = {"tab_humanaudit": [("Blinded human audit", "Human audit"), ("one annotator, the author", "one annotator, one of the authors"),
                            ("Qwen reader", "Qwen2.5 reader")],

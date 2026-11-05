@@ -318,8 +318,8 @@ def fig_conditional():
 
 
 def fig_phases():
-    fig, ax = plt.subplots(figsize=(M.DOUBLE, 4.15))
-    ax.set_xlim(-0.15, 12.45), ax.set_ylim(0, 7.95), ax.axis("off")
+    fig, ax = plt.subplots(figsize=(M.DOUBLE, 5.15))
+    ax.set_xlim(-0.15, 12.45), ax.set_ylim(0, 10.0), ax.axis("off")
     p1 = [("Design v0.2\n(registered)", "#ffffff"), ("Retrieval\n7 methods, NQ\n+ cost", "#e9f1fb"),
           ("Reader Qwen2.5\nNQ, 9\nconditions", "#fdeee5"), ("Ablations\ntop-k,\nabstention", "#fdeee5"),
           ("LLM judge\n(excluded)", "#f2f2f2")]
@@ -330,9 +330,12 @@ def fig_phases():
           ("Both readers,\nfull-corpus\nretrieval", "#fdeee5"), ("Answer strings,\nhuman audit\nof 100 misses", "#f2f2f2")]
     p4 = [("Addendum v0.5,\nv0.5.1, P9–P11,\nQ4 (registered)", "#ffffff"), ("Frozen inputs:\nstored top-5\npassage ids", "#e9f1fb"),
           ("Qwen3 0.6–14B,\nGemma 3 1–12B\n(Ollama)", "#fdeee5"), ("Stack bridge,\ndeterminism", "#f2f2f2")]
+    p5 = [("Addendum v0.6\nP12–P13, Q5–Q9\n(OSF)", "#ffffff"), ("Precision:\nQwen3 16/8-bit", "#fdeee5"),
+          ("Composition:\none vs both\nsupporting", "#fdeee5"), ("Abstention\nprompt A3", "#fdeee5"),
+          ("14B, 12B on\nall queries;\n2nd annotator", "#f2f2f2")]
     w = 1.85
-    rows = ((p1, 6.2, "Phase 1 (Kaggle T4)"), (p2, 4.15, "Phase 2 (Kaggle T4)"), (p3, 2.1, "Phase 3 (Kaggle T4)"),
-            (p4, 0.05, "Phase 4 (laptop GPU)"))
+    rows = ((p1, 8.25, "Phase 1 (Kaggle T4)"), (p2, 6.2, "Phase 2 (Kaggle T4)"), (p3, 4.15, "Phase 3 (Kaggle T4)"),
+            (p4, 2.1, "Phase 4 (laptop GPU)"), (p5, 0.05, "Phase 5 (laptop GPU)"))
     for items, y, lab in rows:
         ax.text(0.0, y + 1.5, lab, fontsize=7.5, weight="bold", color=M.INK)
         for i, (tx, c) in enumerate(items):
@@ -342,7 +345,7 @@ def fig_phases():
                 M._arrow(ax, x - 0.22, y + 0.65, x, y + 0.65)
     for i, (c, t) in enumerate((("#ffffff", "design document"), ("#e9f1fb", "retrieval runs"),
                                 ("#fdeee5", "reader runs"), ("#f2f2f2", "checks and audits"))):
-        y0 = 3.05 - i * 0.42
+        y0 = 5.1 - i * 0.42
         ax.add_patch(plt.Rectangle((10.2, y0), 0.32, 0.26, fc=c, ec=M.INK3, lw=0.7))
         ax.text(10.62, y0 + 0.13, t, va="center", fontsize=6.4, color=M.INK2)
     save(fig, "fig16_phases")

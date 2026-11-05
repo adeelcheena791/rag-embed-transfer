@@ -31,7 +31,12 @@ CORE_G = ["Gemma3-1B", "Gemma3-4B"]
 DENSE = ["R2", "R3", "R4", "R5", "R6"]
 
 
+SEEN = set()
+
+
 def add(cid, value, desc, source="v05_analysis.json"):
+    assert cid not in SEEN, f"duplicate macro id {cid}"
+    SEEN.add(cid)
     MAC.append(f"\\expandafter\\def\\csname ev@{cid}\\endcsname{{{value}}}")
     LED.append([cid, desc, value, source, "make_v07_tex.py", "computed from committed outputs"])
 
@@ -96,6 +101,25 @@ STATEMENT = {
 }
 
 
+def phase5_rows():
+    """Phase 5 rows of the summary table, read from paper_outputs/v06/v06_analysis.json."""
+    V = json.load(open(ROOT / "paper_outputs/v06/v06_analysis.json"))
+    ab = lambda r: "n.c." if r == "no change detected" else r
+    tri = lambda d: "\\,/\\,".join(ab(d[k]["reading"]) for k in ("nq|hit@5", "hp|hit@5", "hp|both@5"))
+    Q, E, D, L = V["partQ"], V["partE"], V["partD"], V["partL"]
+    q6 = "; ".join(f"{h.split('-')[1]}: {tri(Q['Q6'][h])}" for h in ("Qwen3-1.7B-fp16", "Qwen3-4B-q8", "Qwen3-8B-q8"))
+    met = lambda b: "met" if b else r"\textbf{not met}"
+    return [
+        rf"Q5 & 5 & Does $\bar T$ change from Qwen3-1.7B to 8B at higher precision? & {tri(Q['Q5'])} \\",
+        rf"P12 & 5 & The Q5 contrast on HotpotQA (Both@5) has a lower bound above 0 & {met(Q['P12']['met'])} \\",
+        rf"Q6 & 5 & Does precision change $\bar T$ at each Qwen3 size? & {q6} \\",
+        rf"P13 & 5 & EM with both supporting passages exceeds EM with one (five 4-bit readers) & {met(E['P13']['met'])} for all five \\",
+        rf"Q7 & 5 & Does that gain change with reader size? & Qwen3: {E['Q7']['Qwen3-8B - Qwen3-1.7B']['reading']}; Gemma~3: {E['Q7']['Gemma3-4B - Gemma3-1B']['reading']} \\",
+        rf"Q8 & 5 & Does $\bar T$ change from Qwen3-1.7B to 8B under an abstention prompt (NQ)? & {D['Q8']['reading']} \\",
+        rf"Q9 & 5 & Does two-encoder $\bar T$ change from the smallest to the largest reader (all queries)? & Qwen3: {tri(L['Q9']['Qwen3-14B - Qwen3-1.7B'])}; Gemma~3: {tri(L['Q9']['Gemma3-12B - Gemma3-1B'])} \\",
+    ]
+
+
 def predictions_summary(full):
     """One row per prediction, verdicts counted from the rows of the full table (Supplementary)."""
     import re as _re
@@ -122,10 +146,11 @@ def predictions_summary(full):
         rows.append(f"{key} & {phase} & {stmt} & {out} \\\\")
         if key in ("P6", "P8"):
             rows.append(r"\midrule")
+    rows += [r"\midrule"] + phase5_rows()
     body = r"""\begin{table*}[t]
 \centering
 \footnotesize
-\caption{Registered predictions and the pre-specified scaling question, one row per prediction. Phase: the phase whose design document registered it. Supplementary Table~\ref{S-tab:predictions} gives every scope with its evidence.}
+\caption{Registered predictions and pre-specified two-sided questions, one row per prediction or question. Phase: the phase whose design document registered it (Phase~5 on OSF before its data existed). Supplementary Table~\ref{S-tab:predictions} gives every scope with its evidence.}
 \label{tab:predsum}
 \begin{tabular}{lcL{0.47\linewidth}L{0.33\linewidth}}
 \toprule
@@ -134,7 +159,7 @@ ID & Phase & Prediction & Outcome \\
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\footnotesize Q4 and Q4-G are two-sided questions without a predicted direction; ``rises'' means that the 95\% interval of the paired difference of $\bar T$ excludes 0 with a positive estimate. P1, P2 and P4 in the Phase~1 Qwen2.5--NQ cell are not confirmatory (Section~\ref{sec:prereg}).}
+\par\smallskip\parbox{\linewidth}{\footnotesize Q4--Q9 are two-sided questions without a predicted direction; ``rises'' means that the 95\% interval of the paired difference excludes 0 with a positive estimate; n.c.: no change detected. Readings are given as NQ\,/\,HotpotQA Hit@5\,/\,HotpotQA Both@5 where three are listed. P1, P2 and P4 in the Phase~1 Qwen2.5--NQ cell are not confirmatory (Section~\ref{sec:prereg}).}
 \end{table*}
 """
     (TEX7 / "tables/tab_pred_summary.tex").write_text(body)
@@ -182,6 +207,11 @@ def main():
             add(f"V7.{nm}contr.{suf}", fx(c["diff"], 2, True), f"{key} paired difference of pooled T-bar, {ds}")
             add(f"V7.{nm}contr.{suf}.ci", ci(c["ci_lo"], c["ci_hi"]), f"{key} 95% CI, {ds}")
             add(f"V7.{nm}contr.{suf}.read", c["reading"], f"{key} reading fixed in the design, {ds}")
+    V6 = json.load(open(ROOT / "paper_outputs/v06/v06_analysis.json"))
+    ubs = [P["Q4"]["nq"]["ci_hi"], P["Q4-G"]["nq"]["ci_hi"], V6["partQ"]["Q5"]["nq|hit@5"]["ci_hi"],
+           V6["partL"]["Q9"]["Qwen3-14B - Qwen3-1.7B"]["nq|hit@5"]["ci_hi"]]
+    add("V8.nqub.min", fx(min(ubs)), "smallest upper bound of the NQ reader-size contrasts that read no change (Q4, Q4-G, Q5, Q9 Qwen3)", "v05/v06 analysis")
+    add("V8.nqub.max", fx(max(ubs)), "largest upper bound of the NQ reader-size contrasts that read no change (Q4, Q4-G, Q5, Q9 Qwen3)", "v05/v06 analysis")
     for key in ("P9", "P10", "P9-G"):
         pr = P[key]
         add(f"V7.{key}", "met" if pr["met"] else "not met", f"{key} verdict")
@@ -227,6 +257,7 @@ def main():
     meta = A["run_metadata"]["gen__qwen3_8b-q4_K_M__core.meta.json"]
     add("V7.ollama", meta["ollama_version"], "Ollama version")
     posthoc()
+    phase5()
     TEX7.mkdir(parents=True, exist_ok=True)
     (TEX7 / "numbers_v07.tex").write_text("% Generated by revision_v04/scripts/make_v07_tex.py. Do not edit.\n" + "\n".join(MAC) + "\n")
     with open(OUT / "evidence_ledger_v07_additions.csv", "w", newline="", encoding="utf-8") as f:
@@ -336,6 +367,120 @@ Reader & NQ, Hit@5 & HotpotQA, Hit@5 & HotpotQA, Both@5 & NQ, F1 & HotpotQA, F1 
 \end{table*}
 """
     (TEX7 / "tables/tab_posthoc_like.tex").write_text(tex)
+
+
+RS = {"Qwen3-1.7B": "q17", "Qwen3-4B": "q4", "Qwen3-8B": "q8", "Qwen3-14B": "q14", "Gemma3-1B": "g1", "Gemma3-4B": "g4",
+      "Gemma3-12B": "g12", "Qwen3-1.7B-fp16": "q17h", "Qwen3-4B-q8": "q4h", "Qwen3-8B-q8": "q8h",
+      "Qwen2.5-7B": "q25", "Llama-3.1-8B": "l31"}
+KS = {"nq|hit@5": "nq", "hp|hit@5": "hp", "hp|both@5": "hpb"}
+
+
+def phase5():
+    """Macros for Phase 5 (paper_outputs/v06/v06_analysis.json), the reviewer-requested post hoc analyses
+    (v06_posthoc2.json) and the inter-annotator agreement (audit_agreement_v06.json)."""
+    V = json.load(open(ROOT / "paper_outputs/v06/v06_analysis.json"))
+    W = json.load(open(ROOT / "paper_outputs/v06/v06_posthoc2.json"))
+    K = json.load(open(ROOT / "manuscript_ipm/revision_v04/outputs/audit_agreement_v06.json"))
+    s5, s2, sk = "v06_analysis.json", "v06_posthoc2.json", "audit_agreement_v06.json"
+    cv = lambda o, d=2: f"{fx(o.get('value', o.get('diff')), d)} {ci(o['ci_lo'], o['ci_hi'], d)}"
+    cs = lambda o, d=2: f"{fx(o['diff'], d, True)} {ci(o['ci_lo'], o['ci_hi'], d)}"
+    Q, E, D, L = V["partQ"], V["partE"], V["partD"], V["partL"]
+    for lb, d in Q["tbar"].items():
+        for k, t in KS.items():
+            add(f"V8.qt.{RS[lb]}.{t}", fx(d[k]["value"]), f"Part Q pooled T-bar {lb} {k}", s5)
+            add(f"V8.qt.{RS[lb]}.{t}.ci", ci(d[k]["ci_lo"], d[k]["ci_hi"]), f"CI Part Q T-bar {lb} {k}", s5)
+    for k, t in KS.items():
+        add(f"V8.q5.{t}", cs(Q["Q5"][k]), f"Q5 contrast {k}", s5)
+        add(f"V8.q5.{t}.read", Q["Q5"][k]["reading"], f"Q5 reading {k}", s5)
+        for h in ("Qwen3-1.7B-fp16", "Qwen3-4B-q8", "Qwen3-8B-q8"):
+            add(f"V8.q6.{RS[h]}.{t}", cs(Q["Q6"][h][k]), f"Q6 precision effect {h} {k}", s5)
+        add(f"V8.q6d.{t}", cs(Q["Q6_diff_8B_vs_1.7B"][k]), f"Q6 difference of precision effects 8B vs 1.7B {k}", s5)
+    for k, t in (("hp|hit@5 - nq|hit@5", "dd"), ("hp|both@5 - nq|hit@5", "ddb")):
+        add(f"V8.q5{t}", cs(Q["dataset_difference_Q5"][k]), f"Q5 dataset difference {k}", s5)
+    add("V8.P12", "met" if Q["P12"]["met"] else "not met", "P12 verdict", s5)
+    for h, v in Q["identical_answers"].items():
+        add(f"V8.ident.{RS[h]}", fx(v["share"]), f"identical normalised answers {h} vs 4-bit", s5)
+    rng_lbs = ["Qwen3-1.7B", "Qwen3-4B", "Qwen3-8B", "Gemma3-1B", "Gemma3-4B"]
+    for lb, d in E["readers"].items():
+        t = RS[lb]
+        add(f"V8.e.{t}.one", fx(d["em_one"]["mean"], 3), f"EM ONE {lb}", s5)
+        add(f"V8.e.{t}.both", fx(d["em_both"]["mean"], 3), f"EM BOTH {lb}", s5)
+        add(f"V8.e.{t}.d", cs(d["delta"], 3), f"composition gain {lb}", s5)
+        for ty in ("bridge", "comparison"):
+            add(f"V8.e.{t}.d.{ty}", fx(d["by_type"][ty]["delta"], 3, True), f"composition gain {lb} {ty}", s5)
+    add("V8.e.range", rng([E["readers"][lb]["delta"]["diff"] for lb in rng_lbs], 3), "range of composition gain, five 4-bit readers", s5)
+    add("V8.e.nbridge", f"{E['readers']['Qwen3-8B']['by_type']['bridge']['n']:,}", "bridge questions", s5)
+    add("V8.e.ncomp", f"{E['readers']['Qwen3-8B']['by_type']['comparison']['n']:,}", "comparison questions", s5)
+    add("V8.P13", "met" if E["P13"]["met"] else "not met", "P13 verdict", s5)
+    add("V8.P13.pmax", pv(max(v["p_holm"] for v in E["P13"]["per_reader"].values())), "largest Holm p in P13", s5)
+    add("V8.q7.q", cs(E["Q7"]["Qwen3-8B - Qwen3-1.7B"], 3), "Q7 Qwen3", s5)
+    add("V8.q7.q.read", E["Q7"]["Qwen3-8B - Qwen3-1.7B"]["reading"], "Q7 reading Qwen3", s5)
+    add("V8.q7.g", cs(E["Q7"]["Gemma3-4B - Gemma3-1B"], 3), "Q7 Gemma", s5)
+    add("V8.q7.g.read", E["Q7"]["Gemma3-4B - Gemma3-1B"]["reading"], "Q7 reading Gemma", s5)
+    sec = E["secondary_contrasts"]
+    add("V8.e7.q14", cs(sec["Qwen3-14B - Qwen3-1.7B"], 3), "composition gain 14B - 1.7B", s5)
+    add("V8.e7.g12", cs(sec["Gemma3-12B - Gemma3-1B"], 3), "composition gain 12B - 1B", s5)
+    add("V8.e7.hi", cs(sec["Qwen3-8B-q8 - Qwen3-1.7B-fp16"], 3), "composition gain 8B q8 - 1.7B fp16", s5)
+    for lb in ("Qwen3-1.7B", "Qwen3-8B"):
+        t = RS[lb]
+        add(f"V8.d.{t}.a1", cv(D[lb]["tbar_A1"]), f"two-encoder T-bar A1 {lb}", s5)
+        add(f"V8.d.{t}.a3", cv(D[lb]["tbar_A3"]), f"two-encoder T-bar A3 {lb}", s5)
+        add(f"V8.d.{t}.idk", fx(D[lb]["idk_rate"]["A3R5"], 3), f"IDK rate A3 e5 {lb}", s5)
+        add(f"V8.d.{t}.idkmiss", fx(D[lb]["idk_on_miss_R5"], 3), f"IDK rate on misses A3 {lb}", s5)
+        add(f"V8.d.{t}.missA1", fx(D[lb]["em_on_miss_R5"]["A1"], 3), f"EM on misses A1 {lb}", s5)
+        add(f"V8.d.{t}.missA3", fx(D[lb]["em_on_miss_R5"]["A3"], 3), f"EM on misses A3 {lb}", s5)
+    add("V8.q8", cs(D["Q8"]), "Q8 contrast", s5)
+    add("V8.q8.read", D["Q8"]["reading"], "Q8 reading", s5)
+    for lb, d in L["tbar_two_encoder"].items():
+        for k, t in KS.items():
+            add(f"V8.lt.{RS[lb]}.{t}", cv(d[k]), f"two-encoder T-bar all queries {lb} {k}", s5)
+    for c, t in (("Qwen3-14B - Qwen3-1.7B", "q"), ("Gemma3-12B - Gemma3-1B", "g")):
+        for k, kk in KS.items():
+            add(f"V8.q9.{t}.{kk}", cs(L["Q9"][c][k]), f"Q9 {c} {k}", s5)
+            add(f"V8.q9.{t}.{kk}.read", L["Q9"][c][k]["reading"], f"Q9 reading {c} {k}", s5)
+        dd = L["dataset_difference_Q9"]
+        add(f"V8.q9dd.{t}", cs(dd[f"{c}: hp|hit@5 - nq|hit@5"]), f"Q9 dataset difference Hit@5 {c}", s5)
+        add(f"V8.q9ddb.{t}", cs(dd[f"{c}: hp|both@5 - nq|hit@5"]), f"Q9 dataset difference Both@5 {c}", s5)
+    for lb, v in L["determinism_overlap"].items():
+        add(f"V8.det.{RS[lb]}", fx(v["identical_raw"], 3), f"identical outputs on rerun {lb}", s5)
+        add(f"V8.det.{RS[lb]}.em", fx(v["same_em"], 3), f"same EM on rerun {lb}", s5)
+    # reviewer-requested post hoc
+    A = W["answer_aware"]
+    for lb in ("Qwen3-1.7B", "Qwen3-4B", "Qwen3-8B", "Gemma3-1B", "Gemma3-4B", "Qwen2.5-7B", "Llama-3.1-8B"):
+        add(f"V8.aa.{RS[lb]}", cv(A[lb]), f"answer-aware NQ T-bar {lb}", s2)
+    add("V8.aa.range", rng([A[lb]["value"] for lb in ("Qwen3-1.7B", "Qwen3-4B", "Qwen3-8B", "Gemma3-1B", "Gemma3-4B", "Qwen2.5-7B", "Llama-3.1-8B")]), "range answer-aware NQ T-bar", s2)
+    add("V8.aa.ubmax", fx(max(A[lb]["ci_hi"] for lb in ("Qwen3-1.7B", "Qwen3-4B", "Qwen3-8B", "Gemma3-1B", "Gemma3-4B", "Qwen2.5-7B", "Llama-3.1-8B"))), "largest upper bound answer-aware", s2)
+    add("V8.aa.c4", cs(A["Q4_contrast"]), "answer-aware Q4 contrast", s2)
+    add("V8.aa.c4g", cs(A["Q4G_contrast"]), "answer-aware Q4-G contrast", s2)
+    add("V8.aa.dah", fx(A["sum_dAHit"]), "summed answer-aware retrieval gain", s2)
+    add("V8.aa.dh", fx(A["sum_dHit"]), "summed Hit@5 gain", s2)
+    for k, t in KS.items():
+        h = W["headroom"][k]
+        add(f"V8.hn.{t}.c4", cs(h["Q4_contrast"]), f"headroom-normalised Q4 contrast {k}", s2)
+        add(f"V8.hn.{t}.c4g", cs(h["Q4G_contrast"]), f"headroom-normalised Q4-G contrast {k}", s2)
+        add(f"V8.hn.{t}.range", rng([h[lb]["value"] for lb in rng_lbs]), f"headroom-normalised T-bar range {k}", s2)
+        cb = W["cb_fail"][k]
+        add(f"V8.cbf.{t}.q", rng([cb[lb]["value"] for lb in ("Qwen3-1.7B", "Qwen3-4B", "Qwen3-8B")]), f"T-bar on closed-book failures, Qwen3 range {k}", s2)
+        add(f"V8.cbf.{t}.g", rng([cb[lb]["value"] for lb in ("Gemma3-1B", "Gemma3-4B")]), f"T-bar on closed-book failures, Gemma range {k}", s2)
+        for lb in rng_lbs:
+            add(f"V8.cbf.{t}.{RS[lb]}", fx(cb[lb]["value"]), f"T-bar on closed-book failures {lb} {k}", s2)
+            add(f"V8.cbf.{t}.{RS[lb]}.n", f"{cb[lb]['n']:,}", f"closed-book failures {lb} {k}", s2)
+            add(f"V8.hn.{t}.{RS[lb]}", fx(h[lb]["value"]), f"headroom-normalised T-bar {lb} {k}", s2)
+    J = W["join"]
+    add("V8.join.maxabs", fx(max(abs(v["diff"]) for v in J.values()), 3), "largest |Hit@5 joined - unjoined|", s2)
+    add("V8.join.nun", f"{J['R1']['n_unjoined']:,}", "unjoined judged NQ queries", s2)
+    # inter-annotator agreement
+    add("V8.k.bin", fx(K["A_yes_vs_not"]["kappa"]), "kappa yes vs not (A)", sk)
+    add("V8.k.bin.ci", ci(*K["A_yes_vs_not"]["kappa_ci95"]), "kappa CI yes vs not", sk)
+    add("V8.k.bin.agree", fx(K["A_yes_vs_not"]["agreement"]), "agreement yes vs not", sk)
+    add("V8.k.3", fx(K["A_three_category"]["kappa"]), "kappa three categories", sk)
+    add("V8.k.3.ci", ci(*K["A_three_category"]["kappa_ci95"]), "kappa CI three categories", sk)
+    add("V8.k.dec.n", str(K["A_both_decided"]["n"]), "items both annotators decided", sk)
+    add("V8.k.dec.agree", fx(K["A_both_decided"]["agreement"]), "agreement on decided items", sk)
+    add("V8.k.yes2", str(K["counts_second"]["yes"]), "second annotator yes count", sk)
+    add("V8.k.unsure2", str(K["counts_second"]["unsure"]), "second annotator unsure count", sk)
+    add("V8.k.bothyes", str(K["both_yes"]["n"]), "both yes", sk)
+    add("V8.k.samep", str(K["both_yes"]["same_passage"]), "same passage among both yes", sk)
 
 
 if __name__ == "__main__":
