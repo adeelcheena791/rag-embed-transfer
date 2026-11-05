@@ -27,3 +27,9 @@ The second annotator's file (`second_annotator_labels.json`) has all 100 Screen 
 (`revealed_at` = null). A CSS rule on the page (`.panel{display:grid}`) overrode the `hidden` attribute, so the Screen 2
 questions were visible on Screen 1 without the reader's answer; the C and D labels in the file were made without the answer
 and are not used. Agreement on Screen 1: `manuscript_ipm/revision_v04/scripts/audit_agreement_v06.py`.
+
+## Reader-answer labels (2026-11-05)
+Because the Screen 2 labels could not be used, the second annotator labels the reader answers again on a separate page,
+`answer_labels_page.html` (built by `manuscript_ipm/revision_v04/scripts/make_audit_page_c.py`, committed before any label).
+Same 100 items, same order, same C and D questions as the original Screen 2; no labels of the original annotator are shown.
+The second annotator has already seen the study's aims (co-author), which the paper states. Output: `answer_labels.json`.
