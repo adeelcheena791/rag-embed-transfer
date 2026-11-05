@@ -1,6 +1,6 @@
 # Adversarial review log (Gate 7) — 2026-10-16
 
-These are **AI review passes** run by Claude on the draft, one role at a time. They are a coverage aid, not human peer review,
+These are **AI review passes** run by an AI assistant on the draft, one role at a time. They are a coverage aid, not human peer review,
 and must not be described as peer review anywhere.
 
 | ID | Pass | Severity | Issue | Resolution | Status |

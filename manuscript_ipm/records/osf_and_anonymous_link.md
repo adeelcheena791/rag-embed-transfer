@@ -8,7 +8,7 @@
 4. Registrations → New registration → "OSF Preregistration" or "Open-Ended Registration"; attach the uploaded files; choose an
    **embargo** (e.g. 12 months) so it stays private until publication.
 5. In the project: Settings → View-only links → create a link with **"Anonymize"** ticked. Send that link to the author
-   (Claude) for the anonymised manuscript; the named DOI goes on the title page later.
+   for the anonymised manuscript; the named DOI goes on the title page later.
 
 ## 2. Anonymous code link for reviewers (anonymous.4open.science)
 1. Open https://anonymous.4open.science and sign in with GitHub.

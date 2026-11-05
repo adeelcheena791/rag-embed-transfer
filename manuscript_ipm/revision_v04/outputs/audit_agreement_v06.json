@@ -1,0 +1,49 @@
+{
+ "n_items": 100,
+ "second_annotator_revealed_at": null,
+ "counts_first": {
+  "no": 53,
+  "yes": 41,
+  "unsure": 6
+ },
+ "counts_second": {
+  "no": 39,
+  "yes": 41,
+  "unsure": 20
+ },
+ "A_three_category": {
+  "agreement": 0.8,
+  "kappa": 0.6738421395955644,
+  "kappa_ci95": [
+   0.5605051041480523,
+   0.7847405800786947
+  ]
+ },
+ "A_yes_vs_not": {
+  "agreement": 0.94,
+  "kappa": 0.8759818106655641,
+  "kappa_ci95": [
+   0.7719734660033168,
+   0.9594155844155844
+  ]
+ },
+ "A_both_decided": {
+  "n": 77,
+  "agreement": 1.0,
+  "kappa": 1.0
+ },
+ "crosstab": {
+  "no|no": 39,
+  "yes|yes": 38,
+  "unsure|unsure": 3,
+  "yes|unsure": 3,
+  "unsure|yes": 3,
+  "no|unsure": 14
+ },
+ "both_yes": {
+  "n": 38,
+  "same_passage": 32,
+  "B_agree": 36
+ },
+ "screen2_labels_second": "not used (Screen 2 never opened; answer not shown)"
+}

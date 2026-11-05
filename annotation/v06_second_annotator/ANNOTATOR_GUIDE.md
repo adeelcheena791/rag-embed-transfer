@@ -21,3 +21,9 @@ annotator's labels to measure agreement, so **work on your own**.
    - C: Is the reader's answer factually correct? D (only if C is yes and EM is 0): is the difference only an alias or format?
 4. Press **Download (JSON)**. Send the file `second_annotator_labels.json` (from your Downloads folder) to the author.
    If the download does not work, press "Get my labels", copy the text and send it instead.
+
+## Record (2026-11-05)
+The second annotator's file (`second_annotator_labels.json`) has all 100 Screen 1 labels. Screen 2 was never opened
+(`revealed_at` = null). A CSS rule on the page (`.panel{display:grid}`) overrode the `hidden` attribute, so the Screen 2
+questions were visible on Screen 1 without the reader's answer; the C and D labels in the file were made without the answer
+and are not used. Agreement on Screen 1: `manuscript_ipm/revision_v04/scripts/audit_agreement_v06.py`.
