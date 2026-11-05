@@ -334,8 +334,8 @@ def fig_phases():
           ("Composition:\none vs both\nsupporting", "#fdeee5"), ("Abstention\nprompt A3", "#fdeee5"),
           ("14B, 12B on\nall queries;\n2nd annotator", "#f2f2f2")]
     w = 1.85
-    rows = ((p1, 8.25, "Phase 1 (Kaggle T4)"), (p2, 6.2, "Phase 2 (Kaggle T4)"), (p3, 4.15, "Phase 3 (Kaggle T4)"),
-            (p4, 2.1, "Phase 4 (laptop GPU)"), (p5, 0.05, "Phase 5 (laptop GPU)"))
+    rows = ((p1, 8.25, "Phase 1"), (p2, 6.2, "Phase 2"), (p3, 4.15, "Phase 3"),
+            (p4, 2.1, "Phase 4"), (p5, 0.05, "Phase 5"))
     for items, y, lab in rows:
         ax.text(0.0, y + 1.5, lab, fontsize=7.5, weight="bold", color=M.INK)
         for i, (tx, c) in enumerate(items):
