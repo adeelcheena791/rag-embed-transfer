@@ -1,15 +1,15 @@
 \begin{abstract}
-Retrieval-augmented generation (RAG) systems are usually built around the embedding model with the best retrieval score, but a retrieval gain helps users only if the reader turns it into correct answers. We measured how much of a paired retrieval gain reaches the answer and how this depends on the reader. On Natural Questions (NQ) and HotpotQA, we compared BM25 and six open embedding models in five phases with pre-specified predictions, expressing the exact-match (EM) gain over a small baseline encoder per unit of Hit@5 gain. We then froze the retrieved passages and replayed them to readers from two families, Qwen3 (1.7--14B parameters) and Gemma~3 (1--12B), repeated the comparison at higher numeric precision, and changed single passages to test the use of multi-hop evidence. On NQ, dense encoders gained \ev{T.lnq.R4}--\ev{T.lnq.R3} EM points per Hit@5 point with two 7--8B readers, also on the full corpus. With passages frozen, no reader exceeded an upper bound of \ev{V8.lt.nq.ubmax}, and the ratio rose only modestly with reader size (\ev{V8.sl.nq.all} per doubling; not detected within Qwen3). On HotpotQA, the ratio scored by complete evidence (Both@5) rose in both families, from \ev{V8.lt.q17.hpb} to \ev{V8.lt.q14.hpb} for Qwen3, and held at 8- and 16-bit precision. Replacing one distractor with the second supporting passage raised EM by \ev{V8.e.range}, more for larger readers, whereas on NQ larger readers also answered more questions without the gold passage. Encoder throughput differed \ev{E7.ratio.R1R6}-fold. Encoders should therefore be evaluated with the reader that will use them.
+Retrieval-augmented generation (RAG) systems are usually built around the embedding model with the best retrieval score, yet a retrieval gain matters only insofar as the reader turns it into correct answers. We ask how large that share is and what determines it. We use a frozen-passage protocol: retrieval runs are stored once and replayed to every reader, the exact-match (EM) gain over a baseline encoder is expressed per unit of retrieval gain, and multi-hop evidence is varied one passage at a time. An exact decomposition shows that this transfer ratio is governed by the reader's accuracy with versus without relevant evidence: better reading raises it, and answering from memory lowers it. We applied it to BM25 and six open embedding models on Natural Questions (NQ) and HotpotQA, with ten open readers of 0.6B--14B parameters, in five pre-specified phases. On NQ, each Hit@5 point gained bought \ev{T.lnq.R4}--\ev{T.lnq.R3} EM points, and the ratio stayed far below 1 for every reader: larger readers improved with and without the gold passage alike, so it rose only slightly with size. On HotpotQA, scored by retrieval of both supporting passages, the ratio rose with reader size in both families and persisted at higher numeric precision, and supplying the second supporting passage raised EM more for larger readers. EM ranked the encoders almost as Hit@5 did, but the size of the answer gain depended on the reader; the benefit of an encoder upgrade should therefore be estimated with the reader that will be deployed.
 \end{abstract}
 
 \begin{highlights}
-\item Frozen passages isolate how much retrieval gain readers turn into answers
-\item On NQ, one Hit@5 point gained bought \ev{T.lnq.R4}--\ev{T.lnq.R3} exact-match points
-\item Single-hop transfer stayed well below 1 for readers up to 14B parameters
-\item Multi-hop transfer, scored by complete evidence, rose with reader size
-\item Larger readers gained more from the second supporting passage
+\item Frozen passages let readers be compared on identical retrieval gains
+\item Transfer is set by a reader's accuracy with versus without relevant evidence
+\item On NQ, each Hit@5 point gained bought \ev{T.lnq.R4}--\ev{T.lnq.R3} exact-match points
+\item Larger readers gained more from complete multi-hop evidence
+\item Retrieval scores ranked encoders well but overstated their answer gains
 \end{highlights}
 
 \begin{keywords}
-retrieval-augmented generation \sep dense retrieval \sep text embeddings \sep question answering \sep large language models \sep evaluation \sep multi-hop reasoning
+retrieval-augmented generation \sep dense retrieval \sep text embeddings \sep question answering \sep large language models \sep evaluation methodology \sep multi-hop reasoning
 \end{keywords}
