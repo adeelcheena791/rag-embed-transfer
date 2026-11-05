@@ -6,16 +6,16 @@
 
 ## Notes
 
-- abstract words (macros expanded): 247 (limit 250)
+- abstract words (macros expanded): 249 (limit 250)
 - keywords: 7 (limit 1-7)
-- highlight 68 chars: Frozen passages let readers be compared on identical retrieval gains
-- highlight 76 chars: Transfer is set by a reader's accuracy with versus without relevant evidence
-- highlight 67 chars: On NQ, each Hit@5 point gained bought 0.16--0.27 exact-match points
-- highlight 59 chars: Larger readers gained more from complete multi-hop evidence
+- highlight 78 chars: Frozen retrieved passages let readers be compared on identical retrieval gains
+- highlight 71 chars: Retrieval gains reached the answer only in part for every reader tested
+- highlight 64 chars: On single-hop questions, transfer varied little with reader size
+- highlight 73 chars: On multi-hop questions, larger readers gained more from complete evidence
 - highlight 71 chars: Retrieval scores ranked encoders well but overstated their answer gains
 - cited references: 64 of 86 in references.bib
 - overfull hboxes > 5pt: 1 (max 117pt)
-- numbers typed in prose (design constants etc., review manually): 331
+- numbers typed in prose (design constants etc., review manually): 337
 
 ## Typed numbers (lexical screen)
 
@@ -23,9 +23,7 @@
 - 00_abstract.tex: 5
 - 00_abstract.tex: 1
 - 00_abstract.tex: 5
-- 00_abstract.tex: 5
 - 01_introduction.tex: 5
-- 01_introduction.tex: 1
 - 01_introduction.tex: 1
 - 01_introduction.tex: 5
 - 02_related.tex: 5
@@ -50,6 +48,9 @@
 - 03_method.tex: 4
 - 03_method.tex: 1
 - 03_method.tex: 0.
+- 03_method.tex: 5
+- 03_method.tex: 1
+- 03_method.tex: 0
 - 03_method.tex: 1
 - 03_method.tex: 2
 - 03_method.tex: 5
@@ -72,6 +73,8 @@
 - 03_method.tex: 300,000
 - 03_method.tex: 42
 - 03_method.tex: 19
+- 03_method.tex: 3
+- 03_method.tex: 10
 - 03_method.tex: 3
 - 03_method.tex: 256
 - 03_method.tex: 1
@@ -141,6 +144,7 @@
 - 03_method.tex: 95
 - 03_method.tex: 0,
 - 03_method.tex: 2
+- 03_method.tex: 0
 - 03_method.tex: 5
 - 03_method.tex: 5
 - 03_method.tex: 0
@@ -304,11 +308,12 @@
 - 05_results.tex: 2
 - 05_results.tex: 5
 - 06_discussion.tex: 1,
+- 06_discussion.tex: 5
+- 06_discussion.tex: 5
 - 06_discussion.tex: 5,
 - 06_discussion.tex: 5
 - 06_discussion.tex: 5
 - 06_discussion.tex: 5
-- 06_discussion.tex: 5.
 - 06_discussion.tex: 5
 - 06_discussion.tex: 14
 - 06_discussion.tex: 0.6
@@ -319,6 +324,7 @@
 - 07_limitations.tex: 1
 - 07_limitations.tex: 8
 - 07_limitations.tex: 14
+- 07_limitations.tex: 1.7
 - 07_limitations.tex: 8
 - 07_limitations.tex: 16
 - 07_limitations.tex: 12
