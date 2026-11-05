@@ -20,21 +20,3 @@ Answer:
 \paragraph{A3 (abstention prompt, Phase~1 and Phase~5)} System: \emph{``You are a question answering assistant. Answer the question using only the passages provided. If the passages do not contain the answer, reply exactly: I don't know. Otherwise reply with the answer only, as a short phrase of a few words, with no explanation.''} User message as for A1.
 
 The gold-passage condition uses A1 with the gold passages only. Phase~4 used the same system and user strings, rebuilt by the run script and checked against these hashes, rendered with each model's own chat template in Ollama; for Qwen3 the request disabled the thinking mode. Phase~5 used A1 (and A3 in Part~D) with the same strings, checked against the same hashes.
-
-\section{Design documents}\label{app:prereg}
-The design document and its addenda are dated and versioned in the study repository. Each was written before the stage it governs.
-\begin{itemize}
-\item \textbf{v0.2 (26 September 2026).} Research questions, retrievers, reader, judge, metrics, statistical tests, the transfer-ratio reporting rule and the pilot plan.
-\item \textbf{v0.2.1--v0.2.2 (26 September 2026).} Follow-up rules (abstention-prompt check, judge fallback, GPU stopping rules) and the change of the NQ join gate (Supplementary Section~\ref{S-sec:deviations}).
-\item \textbf{v0.2.3 (27 September 2026).} Pilot verification; the sub-corpus membership rule for all judged queries; dropping the RAGAS cross-check.
-\item \textbf{v0.2.4 (27--29 September 2026).} Execution records of Phase~1, the failed initial reading session, the cost-estimate error and the cut dimension ablation.
-\item \textbf{v0.3 (12 October 2026).} Phase~2 experiments E1--E12 and predictions P1--P6, written before any Phase~2 run.
-\item \textbf{v0.3.1 (12 and 14 October 2026).} The Python~3.13 image change and the torchaudio fix.
-\item \textbf{v0.3.2 (15 October 2026).} Implementation of E5, E6, E7, E9 and E12 before the session that ran them, including the reduced scope of E6.
-\item \textbf{v0.4 (17 October 2026).} Phase~3: readers on full-corpus NQ retrieval, predictions P7 and P8, the answer-string checks and the human audit of misses, written and committed before the Phase~3 session.
-\item \textbf{v0.5 (30 October 2026).} Phase~4: reader scaling with fixed passages (Qwen3 1.7B, 4B, 8B and 14B, and the stack bridge), predictions P9--P11, the scaling question Q4, the pooled ratio and the large-model fallback rule, committed with the frozen inputs before any Phase~4 run.
-\item \textbf{v0.5.1 (31 October 2026).} Before any Phase~4 run: Qwen3-0.6B and the Gemma~3 family (1B, 4B, 12B), the secondary question Q4-G and prediction P9-G, and a hash check of the run script.
-\item \textbf{v0.6 (2 November 2026; registered on OSF on 3 November 2026).} Phase~5: precision control, evidence composition, abstention prompt and large readers on all queries; predictions P12 and P13, questions Q5--Q9 and the dataset-difference tests; model digests and the run-script hash. Committed and registered before any Phase~5 prompt was prepared.
-\end{itemize}
-Pilot numbers were used only for planning and are not reported as results.
-

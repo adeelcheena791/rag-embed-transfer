@@ -1,0 +1,58 @@
+{
+ "note": "post hoc",
+ "n_items": 100,
+ "counts_first": {
+  "no": 31,
+  "yes": 59,
+  "unsure": 10
+ },
+ "counts_second": {
+  "no": 43,
+  "yes": 50,
+  "unsure": 7
+ },
+ "second_yes_wilson": [
+  0.40383152963549296,
+  0.596168470364507
+ ],
+ "C_three_category": {
+  "agreement": 0.69,
+  "kappa": 0.45103594829112803,
+  "kappa_ci95": [
+   0.3028963278898722,
+   0.5908208832039659
+  ]
+ },
+ "C_yes_vs_not": {
+  "agreement": 0.81,
+  "kappa": 0.6200000000000001,
+  "kappa_ci95": [
+   0.4616854519168986,
+   0.760287654814223
+  ]
+ },
+ "C_both_decided": {
+  "n": 85,
+  "agreement": 0.788235294117647,
+  "kappa": 0.5497351383166569
+ },
+ "both_yes": 45,
+ "crosstab": {
+  "no|no": 22,
+  "yes|yes": 45,
+  "unsure|unsure": 2,
+  "no|unsure": 5,
+  "yes|no": 14,
+  "unsure|no": 7,
+  "unsure|yes": 1,
+  "no|yes": 4
+ },
+ "D_both_labelled": {
+  "n": 21,
+  "agreement": 0.5714285714285714
+ },
+ "D_second": {
+  "no": 5,
+  "yes": 21
+ }
+}

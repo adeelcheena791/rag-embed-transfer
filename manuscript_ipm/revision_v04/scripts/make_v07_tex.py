@@ -150,7 +150,7 @@ def predictions_summary(full):
     body = r"""\begin{table*}[t]
 \centering
 \footnotesize
-\caption{Registered predictions and pre-specified two-sided questions, one row per prediction or question. Phase: the phase whose design document registered it (Phase~5 on OSF before its data existed). Supplementary Table~\ref{S-tab:predictions} gives every scope with its evidence.}
+\caption{Registered predictions and pre-specified two-sided questions, one row per prediction or question. Phase: the phase whose design document registered it (Phase~5 on OSF before its data existed). Table~\ref{tab:predictions} gives every scope with its evidence, and Table~\ref{tab:phase5pred} the Phase~5 outcomes in detail.}
 \label{tab:predsum}
 \begin{tabular}{lcL{0.47\linewidth}L{0.33\linewidth}}
 \toprule
@@ -159,7 +159,7 @@ ID & Phase & Prediction & Outcome \\
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\footnotesize Q4--Q9 are two-sided questions without a predicted direction; ``rises'' means that the 95\% interval of the paired difference excludes 0 with a positive estimate; n.c.: no change detected. Readings are given as NQ\,/\,HotpotQA Hit@5\,/\,HotpotQA Both@5 where three are listed. P1, P2 and P4 in the Phase~1 Qwen2.5--NQ cell are not confirmatory (Section~\ref{sec:prereg}).}
+\par\smallskip\parbox{\linewidth}{\footnotesize Q4--Q9 are two-sided questions without a predicted direction; ``rises'' means that the 95\% interval of the paired difference excludes 0 with a positive estimate; n.c.: no change detected. Readings are given as NQ\,/\,HotpotQA Hit@5\,/\,HotpotQA Both@5 where three are listed. P1, P2 and P4 in the Phase~1 Qwen2.5--NQ cell are not confirmatory (main-paper Section~\ref{M-sec:prereg}).}
 \end{table*}
 """
     (TEX7 / "tables/tab_pred_summary.tex").write_text(body)
@@ -434,6 +434,7 @@ def phase5():
     for lb, d in L["tbar_two_encoder"].items():
         for k, t in KS.items():
             add(f"V8.lt.{RS[lb]}.{t}", cv(d[k]), f"two-encoder T-bar all queries {lb} {k}", s5)
+    add("V8.lt.nq.ubmax", fx(max(d["nq|hit@5"]["ci_hi"] for d in L["tbar_two_encoder"].values())), "largest upper bound of NQ two-encoder T-bar over readers 1-14B", s5)
     for c, t in (("Qwen3-14B - Qwen3-1.7B", "q"), ("Gemma3-12B - Gemma3-1B", "g")):
         for k, kk in KS.items():
             add(f"V8.q9.{t}.{kk}", cs(L["Q9"][c][k]), f"Q9 {c} {k}", s5)
@@ -469,6 +470,40 @@ def phase5():
     J = W["join"]
     add("V8.join.maxabs", fx(max(abs(v["diff"]) for v in J.values()), 3), "largest |Hit@5 joined - unjoined|", s2)
     add("V8.join.nun", f"{J['R1']['n_unjoined']:,}", "unjoined judged NQ queries", s2)
+    # final revision post hoc (v06_posthoc3.json) and answer-label agreement (audit_answers_v06.json)
+    X = json.load(open(ROOT / "paper_outputs/v06/v06_posthoc3.json"))
+    G = json.load(open(ROOT / "manuscript_ipm/revision_v04/outputs/audit_answers_v06.json"))
+    s3, sg = "v06_posthoc3.json", "audit_answers_v06.json"
+    for k, t in KS.items():
+        for f, ff in (("pooled", "all"), ("Qwen3", "q"), ("Gemma3", "g")):
+            o = X["slope_tbar"][k][f]
+            add(f"V8.sl.{t}.{ff}", f"{fx(o['value'], 3, True)} {ci(o['ci_lo'], o['ci_hi'], 3)}", f"slope of two-encoder T-bar per doubling, {f}, {k}", s3)
+            add(f"V8.sl.{t}.{ff}.read", o["reading"], f"reading of the slope, {f}, {k}", s3)
+    for kind in ("miss", "hit"):
+        for ds in ("nq", "hp"):
+            D_ = X[kind][ds]
+            add(f"V8.{kind}.{ds}.n", f"{D_['n']:,}", f"number of e5 {kind}es, {ds}", s3)
+            for f, ff in (("pooled", "all"), ("Qwen3", "q"), ("Gemma3", "g")):
+                o = D_["slope"][f]
+                add(f"V8.{kind}.{ds}.sl.{ff}", f"{fx(o['value'], 3, True)} {ci(o['ci_lo'], o['ci_hi'], 3)}", f"slope of EM on {kind}es per doubling, {f}, {ds}", s3)
+            for lb in ("Qwen3-1.7B", "Qwen3-14B", "Gemma3-1B", "Gemma3-12B"):
+                add(f"V8.{kind}.{ds}.{RS[lb]}", fx(D_["em"][lb], 3), f"EM on e5 {kind}es {lb} {ds}", s3)
+        o = X[kind]["slope NQ - HotpotQA"]
+        add(f"V8.{kind}.dsl", f"{fx(o['value'], 3, True)} {ci(o['ci_lo'], o['ci_hi'], 3)}", f"difference of {kind} slopes NQ - HotpotQA", s3)
+        add(f"V8.{kind}.dsl.read", o["reading"], f"reading, difference of {kind} slopes", s3)
+        for c, cc in (("Qwen3-14B - Qwen3-1.7B", "q"), ("Gemma3-12B - Gemma3-1B", "g")):
+            o = X[kind][f"NQ - HotpotQA: {c}"]
+            add(f"V8.{kind}.did.{cc}", f"{fx(o['value'], 3, True)} {ci(o['ci_lo'], o['ci_hi'], 3)}", f"difference-in-difference {kind} {c}", s3)
+    add("V8.ans.yes2", str(G["counts_second"]["yes"]), "second annotator: answers judged correct", sg)
+    add("V8.ans.yes2.ci", ci(*G["second_yes_wilson"]), "Wilson CI second annotator correct", sg)
+    add("V8.ans.bothyes", str(G["both_yes"]), "answers both annotators judged correct", sg)
+    add("V8.ans.k", fx(G["C_yes_vs_not"]["kappa"]), "kappa answer correct yes vs not", sg)
+    add("V8.ans.k.ci", ci(*G["C_yes_vs_not"]["kappa_ci95"]), "CI kappa answer correct", sg)
+    add("V8.ans.agree", fx(G["C_yes_vs_not"]["agreement"]), "agreement answer correct yes vs not", sg)
+    add("V8.ans.k3", fx(G["C_three_category"]["kappa"]), "kappa answer three categories", sg)
+    add("V8.ans.k3.ci", ci(*G["C_three_category"]["kappa_ci95"]), "CI kappa three categories", sg)
+    add("V8.ans.dn", str(G["D_both_labelled"]["n"]), "items with D from both", sg)
+    add("V8.ans.dagree", fx(G["D_both_labelled"]["agreement"]), "agreement on D", sg)
     # inter-annotator agreement
     add("V8.k.bin", fx(K["A_yes_vs_not"]["kappa"]), "kappa yes vs not (A)", sk)
     add("V8.k.bin.ci", ci(*K["A_yes_vs_not"]["kappa_ci95"]), "kappa CI yes vs not", sk)

@@ -514,6 +514,7 @@ V8.lt.g4.hpb,two-encoder T-bar all queries Gemma3-4B hp|both@5,"0.23 [0.18, 0.27
 V8.lt.g12.nq,two-encoder T-bar all queries Gemma3-12B nq|hit@5,"0.35 [0.25, 0.45]",v06_analysis.json,make_v07_tex.py,computed from committed outputs
 V8.lt.g12.hp,two-encoder T-bar all queries Gemma3-12B hp|hit@5,"0.92 [0.78, 1.07]",v06_analysis.json,make_v07_tex.py,computed from committed outputs
 V8.lt.g12.hpb,two-encoder T-bar all queries Gemma3-12B hp|both@5,"0.36 [0.31, 0.41]",v06_analysis.json,make_v07_tex.py,computed from committed outputs
+V8.lt.nq.ubmax,largest upper bound of NQ two-encoder T-bar over readers 1-14B,0.45,v06_analysis.json,make_v07_tex.py,computed from committed outputs
 V8.q9.q.nq,Q9 Qwen3-14B - Qwen3-1.7B nq|hit@5,"+0.08 [\ensuremath{-}0.05, 0.21]",v06_analysis.json,make_v07_tex.py,computed from committed outputs
 V8.q9.q.nq.read,Q9 reading Qwen3-14B - Qwen3-1.7B nq|hit@5,no change detected,v06_analysis.json,make_v07_tex.py,computed from committed outputs
 V8.q9.q.hp,Q9 Qwen3-14B - Qwen3-1.7B hp|hit@5,"+0.34 [0.21, 0.49]",v06_analysis.json,make_v07_tex.py,computed from committed outputs
@@ -609,6 +610,74 @@ V8.cbf.hpb.g4.n,closed-book failures Gemma3-4B hp|both@5,"1,840",v06_posthoc2.js
 V8.hn.hpb.g4,headroom-normalised T-bar Gemma3-4B hp|both@5,0.49,v06_posthoc2.json,make_v07_tex.py,computed from committed outputs
 V8.join.maxabs,largest |Hit@5 joined - unjoined|,0.028,v06_posthoc2.json,make_v07_tex.py,computed from committed outputs
 V8.join.nun,unjoined judged NQ queries,"1,197",v06_posthoc2.json,make_v07_tex.py,computed from committed outputs
+V8.sl.nq.all,"slope of two-encoder T-bar per doubling, pooled, nq|hit@5","+0.060 [0.032, 0.090]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.nq.all.read,"reading of the slope, pooled, nq|hit@5",rises,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.nq.q,"slope of two-encoder T-bar per doubling, Qwen3, nq|hit@5","+0.026 [\ensuremath{-}0.013, 0.065]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.nq.q.read,"reading of the slope, Qwen3, nq|hit@5",no change detected,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.nq.g,"slope of two-encoder T-bar per doubling, Gemma3, nq|hit@5","+0.087 [0.047, 0.127]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.nq.g.read,"reading of the slope, Gemma3, nq|hit@5",rises,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hp.all,"slope of two-encoder T-bar per doubling, pooled, hp|hit@5","+0.143 [0.112, 0.178]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hp.all.read,"reading of the slope, pooled, hp|hit@5",rises,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hp.q,"slope of two-encoder T-bar per doubling, Qwen3, hp|hit@5","+0.120 [0.078, 0.164]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hp.q.read,"reading of the slope, Qwen3, hp|hit@5",rises,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hp.g,"slope of two-encoder T-bar per doubling, Gemma3, hp|hit@5","+0.162 [0.122, 0.206]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hp.g.read,"reading of the slope, Gemma3, hp|hit@5",rises,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hpb.all,"slope of two-encoder T-bar per doubling, pooled, hp|both@5","+0.056 [0.045, 0.068]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hpb.all.read,"reading of the slope, pooled, hp|both@5",rises,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hpb.q,"slope of two-encoder T-bar per doubling, Qwen3, hp|both@5","+0.047 [0.031, 0.063]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hpb.q.read,"reading of the slope, Qwen3, hp|both@5",rises,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hpb.g,"slope of two-encoder T-bar per doubling, Gemma3, hp|both@5","+0.064 [0.049, 0.079]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.sl.hpb.g.read,"reading of the slope, Gemma3, hp|both@5",rises,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.nq.n,"number of e5 misses, nq",414,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.nq.sl.all,"slope of EM on misses per doubling, pooled, nq","+0.032 [0.023, 0.042]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.nq.sl.q,"slope of EM on misses per doubling, Qwen3, nq","+0.024 [0.012, 0.036]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.nq.sl.g,"slope of EM on misses per doubling, Gemma3, nq","+0.039 [0.028, 0.050]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.nq.q17,EM on e5 misses Qwen3-1.7B nq,0.174,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.nq.q14,EM on e5 misses Qwen3-14B nq,0.246,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.nq.g1,EM on e5 misses Gemma3-1B nq,0.114,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.nq.g12,EM on e5 misses Gemma3-12B nq,0.256,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.hp.n,"number of e5 misses, hp",99,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.hp.sl.all,"slope of EM on misses per doubling, pooled, hp","+0.009 [\ensuremath{-}0.003, 0.021]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.hp.sl.q,"slope of EM on misses per doubling, Qwen3, hp","+0.012 [\ensuremath{-}0.001, 0.027]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.hp.sl.g,"slope of EM on misses per doubling, Gemma3, hp","+0.006 [\ensuremath{-}0.006, 0.017]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.hp.q17,EM on e5 misses Qwen3-1.7B hp,0.010,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.hp.q14,EM on e5 misses Qwen3-14B hp,0.051,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.hp.g1,EM on e5 misses Gemma3-1B hp,0.020,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.hp.g12,EM on e5 misses Gemma3-12B hp,0.040,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.dsl,difference of miss slopes NQ - HotpotQA,"+0.024 [0.009, 0.039]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.dsl.read,"reading, difference of miss slopes",rises,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.did.q,difference-in-difference miss Qwen3-14B - Qwen3-1.7B,"+0.032 [\ensuremath{-}0.033, 0.093]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.miss.did.g,difference-in-difference miss Gemma3-12B - Gemma3-1B,"+0.122 [0.067, 0.178]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.nq.n,"number of e5 hites, nq","1,841",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.nq.sl.all,"slope of EM on hites per doubling, pooled, nq","+0.060 [0.055, 0.066]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.nq.sl.q,"slope of EM on hites per doubling, Qwen3, nq","+0.038 [0.031, 0.045]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.nq.sl.g,"slope of EM on hites per doubling, Gemma3, nq","+0.078 [0.071, 0.085]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.nq.q17,EM on e5 hites Qwen3-1.7B nq,0.432,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.nq.q14,EM on e5 hites Qwen3-14B nq,0.540,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.nq.g1,EM on e5 hites Gemma3-1B nq,0.303,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.nq.g12,EM on e5 hites Gemma3-12B nq,0.590,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.hp.n,"number of e5 hites, hp","1,901",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.hp.sl.all,"slope of EM on hites per doubling, pooled, hp","+0.052 [0.047, 0.057]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.hp.sl.q,"slope of EM on hites per doubling, Qwen3, hp","+0.051 [0.044, 0.057]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.hp.sl.g,"slope of EM on hites per doubling, Gemma3, hp","+0.053 [0.047, 0.059]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.hp.q17,EM on e5 hites Qwen3-1.7B hp,0.289,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.hp.q14,EM on e5 hites Qwen3-14B hp,0.434,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.hp.g1,EM on e5 hites Gemma3-1B hp,0.228,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.hp.g12,EM on e5 hites Gemma3-12B hp,0.425,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.dsl,difference of hit slopes NQ - HotpotQA,"+0.008 [0.001, 0.016]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.dsl.read,"reading, difference of hit slopes",rises,v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.did.q,difference-in-difference hit Qwen3-14B - Qwen3-1.7B,"\ensuremath{-}0.037 [\ensuremath{-}0.069, \ensuremath{-}0.005]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.hit.did.g,difference-in-difference hit Gemma3-12B - Gemma3-1B,"+0.091 [0.058, 0.124]",v06_posthoc3.json,make_v07_tex.py,computed from committed outputs
+V8.ans.yes2,second annotator: answers judged correct,50,audit_answers_v06.json,make_v07_tex.py,computed from committed outputs
+V8.ans.yes2.ci,Wilson CI second annotator correct,"[0.40, 0.60]",audit_answers_v06.json,make_v07_tex.py,computed from committed outputs
+V8.ans.bothyes,answers both annotators judged correct,45,audit_answers_v06.json,make_v07_tex.py,computed from committed outputs
+V8.ans.k,kappa answer correct yes vs not,0.62,audit_answers_v06.json,make_v07_tex.py,computed from committed outputs
+V8.ans.k.ci,CI kappa answer correct,"[0.46, 0.76]",audit_answers_v06.json,make_v07_tex.py,computed from committed outputs
+V8.ans.agree,agreement answer correct yes vs not,0.81,audit_answers_v06.json,make_v07_tex.py,computed from committed outputs
+V8.ans.k3,kappa answer three categories,0.45,audit_answers_v06.json,make_v07_tex.py,computed from committed outputs
+V8.ans.k3.ci,CI kappa three categories,"[0.30, 0.59]",audit_answers_v06.json,make_v07_tex.py,computed from committed outputs
+V8.ans.dn,items with D from both,21,audit_answers_v06.json,make_v07_tex.py,computed from committed outputs
+V8.ans.dagree,agreement on D,0.57,audit_answers_v06.json,make_v07_tex.py,computed from committed outputs
 V8.k.bin,kappa yes vs not (A),0.88,audit_agreement_v06.json,make_v07_tex.py,computed from committed outputs
 V8.k.bin.ci,kappa CI yes vs not,"[0.77, 0.96]",audit_agreement_v06.json,make_v07_tex.py,computed from committed outputs
 V8.k.bin.agree,agreement yes vs not,0.94,audit_agreement_v06.json,make_v07_tex.py,computed from committed outputs

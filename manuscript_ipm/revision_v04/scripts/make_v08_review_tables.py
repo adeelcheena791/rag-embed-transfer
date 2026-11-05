@@ -102,8 +102,47 @@ Retriever & Joined & Unjoined & Difference \\
         csv.writer(fh).writerows([["retriever", "joined", "unjoined", "difference"]] + out)
 
 
+def slopes():
+    X = json.load(open(ROOT / "paper_outputs/v06/v06_posthoc3.json"))
+    sl = lambda o: f"{f(o['value'], 3, True)} [{f(o['ci_lo'], 3)}, {f(o['ci_hi'], 3)}]"
+    rows, out = [], []
+    for k, nm in (("nq|hit@5", r"$\bar T$, NQ, Hit@5"), ("hp|hit@5", r"$\bar T$, HotpotQA, Hit@5"), ("hp|both@5", r"$\bar T$, HotpotQA, Both@5")):
+        o = X["slope_tbar"][k]
+        cells = [sl(o["pooled"]), sl(o["Qwen3"]), sl(o["Gemma3"])]
+        rows.append(nm + " & " + " & ".join(cells) + r" \\")
+        out.append([k] + cells)
+    rows.append(r"\midrule")
+    for kind, nm in (("miss", "EM on misses"), ("hit", "EM on hits")):
+        for ds, dn in (("nq", "NQ"), ("hp", "HotpotQA")):
+            o = X[kind][ds]["slope"]
+            cells = [sl(o["pooled"]), sl(o["Qwen3"]), sl(o["Gemma3"])]
+            rows.append(f"{nm}, {dn} (n = {X[kind][ds]['n']:,}) & " + " & ".join(cells) + r" \\")
+            out.append([f"{kind} {ds}"] + cells)
+        o = X[kind]
+        rows.append(rf"\quad NQ $-$ HotpotQA & {sl(o['slope NQ - HotpotQA'])} & {sl(o['NQ - HotpotQA: Qwen3-14B - Qwen3-1.7B'])}$^a$ & {sl(o['NQ - HotpotQA: Gemma3-12B - Gemma3-1B'])}$^a$ \\")
+    body = r"""\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Change with reader size (post hoc). Slope per doubling of parameters, from a regression on $\log_2$(parameters) over the seven readers of 1--14B (Qwen3 1.7, 4, 8, 14B; Gemma~3 1, 4, 12B) on all queries; pooled with one intercept per family, and per family. $\bar T$: two-encoder pooled ratio (bge-large, e5-base-v2 against MiniLM-L6). EM on misses and hits: EM of e5-base-v2 on its Hit@5 misses and hits. 95\% bootstrap intervals over questions (the regression is refitted in each replicate; models are treated as fixed).}
+\label{tab:slopes}
+\begin{tabular}{lccc}
+\toprule
+Quantity & Pooled & Qwen3 & Gemma~3 \\
+\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize $^a$Per-family rows of the dataset difference give the difference-in-difference of the largest minus the smallest reader (Qwen3 14B $-$ 1.7B; Gemma~3 12B $-$ 1B), not a slope. Datasets resampled independently (NQ seed 0, HotpotQA seed 1).}
+\end{table*}
+"""
+    (TEX / "tab_slopes.tex").write_text(body)
+    with open(CSV / "tab_slopes.csv", "w", newline="") as fh:
+        csv.writer(fh).writerows([["quantity", "pooled", "qwen3", "gemma3"]] + out)
+
+
 if __name__ == "__main__":
     CSV.mkdir(parents=True, exist_ok=True)
     variants()
     joinsel()
+    slopes()
     print("tab_variants.tex, tab_joinsel.tex written")

@@ -27,3 +27,15 @@ compiled PDFs; every one is inserted from `numbers_v07.tex` by script.
 
 Authors: Haorui Fu added as co-author (second annotator; ran Phases 4–5); affiliation address added. Language edit done in-house
 (no external editor).
+
+## v0.9 (final revision)
+- Second annotator re-labelled the reader answers on a page committed before labelling: answers judged correct 50 (original
+  annotator 59, EM 24); κ (correct vs not) = 0.62 [0.46, 0.76]. Passage-label κ = 0.88 unchanged.
+- Post hoc size slopes over the seven readers of 1–14B (common basis): NQ +0.060 [0.032, 0.090] per doubling (Gemma 3 +0.087,
+  Qwen3 +0.026 n.c.); HotpotQA Both@5 +0.056 [0.045, 0.068]. Single-hop result now reported as "modest rise", not
+  "inconclusive"; the question-type difference is located in mechanism: EM on retrieval misses rises with size on NQ
+  (+0.032/doubling) but not on HotpotQA (+0.009), difference +0.024 [0.009, 0.039].
+- Contribution reframed as a frozen-passage evaluation protocol (Algorithm 1); RQ list replaced by prose questions; new title.
+- Main paper shortened: Phase 4 five-encoder table, decomposition table, predictions summary, full-corpus figure and design
+  document list moved to the supplement.
+- Three verified 2026/2027 ESWA RAG papers added to the introduction, related work and discussion.
