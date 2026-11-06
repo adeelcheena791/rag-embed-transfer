@@ -15,7 +15,7 @@
 - highlight 71 chars: Retrieval scores ranked encoders well but overstated their answer gains
 - cited references: 64 of 86 in references.bib
 - overfull hboxes > 5pt: 1 (max 117pt)
-- numbers typed in prose (design constants etc., review manually): 344
+- numbers typed in prose (design constants etc., review manually): 347
 
 ## Typed numbers (lexical screen)
 
@@ -348,8 +348,11 @@
 - 085_ethics.tex: 4.0
 - 085_ethics.tex: 3.0
 - 085_ethics.tex: 4.0
+- 085_ethics.tex: 1
 - 085_ethics.tex: 3.1
-- 085_ethics.tex: 4,
+- 085_ethics.tex: 1
+- 085_ethics.tex: 4
+- 085_ethics.tex: 5,
 - 085_ethics.tex: 3
 - 085_ethics.tex: 31
 - 085_ethics.tex: 2026
