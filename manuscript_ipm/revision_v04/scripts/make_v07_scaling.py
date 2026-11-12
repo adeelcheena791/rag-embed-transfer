@@ -320,17 +320,17 @@ def fig_conditional():
 def fig_phases():
     fig, ax = plt.subplots(figsize=(M.DOUBLE, 5.15))
     ax.set_xlim(-0.15, 12.45), ax.set_ylim(0, 10.0), ax.axis("off")
-    p1 = [("Design v0.2\n(registered)", "#ffffff"), ("Retrieval\n7 methods, NQ\n+ cost", "#e9f1fb"),
+    p1 = [("Design v0.2\n(dated)", "#ffffff"), ("Retrieval\n7 methods, NQ\n+ cost", "#e9f1fb"),
           ("Reader Qwen2.5\nNQ, 9\nconditions", "#fdeee5"), ("Ablations\ntop-k,\nabstention", "#fdeee5"),
           ("LLM judge\n(excluded)", "#f2f2f2")]
-    p2 = [("Addendum v0.3\nP1–P6\n(registered)", "#ffffff"), ("HotpotQA\nretrieval", "#e9f1fb"),
+    p2 = [("Addendum v0.3\nP1–P6\n(dated)", "#ffffff"), ("HotpotQA\nretrieval", "#e9f1fb"),
           ("Both readers\non HotpotQA", "#fdeee5"), ("Llama on NQ,\ntop-k", "#fdeee5"),
           ("Reranker, HNSW,\nfull-corpus\nretrieval, cost,\ncontext", "#e9f1fb")]
-    p3 = [("Addendum v0.4\nP7–P8\n(registered)", "#ffffff"), ("Full NQ corpus\n3 encoders", "#e9f1fb"),
+    p3 = [("Addendum v0.4\nP7–P8\n(dated)", "#ffffff"), ("Full NQ corpus\n3 encoders", "#e9f1fb"),
           ("Both readers,\nfull-corpus\nretrieval", "#fdeee5"), ("Answer strings,\nhuman audit\nof 100 misses", "#f2f2f2")]
-    p4 = [("Addendum v0.5,\nv0.5.1, P9–P11,\nQ4 (registered)", "#ffffff"), ("Frozen inputs:\nstored top-5\npassage ids", "#e9f1fb"),
+    p4 = [("Addendum v0.5,\nv0.5.1, P9–P11,\nQ4 (dated)", "#ffffff"), ("Frozen inputs:\nstored top-5\npassage ids", "#e9f1fb"),
           ("Qwen3 0.6–14B,\nGemma 3 1–12B\n(Ollama)", "#fdeee5"), ("Stack bridge,\ndeterminism", "#f2f2f2")]
-    p5 = [("Addendum v0.6\nP12–P13, Q5–Q9\n(OSF)", "#ffffff"), ("Precision:\nQwen3 16/8-bit", "#fdeee5"),
+    p5 = [("Addendum v0.6\nP12–P13, Q5–Q9\n(OSF-registered)", "#ffffff"), ("Precision:\nQwen3 16/8-bit", "#fdeee5"),
           ("Composition:\none vs both\nsupporting", "#fdeee5"), ("Abstention\nprompt A3", "#fdeee5"),
           ("14B, 12B on\nall queries;\n2nd annotator", "#f2f2f2")]
     w = 1.85

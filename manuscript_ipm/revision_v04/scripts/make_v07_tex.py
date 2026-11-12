@@ -75,7 +75,10 @@ def predictions_table():
     body = body.replace("P8: the full-corpus ratio of e5-base-v2 lies inside its sub-corpus 95\\% interval.",
                         "P8: the full-corpus ratio of e5-base-v2 lies inside its sub-corpus 95\\% interval. P9 and P9-G (written before Phase~4): every reportable NQ ratio of a dense encoder has an upper bound below 1, per reader. P10: the same for HotpotQA with Both@5. P11: closed-book EM of Qwen3-8B exceeds that of Qwen3-1.7B. \\textsuperscript{\\S}Two-sided pre-specified question, not a directional prediction; reading: rises or falls if the interval of the paired difference of $\\bar T$ excludes 0, otherwise no change detected.")
     body = body.replace("\\caption{Registered predictions: whether each stated criterion was met.}",
-                        "\\caption{Registered predictions and the pre-specified scaling question: whether each stated criterion was met.}")
+                        "\\caption{Pre-specified predictions and the scaling question: whether each stated criterion was met.}")
+    body = body.replace("P7 (registered before Phase 3)", "P7 (written before Phase 3)")
+    body = body.replace("observed in Phase 1, before registration.", "observed in Phase 1, before the prediction was written.")
+    body = body.replace("the registered criterion covers", "the pre-specified criterion covers")
     body = body.replace("\\begin{tabular}{lllp{0.55\\linewidth}}", "\\begin{tabular}{lp{0.26\\linewidth}lp{0.44\\linewidth}}")
     body = body.replace("\\centering\n\\small", "\\centering\n\\footnotesize")
     body = body.replace("\\begin{table*}[t]", "\\begin{table*}[htbp]")
@@ -324,7 +327,7 @@ def posthoc():
     tex = r"""\begin{table*}[t]
 \centering
 \footnotesize
-\caption{Post hoc tests of reader size. Paired difference of the pooled ratio $\bar T$ between a larger and a smaller reader of one family, with 95\% bootstrap intervals; the last two rows test whether the change differs between the datasets. Columns 1--2: all queries, five dense encoders (the registered Q4 and Q4-G contrasts are the EM rows). Columns 3--4: leading 1,000 queries, bge-large and e5-base-v2 pooled, the basis of the 14B and 12B readers. $^{*}$Interval excludes 0.}
+\caption{Post hoc tests of reader size. Paired difference of the pooled ratio $\bar T$ between a larger and a smaller reader of one family, with 95\% bootstrap intervals; the last two rows test whether the change differs between the datasets. Columns 1--2: all queries, five dense encoders (the pre-specified Q4 and Q4-G contrasts are the EM rows). Columns 3--4: leading 1,000 queries, bge-large and e5-base-v2 pooled, the basis of the 14B and 12B readers. $^{*}$Interval excludes 0.}
 \label{tab:posthoc}
 \begin{tabular}{lcccc}
 \toprule

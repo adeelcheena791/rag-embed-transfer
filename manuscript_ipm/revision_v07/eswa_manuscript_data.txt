@@ -1,0 +1,27 @@
+FULL TITLE
+How much of a retrieval gain reaches the answer? A frozen-passage study of embedding models, reader size and multi-hop evidence in retrieval-augmented generation
+
+ABSTRACT (248 words)
+Retrieval-augmented generation (RAG) systems are often built around the embedding model with the best retrieval score, yet a retrieval gain helps only if the reader turns it into correct answers. We measured this conversion with a frozen-passage protocol: stored retrieval runs are replayed to every reader, the exact-match (EM) gain over a baseline encoder is expressed per unit of Hit@5 gain, and multi-hop evidence is varied one passage at a time. An algebraic decomposition relates this transfer ratio to the reader's accuracy with and without relevant evidence. We evaluated BM25 and six open embedding models on Natural Questions (NQ) and HotpotQA with ten open readers of 0.6B–14B parameters, in five phases planned in dated design documents; only the last was publicly registered before its data existed. On NQ, each Hit@5 point gained bought 0.16–0.27 EM points with two 7–8B readers, and with these readers EM ranked the encoders almost as Hit@5 did. The ratio stayed far below 1 for every reader and rose only modestly with size, as larger readers improved with and without the gold passage: no change was detected within Qwen3, whereas it rose within Gemma 3 and in a post hoc fit across readers. On HotpotQA, scored by retrieval of both supporting passages, the ratio was higher for larger readers in both families, also at higher precision in Qwen3, and supplying the second supporting passage raised EM more for larger readers. The benefit of an encoder upgrade is therefore best estimated with the intended reader.
+
+KEYWORDS (one per entry, 7)
+retrieval-augmented generation
+dense retrieval
+text embeddings
+question answering
+large language models
+evaluation methodology
+multi-hop reasoning
+
+AUTHORS (in this order)
+1. Muhammad Adeel (corresponding author)
+   E-mail: muhammadadeel167@stu.zzu.edu.cn
+   ORCID: 0009-0006-8541-4422
+   Zhengzhou University, No. 100 Science Avenue, High-Tech Development Zone, Zhengzhou, Henan, China
+2. Haorui Fu
+   E-mail: haorui_fu_ai@stu.zzu.edu.cn
+   ORCID: 0009-0007-9041-0909
+   Zhengzhou University, No. 100 Science Avenue, High-Tech Development Zone, Zhengzhou, Henan, China
+
+FUNDING
+No funding was received for this work.
