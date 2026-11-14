@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Abstention prompt (Phase~5, Part~D), NQ, 2,255 queries, 4-bit readers. $\bar T$ over bge-large and e5-base-v2 against MiniLM-L6 under the main prompt A1 and the abstention prompt A3, with 95\% bootstrap intervals; abstention (``I don't know'') rate and EM on Hit@5 misses for e5-base-v2.}
+\label{tab:abstention}
+\begin{tabular}{lcccccc}
+\toprule
+ & & & \multicolumn{2}{c}{Abstention rate (A3)} & \multicolumn{2}{c}{EM on misses} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Reader & $\bar T$ (A1) & $\bar T$ (A3) & all & misses & A1 & A3 \\
+\midrule
+Qwen3-1.7B & 0.17 [0.07, 0.28] & 0.24 [0.13, 0.35] & 0.021 & 0.043 & 0.174 & 0.169 \\
+Qwen3-8B & 0.23 [0.13, 0.33] & 0.32 [0.22, 0.42] & 0.042 & 0.106 & 0.244 & 0.237 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Q8, Qwen3 8B $-$ 1.7B under A3: +0.08 [\ensuremath{-}0.05, 0.21] (no change detected); under A1 on the same basis: +0.06 [\ensuremath{-}0.07, 0.18].}
+\end{table}

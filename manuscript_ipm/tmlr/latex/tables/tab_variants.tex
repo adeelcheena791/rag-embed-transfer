@@ -1,0 +1,26 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Post hoc variants of the pooled ratio $\bar T$ (five dense encoders against MiniLM-L6, all queries), with 95\% bootstrap intervals. Answer-aware: AHit@5 (a reference answer string in the top five passages) in the denominator, NQ. Headroom-normalised: $\bar T$ divided by the reader's EM with gold passages. Closed-book failures: $\bar T$ on the questions the reader answered wrongly without passages. Phase~2 readers (Qwen2.5, Llama-3.1) have no closed-book run on the Phase~4 stack.}
+\label{tab:variants}
+\begin{tabular}{lccccc}
+\toprule
+ & Answer-aware & \multicolumn{2}{c}{Headroom-normalised} & \multicolumn{2}{c}{Closed-book failures} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Reader & NQ & NQ & HotpotQA, Both@5 & NQ & HotpotQA, Both@5 \\
+\midrule
+Qwen3-1.7B & 0.25 [0.08, 0.41] & 0.37 [0.12, 0.61] & 0.41 [0.32, 0.52] & 0.16 [0.03, 0.29] & 0.20 [0.16, 0.25] \\
+Qwen3-4B & 0.26 [0.10, 0.40] & 0.36 [0.15, 0.57] & 0.45 [0.37, 0.53] & 0.16 [0.03, 0.29] & 0.28 [0.23, 0.33] \\
+Qwen3-8B & 0.32 [0.17, 0.47] & 0.41 [0.22, 0.61] & 0.52 [0.44, 0.59] & 0.19 [0.05, 0.32] & 0.33 [0.28, 0.38] \\
+Gemma 3 1B & 0.07 [\ensuremath{-}0.11, 0.24] & 0.12 [\ensuremath{-}0.17, 0.39] & 0.29 [0.17, 0.40] & 0.05 [\ensuremath{-}0.09, 0.18] & 0.11 [0.06, 0.15] \\
+Gemma 3 4B & 0.20 [0.05, 0.35] & 0.34 [0.08, 0.59] & 0.49 [0.39, 0.58] & 0.14 [0.01, 0.26] & 0.22 [0.17, 0.26] \\
+Qwen2.5-7B & 0.30 [0.14, 0.45] & -- & -- & -- & -- \\
+Llama-3.1-8B & 0.25 [0.09, 0.39] & -- & -- & -- & -- \\
+\midrule
+Qwen3 8B $-$ 1.7B & +0.07 [\ensuremath{-}0.12, 0.25] & +0.05 [\ensuremath{-}0.22, 0.30] & +0.10 [0.01, 0.20] & -- & -- \\
+Gemma~3 4B $-$ 1B & +0.13 [\ensuremath{-}0.08, 0.34] & +0.22 [\ensuremath{-}0.12, 0.57] & +0.20 [0.07, 0.33] & -- & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Number of closed-book failures, NQ / HotpotQA: Qwen3-1.7B 2,103 / 1,802; Qwen3-4B 2,011 / 1,741; Qwen3-8B 1,878 / 1,641; Gemma 3 1B 2,108 / 1,808; Gemma 3 4B 2,088 / 1,840. Summed Hit@5 gain of the five dense encoders on NQ: 0.54; AHit@5: 0.42. Not pre-specified.}
+\end{table*}
