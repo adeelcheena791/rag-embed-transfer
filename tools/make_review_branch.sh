@@ -12,7 +12,7 @@ git rm -r -q --ignore-unmatch \
   manuscript_ipm/records/venue.md manuscript_ipm/records/venue_eswa.md manuscript_ipm/records/open-issues.md \
   manuscript_ipm/records/osf_and_anonymous_link.md manuscript_ipm/revision_v04/ipm_presubmission_audit_v07.md \
   experiments/v05_reader_scaling/kit/FRIEND_SETUP.md tools/make_review_branch.sh
-git ls-files | grep -E '(^|/)(title_page|revised_title_page|eswa_title_page|response_to_reviews|revision_report_v1_1|audit_report_v1_3)\.' | xargs -r git rm -q
+git ls-files | grep -E '(^|/)(title_page|revised_title_page|eswa_title_page|response_to_reviews|revision_report_v1_1|audit_report_v1_3|eswa_manuscript_data)\.' | xargs -r git rm -q
 git rm -q --ignore-unmatch manuscript_ipm/revision_v04/scripts/make_submission_package.py manuscript_ipm/revision_v07/README.md manuscript_ipm/revision_v04/change_log.md manuscript_ipm/records/review-log.md
 # second layer of masking (the mirror masks its own term list, but not e.g. the Kaggle user name in restore logs)
 git grep -I -l -i -E 'adeel|cheena|zhengzhou|zzu\.edu|haorui|oiiai' | while read -r f; do
