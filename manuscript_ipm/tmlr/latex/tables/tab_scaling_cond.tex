@@ -3,6 +3,7 @@
 \footnotesize
 \caption{Where the reader's capacity acts (Phase 4). Closed-book EM, EM of e5-base-v2 on queries with and without a Hit@5 hit, and the three terms of Eq.~\ref{eq:decomp} for the EM gain of e5-base-v2 over MiniLM-L6. EM given a miss rests on \ev{V7.ph.nmiss.nq} NQ and \ev{V7.ph.nmiss.hp} HotpotQA questions missed by e5-base-v2 (\ev{V7.ph.nmiss1000.nq} and \ev{V7.ph.nmiss1000.hp} on the leading 1,000 queries).}
 \label{tab:scaling_cond}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{llccccccc}
 \toprule
 & & & \multicolumn{2}{c}{EM of e5-base-v2} & & \multicolumn{3}{c}{Terms of $\Delta$EM} \\ \cmidrule(lr){4-5}\cmidrule(lr){7-9}
@@ -28,6 +29,6 @@ Gemma 3 1B & all & 0.096 & 0.228 & 0.020 & 0.042 & 0.020 & 0.024 & \ensuremath{-
 Gemma 3 4B & all & 0.080 & 0.265 & 0.030 & 0.069 & 0.027 & 0.041 & 0.000 \\
 Gemma 3 12B & 1,000 & 0.199 & 0.437 & 0.077 & 0.112 & 0.036 & 0.076 & 0.000 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \par\smallskip\parbox{\linewidth}{\footnotesize The three terms sum to $\Delta$EM exactly. Descriptive accounting, not a causal decomposition.}
 \end{table*}

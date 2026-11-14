@@ -3,6 +3,7 @@
 \footnotesize
 \caption{Query-level transitions for bge-large and e5-base-v2 against MiniLM-L6. All 20 encoder--reader--dataset combinations are in the repository (transitions\_hit5.csv). Post hoc, descriptive.}
 \label{tab:transdetail}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
 Group & $n$ & EM MiniLM-L6 & EM encoder & wrong$\to$right / right$\to$wrong & Contribution & 95\% CI \\
@@ -48,6 +49,6 @@ Group & $n$ & EM MiniLM-L6 & EM encoder & wrong$\to$right / right$\to$wrong & Co
 \quad hit $\to$ miss & 23 & 0.217 & 0.043 & 1 / 5 & \ensuremath{-}0.0020 & [\ensuremath{-}0.0045, 0.0000] \\
 \quad miss $\to$ miss & 76 & 0.040 & 0.040 & 0 / 0 & +0.0000 & [0.0000, 0.0000] \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \par\smallskip\parbox{\linewidth}{\footnotesize Intervals: percentile bootstrap over queries ($B=10{,}000$, seed 0); each query keeps its group, so group sizes vary across resamples and the interval is for the group's contribution to the population EM difference.}
 \end{table*}

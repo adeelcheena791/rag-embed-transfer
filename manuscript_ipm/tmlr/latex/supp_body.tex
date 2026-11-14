@@ -75,7 +75,7 @@ Table~\ref{tab:altbase} gives the per-encoder ratios against BM25 and with Both@
 \input{tables/tab_transfer_k}
 
 \subsection{Phase~4: additional results}\label{sec:phase4}
-Table~\ref{tab:scaling} gives the Phase~4 pooled ratio over all five dense encoders, and Table~\ref{tab:scaling_cond} the decomposition of the e5-base-v2 gain into EM on hits and on misses (main-paper Eq.~\ref{eq:decomp}).
+Table~\ref{tab:scaling} gives the Phase~4 pooled ratio over all five dense encoders, and Table~\ref{tab:scaling_cond} the decomposition of the e5-base-v2 gain into EM on hits and on misses (Eq.~\ref{eq:decomp}).
 \input{tables/tab_scaling}
 \input{tables/tab_scaling_cond}
 Table~\ref{tab:scaling_em} gives EM for every Phase~4 reader and condition, Table~\ref{tab:scaling_T} the per-encoder transfer ratios, and Table~\ref{tab:bridge} the comparison of the two serving stacks.
@@ -83,12 +83,12 @@ Table~\ref{tab:scaling_em} gives EM for every Phase~4 reader and condition, Tabl
 \input{tables/tab_scaling_T}
 \input{tables/tab_bridge}
 
-Fig.~\ref{fig:scaling} shows the Phase~4 pooled ratios over five encoders against reader size, and Fig.~\ref{fig:hitmiss} the EM on hits and misses behind Table~\ref{tab:scaling_cond}. Table~\ref{tab:posthoc} gives post hoc tests of reader size from the Phase~4 outputs, and Table~\ref{tab:posthoc_like} the pooled ratios behind it: every reader on the basis of the 14B and 12B readers in Phase~4 (the leading 1,000 queries), and every reader on all queries with token F1 or answer containment in the numerator. Phase~5 replaced the 1,000-query basis of the 14B and 12B readers by all queries (main-paper Table~\ref{tab:largefull}).
+Fig.~\ref{fig:scaling} shows the Phase~4 pooled ratios over five encoders against reader size, and Fig.~\ref{fig:hitmiss} the EM on hits and misses behind Table~\ref{tab:scaling_cond}. Table~\ref{tab:posthoc} gives post hoc tests of reader size from the Phase~4 outputs, and Table~\ref{tab:posthoc_like} the pooled ratios behind it: every reader on the basis of the 14B and 12B readers in Phase~4 (the leading 1,000 queries), and every reader on all queries with token F1 or answer containment in the numerator. Phase~5 replaced the 1,000-query basis of the 14B and 12B readers by all queries (Table~\ref{tab:largefull}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figs/fig14_reader_scaling.pdf}
-\caption{Phase~4: pooled transfer ratio $\bar T$ (main-paper Eq.~\ref{eq:pooled}) against reader size, with 95\% bootstrap intervals. Filled circles: all queries, five dense encoders pooled. Open circles: Qwen3-14B and Gemma~3 12B on the leading 1,000 queries with bge-large and e5-base-v2 pooled, a different basis (Table~\ref{tab:posthoc_like}; all-query values in main-paper Table~\ref{tab:largefull}). Crosses: Qwen3-0.6B, which mostly answered in sentences and is not interpreted. Dashed line: $\bar T=1$.}
+\caption{Phase~4: pooled transfer ratio $\bar T$ (Eq.~\ref{eq:pooled}) against reader size, with 95\% bootstrap intervals. Filled circles: all queries, five dense encoders pooled. Open circles: Qwen3-14B and Gemma~3 12B on the leading 1,000 queries with bge-large and e5-base-v2 pooled, a different basis (Table~\ref{tab:posthoc_like}; all-query values in Table~\ref{tab:largefull}). Crosses: Qwen3-0.6B, which mostly answered in sentences and is not interpreted. Dashed line: $\bar T=1$.}
 \label{fig:scaling}
 \end{figure}
 
@@ -103,7 +103,7 @@ Fig.~\ref{fig:scaling} shows the Phase~4 pooled ratios over five encoders agains
 \input{tables/tab_posthoc_like}
 
 \subsection{Phase~5: additional results}\label{sec:phase5}
-Table~\ref{tab:phase5pred} gives the outcome of every Phase~5 question and prediction. Fig.~\ref{fig:precision} plots the precision control of main-paper Table~\ref{tab:precision}, and Table~\ref{tab:abstention} the abstention part. Under prompt A3 both readers rarely abstained, and EM on retrieval misses hardly changed (Qwen3-8B: \ev{V8.d.q8.missA1} under A1, \ev{V8.d.q8.missA3} under A3); the pooled ratios were somewhat higher under A3 for both readers, and the change with reader size was not detected under either prompt.
+Table~\ref{tab:phase5pred} gives the outcome of every Phase~5 question and prediction. Fig.~\ref{fig:precision} plots the precision control of Table~\ref{tab:precision}, and Table~\ref{tab:abstention} the abstention part. Under prompt A3 both readers rarely abstained, and EM on retrieval misses hardly changed (Qwen3-8B: \ev{V8.d.q8.missA1} under A1, \ev{V8.d.q8.missA3} under A3); the pooled ratios were somewhat higher under A3 for both readers, and the change with reader size was not detected under either prompt.
 
 \begin{figure}[t]
 \centering
@@ -116,11 +116,11 @@ Table~\ref{tab:phase5pred} gives the outcome of every Phase~5 question and predi
 \input{tables/tab_abstention}
 
 \subsection{Post hoc analyses}\label{sec:review}
-Table~\ref{tab:slopes} gives the change with reader size across all seven readers of 1--14B, as slopes per doubling of parameters, for the transfer ratio and for EM on retrieval hits and misses (main-paper Section~\ref{sec:res-scaling}). The intervals reflect sampling of questions; with seven models, they do not reflect uncertainty about which models were chosen.
+Table~\ref{tab:slopes} gives the change with reader size across all seven readers of 1--14B, as slopes per doubling of parameters, for the transfer ratio and for EM on retrieval hits and misses (Section~\ref{sec:res-scaling}). The intervals reflect sampling of questions; with seven models, they do not reflect uncertainty about which models were chosen.
 
 \input{tables/tab_slopes}
 
-Table~\ref{tab:variants} gives three post hoc variants of the pooled ratio, defined in main-paper Section~\ref{sec:ratio}: an answer-aware denominator, normalisation by gold-passage EM, and the ratio on closed-book failures. Table~\ref{tab:joinsel} compares the queries in the NQ generation set with the judged queries that did not join to NQ-open. All three variants keep the NQ ratio well below 1; the answer-aware ratio is higher than the label-based one because the answer-aware retrieval gain is smaller. On HotpotQA with Both@5, the headroom-normalised ratio rose with reader size in both families, as the unadjusted ratio did, and the closed-book-failure ratio was higher for the larger reader of each family (no contrast was computed for it, because the question sets differ between readers).
+Table~\ref{tab:variants} gives three post hoc variants of the pooled ratio, defined in Section~\ref{sec:ratio}: an answer-aware denominator, normalisation by gold-passage EM, and the ratio on closed-book failures. Table~\ref{tab:joinsel} compares the queries in the NQ generation set with the judged queries that did not join to NQ-open. All three variants keep the NQ ratio well below 1; the answer-aware ratio is higher than the label-based one because the answer-aware retrieval gain is smaller. On HotpotQA with Both@5, the headroom-normalised ratio rose with reader size in both families, as the unadjusted ratio did, and the closed-book-failure ratio was higher for the larger reader of each family (no contrast was computed for it, because the question sets differ between readers).
 
 \input{tables/tab_variants}
 \input{tables/tab_joinsel}
@@ -159,7 +159,7 @@ In a post hoc check, the EM ranking of the seven retrievers equalled their Both@
 \input{tables/tab_decomp}
 \input{tables/tab_share}
 \paragraph{Abstention prompt}
-A Phase~1 check (Table~\ref{tab:idk}) is consistent with the reading that NQ ``misses'' often still contain usable evidence. When the prompt allowed ``I don't know'' (A3, Appendix~\ref{app:prompts} of the main paper), the reader abstained mostly on misses: \ev{IDK.miss.R0} of BM25 misses, \ev{IDK.miss.R1} of MiniLM-L6 misses and \ev{IDK.miss.R4} of bge-large misses, against \ev{IDK.hit.R0} to \ev{IDK.hit.R4} of hits. Most misses were still answered. EM under A3 did not differ detectably from the main prompt (\ev{IDK.dem.R0}, \ev{IDK.dem.R1} and \ev{IDK.dem.R4}; $p\ge$ \ev{IDK.p.R4}).
+A Phase~1 check (Table~\ref{tab:idk}) is consistent with the reading that NQ ``misses'' often still contain usable evidence. When the prompt allowed ``I don't know'' (A3, Appendix~\ref{app:prompts}), the reader abstained mostly on misses: \ev{IDK.miss.R0} of BM25 misses, \ev{IDK.miss.R1} of MiniLM-L6 misses and \ev{IDK.miss.R4} of bge-large misses, against \ev{IDK.hit.R0} to \ev{IDK.hit.R4} of hits. Most misses were still answered. EM under A3 did not differ detectably from the main prompt (\ev{IDK.dem.R0}, \ev{IDK.dem.R1} and \ev{IDK.dem.R4}; $p\ge$ \ev{IDK.p.R4}).
 
 \input{tables/tab_idk}
 
@@ -178,7 +178,7 @@ The query-level accounting also kept its shape. Queries that moved from miss to 
 
 \input{tables/tab_fullreader}
 \paragraph{Sub-corpus versus full corpus}
-On the full NQ corpus the four tested retrievers kept their nDCG@10 order (Kendall's $\tau$ = \ev{E9.tau}; P3 criterion met; Table~\ref{tab:fullcorpus} and Fig.~\ref{fig:fullcorpus}). The dense retrievers lost \ev{E9.dropabs.R2} to \ev{E9.dropabs.R1} in nDCG@10, and BM25 lost almost nothing (\ev{E9.dropabs.R0}). The sub-corpus therefore inflates absolute dense scores but not the order of these four retrievers. The drops also agree with the bias that the construction implies: the sub-corpus keeps BM25's own top-ranked passages for every judged query but not those of the dense encoders, so it favours the dense encoders relative to BM25. Section~\ref{sec:full} gives the readers on full-corpus retrieval; HotpotQA was not run on its full corpus.
+On the full NQ corpus the four tested retrievers kept their nDCG@10 order (Kendall's $\tau$ = \ev{E9.tau}; P3 criterion met; Table~\ref{tab:fullcorpus} and Fig.~\ref{fig:fullcorpus}). The dense retrievers lost \ev{E9.dropabs.R2} to \ev{E9.dropabs.R1} in nDCG@10, and BM25 lost almost nothing (\ev{E9.dropabs.R0}). The sub-corpus therefore inflates absolute dense scores but not the order of these four retrievers. The drops also agree with the bias that the construction implies: the sub-corpus keeps BM25's own top-ranked passages for every judged query but not those of the dense encoders, so it favours the dense encoders relative to BM25. Appendix~\ref{sec:full} gives the readers on full-corpus retrieval; HotpotQA was not run on its full corpus.
 
 \begin{figure}[htbp]
 \centering
@@ -256,7 +256,7 @@ The LLM judge (Mistral-7B-Instruct-v0.3, greedy decoding, at most 8 new tokens) 
 
 \begin{quote}\small
 \emph{You will be given PASSAGES, a QUESTION, and an ANSWER. Decide whether the ANSWER is fully supported by the PASSAGES. An answer is SUPPORTED only if the passages state it or directly imply it. Do not use outside knowledge. Do not judge whether the answer is true in the real world.}\\
-\emph{PASSAGES:} [the same five passages the reader saw, formatted as in Appendix~\ref{app:prompts} of the main paper]\\
+\emph{PASSAGES:} [the same five passages the reader saw, formatted as in Appendix~\ref{app:prompts}]\\
 \emph{QUESTION:} \{question\} \quad \emph{ANSWER:} \{answer\}\\
 \emph{Reply with exactly one word: SUPPORTED or NOT\_SUPPORTED.}
 \end{quote}
@@ -274,7 +274,7 @@ Table~\ref{tab:predictions} gives the verdict of every pre-specified prediction 
 The design document and its addenda are dated and versioned in the study repository. Each was written before the stage it governs.
 \begin{itemize}
 \item \textbf{v0.2 (26 September 2026).} Research questions, retrievers, reader, judge, metrics, statistical tests, the transfer-ratio reporting rule and the pilot plan.
-\item \textbf{v0.2.1--v0.2.2 (26 September 2026).} Follow-up rules (abstention-prompt check, judge fallback, GPU stopping rules) and the change of the NQ join gate (Section~\ref{sec:deviations}).
+\item \textbf{v0.2.1--v0.2.2 (26 September 2026).} Follow-up rules (abstention-prompt check, judge fallback, GPU stopping rules) and the change of the NQ join gate (Appendix~\ref{sec:deviations}).
 \item \textbf{v0.2.3 (27 September 2026).} Pilot verification; the sub-corpus membership rule for all judged queries; dropping the RAGAS cross-check.
 \item \textbf{v0.2.4 (27--29 September 2026).} Execution records of Phase~1, the failed initial reading session, the cost-estimate error and the cut dimension ablation.
 \item \textbf{v0.3 (12 October 2026).} Phase~2 experiments E1--E12 and predictions P1--P6, written before any Phase~2 run.

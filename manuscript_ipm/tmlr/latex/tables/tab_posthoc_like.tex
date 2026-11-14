@@ -4,6 +4,7 @@
 \setlength{\tabcolsep}{3pt}
 \caption{Post hoc pooled ratios $\bar T$ of the Phase~4 readers. Left: leading 1,000 queries, bge-large and e5-base-v2 pooled, EM in the numerator, for every reader (like-for-like with the 14B and 12B readers). Right: all queries, five dense encoders, Hit@5 in the denominator, with token F1 or answer containment (AC) in the numerator. 95\% bootstrap intervals.}
 \label{tab:posthoc_like}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
  & \multicolumn{3}{c}{Leading 1,000 queries, EM} & \multicolumn{4}{c}{All queries} \\
@@ -19,5 +20,5 @@ Gemma 3-1B & 0.10 [\ensuremath{-}0.08, 0.28] & 0.39 [0.23, 0.57] & 0.15 [0.08, 0
 Gemma 3-4B & 0.18 [0.03, 0.34] & 0.69 [0.53, 0.88] & 0.26 [0.20, 0.31] & 0.32 [0.21, 0.42] & 0.78 [0.67, 0.91] & 0.35 [0.22, 0.48] & 0.72 [0.60, 0.85] \\
 Gemma 3-12B & 0.34 [0.18, 0.49] & 0.93 [0.74, 1.16] & 0.35 [0.28, 0.41] & -- & -- & -- & -- \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}

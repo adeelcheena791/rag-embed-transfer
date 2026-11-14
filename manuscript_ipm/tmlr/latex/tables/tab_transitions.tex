@@ -3,6 +3,7 @@
 \footnotesize
 \caption{Where the EM gain over MiniLM-L6 sits: queries grouped by their Hit@5 under MiniLM-L6 and under the dense encoder. Ranges over the five dense encoders and two readers per dataset. Post hoc, descriptive.}
 \label{tab:transitions}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lcccccc}
 \toprule
  & \multicolumn{3}{c}{NQ} & \multicolumn{3}{c}{HotpotQA} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7} Hit@5 (MiniLM-L6 $\to$ encoder) & \% queries & $\Delta$EM within & Contribution & \% queries & $\Delta$EM within & Contribution \\
@@ -14,6 +15,6 @@ miss $\to$ miss & 14--20 & \ensuremath{-}0.01 to +0.04 & \ensuremath{-}0.002 to 
 \midrule
 all queries & 100 & & +0.012 to +0.038 & 100 & & +0.062 to +0.133 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \par\smallskip\parbox{\linewidth}{\footnotesize $\Delta$EM within: EM of the encoder minus EM of MiniLM-L6 among the queries of the group. Contribution: the group's share of the overall EM difference, (sum of paired EM differences in the group) / all queries; the four contributions add up to the overall $\Delta$EM exactly. Groups are defined by retrieval outcomes and describe where the EM difference sits, not why. Per-encoder values with 95\% bootstrap intervals: Table~\ref{tab:transdetail}.}
 \end{table*}
