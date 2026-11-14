@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1794664439.62182 "main.aux" "main.bbl" "main" 1794664461.62003 0
+["bibtex main"] 1794664901.36412 "main.aux" "main.bbl" "main" 1794664903.18757 0
   "./references.bib" 1794663907.82081 33207 edfcd5e2fd69df0f667150519e1b9833 ""
   "./tmlr.bst" 1794663907.82294 26969 9c641e8d820e63bb21b670dde311bfb2 ""
-  "main.aux" 1794664461.43111 66485 e25ddd0d0187aa91c111aacd9eb5cc71 "pdflatex"
+  "main.aux" 1794664902.90714 66303 9302070e199a55110bdffe5fc907f90f "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1794664460.24639 "main.tex" "main.pdf" "main" 1794664461.62038 0
+["pdflatex"] 1794664901.39843 "main.tex" "main.pdf" "main" 1794664903.18799 0
   "/etc/texmf/web2c/texmf.cnf" 1792793998 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1000.tfm" 1136768653 3584 adb004a0c8e7c46ee66cad73671f37b4 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm" 1246382020 916 f87d7c45f9c908e672703b83b72241a3 ""
@@ -205,9 +205,9 @@
   "figs/fig5_cost_quality.pdf" 1794663907.81108 13675 eacac91cd1280e68049350b5ce3fd02c ""
   "figs/fig6_full_corpus.pdf" 1794663907.8152 14562 d0715953696661dd3f4c2ed83e2ebde2 ""
   "figs/fig9_retrieval.pdf" 1794663907.81574 15228 f1277c9dc82c09cfbcb2d036295f420d ""
-  "main.aux" 1794664461.43111 66485 e25ddd0d0187aa91c111aacd9eb5cc71 "pdflatex"
-  "main.bbl" 1794664439.63511 26261 c07726822be2d02465afc330caf523a0 "bibtex main"
-  "main.out" 1794664461.43511 11452 070a92a8a020db304a833efeb0eb66a6 "pdflatex"
+  "main.aux" 1794664902.90714 66303 9302070e199a55110bdffe5fc907f90f "pdflatex"
+  "main.bbl" 1794664901.38714 26261 c07726822be2d02465afc330caf523a0 "bibtex main"
+  "main.out" 1794664902.91114 11297 f60cde8ba4f3ff422850202638c89247 "pdflatex"
   "main.tex" 1794664460.09217 1440 a70b48630754a8420dde307813f4479a ""
   "math_commands.tex" 1794663907.82309 12284 a71653715108dc62b66e3a0bde0307d8 ""
   "numbers.tex" 1794663907.81947 59037 9a6cf002d085f75bf34a6cc6edfa4e4f ""
@@ -216,15 +216,15 @@
   "numbers_v06.tex" 1794663907.82018 7012 9e8d3023117ba84b25d9f15dd0e2215d ""
   "numbers_v07.tex" 1794663907.8205 45331 a5c2ea9fc4c68afe579010efb3acb437 ""
   "sections/00_abstract.tex" 1794663927.43148 1584 4839bd66d28645d89cd448ee358cdf58 ""
-  "sections/01_introduction.tex" 1794664262.52808 6273 92b5099f30be26d77df93c1ba38e2ee2 ""
+  "sections/01_introduction.tex" 1794664870.71209 6458 00ac47f791c86b8868803aa9f5bbbdc9 ""
   "sections/02_related.tex" 1794664315.01849 4786 13205fd44778b91ebca77c19134eb8a3 ""
   "sections/03_method.tex" 1794664361.36656 16477 e6f712f0bf00944c6b623498f7102a7a ""
-  "sections/05_results.tex" 1794664389.86361 10919 402acc00c334aea19a0ca7e30d218005 ""
-  "sections/06_discussion.tex" 1794664361.36689 5340 1be07f6153d8d15486021244e6a02ae4 ""
-  "sections/07_limitations.tex" 1794664412.18169 1574 7679d6c5cec3a8e6eb7b540dabaf06d8 ""
+  "sections/05_results.tex" 1794664885.84762 10793 897f8281a74ae23e373c81fa5ae8402f ""
+  "sections/06_discussion.tex" 1794664870.71252 5197 3c32f39ded4783cf13b09c7284954af5 ""
+  "sections/07_limitations.tex" 1794664885.84824 1528 c9c58ef9d2b285c12a91e80003a2af96 ""
   "sections/085_ethics.tex" 1794664199.44512 1969 1acb8205cdd72d151b0cd04419fc5530 ""
-  "sections/08_conclusion.tex" 1794664379.56388 1416 642908e7fa6c5f490e2f81c7a4eb90e4 ""
-  "sections/09_declarations.tex" 1794664348.2175 1362 3c9352172d2a8a6a30773912b6997754 ""
+  "sections/08_conclusion.tex" 1794664899.79796 1204 b66d92caa2373c5a2b2e3ba8b666f737 ""
+  "sections/09_declarations.tex" 1794664855.56755 970 00dadf2251edb01183005156dafd5b25 ""
   "sections/10_appendix.tex" 1794663927.43167 2055 ab468b9969f950349dcb85f66d00fa30 ""
   "sections/11_appendix_main.tex" 1794664348.2171 30437 705adf9d7b739bbe7a7112b61bc69b39 ""
   "supp_body.tex" 1794664348.21861 41483 0cf8b31ec7017b5895588737068a3e33 ""

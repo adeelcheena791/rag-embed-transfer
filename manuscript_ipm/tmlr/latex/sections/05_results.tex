@@ -29,7 +29,7 @@ Table~\ref{tab:largefull} and Fig.~\ref{fig:largefull} compare the seven readers
 
 \paragraph{Multi-hop questions} On HotpotQA, the ratio scored with Both@5 rose with reader size in both families, from \ev{V8.lt.q17.hpb} to \ev{V8.lt.q14.hpb} for Qwen3 and from \ev{V8.lt.g1.hpb} to \ev{V8.lt.g12.hpb} for Gemma~3, and the pre-specified contrasts read ``rises'' in both. Most of the Qwen3 rise occurred between 1.7B and 8B; the 14B reader added little. With Hit@5 in the denominator, the ratios were larger and rose more steeply, and those of the largest readers approached 1, which reflects the near-saturation of Hit@5 rather than near-complete transfer.
 
-\paragraph{Comparing the two kinds of question} Under Hit@5 for both datasets, the multi-hop ratio rose faster with reader size than the single-hop ratio. Under Both@5, the primary multi-hop metric, the two rose at similar rates per doubling (\ev{V8.sl.hpb.all} and \ev{V8.sl.nq.all}), and the pre-specified dataset differences were not detected. Reader size was therefore not associated with a detectably larger rise in transfer on one kind of question than on the other. The two kinds of question differed instead in how larger readers achieved their gains (Section~\ref{sec:res-where}).
+\paragraph{Comparing the two kinds of question} Under Hit@5 for both datasets, the multi-hop ratio rose faster with reader size than the single-hop ratio. Under Both@5, the primary multi-hop metric, the two rose at similar rates per doubling (\ev{V8.sl.hpb.all} and \ev{V8.sl.nq.all}), and the pre-specified dataset differences were not detected. The two kinds of question differed instead in how larger readers achieved their gains (Section~\ref{sec:res-where}).
 
 \begin{figure}[t]
 \centering
