@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Change with reader size (post hoc). Slope per doubling of parameters, from a regression on $\log_2$(parameters) over the seven readers of 1--14B (Qwen3 1.7, 4, 8, 14B; Gemma~3 1, 4, 12B) on all queries; pooled with one intercept per family, and per family. $\bar T$: two-encoder pooled ratio (bge-large, e5-base-v2 against MiniLM-L6). EM on misses and hits: EM of e5-base-v2 on its Hit@5 misses and hits. 95\% bootstrap intervals over questions (the regression is refitted in each replicate; models are treated as fixed).}
+\label{tab:slopes}
+\begin{tabular}{lccc}
+\toprule
+Quantity & Pooled & Qwen3 & Gemma~3 \\
+\midrule
+$\bar T$, NQ, Hit@5 & +0.060 [0.032, 0.090] & +0.026 [\ensuremath{-}0.013, 0.065] & +0.087 [0.047, 0.127] \\
+$\bar T$, HotpotQA, Hit@5 & +0.143 [0.112, 0.178] & +0.120 [0.078, 0.164] & +0.162 [0.122, 0.206] \\
+$\bar T$, HotpotQA, Both@5 & +0.056 [0.045, 0.068] & +0.047 [0.031, 0.063] & +0.064 [0.049, 0.079] \\
+\midrule
+EM on misses, NQ (n = 414) & +0.032 [0.023, 0.042] & +0.024 [0.012, 0.036] & +0.039 [0.028, 0.050] \\
+EM on misses, HotpotQA (n = 99) & +0.009 [\ensuremath{-}0.003, 0.021] & +0.012 [\ensuremath{-}0.001, 0.027] & +0.006 [\ensuremath{-}0.006, 0.017] \\
+\quad NQ $-$ HotpotQA & +0.024 [0.009, 0.039] & +0.032 [\ensuremath{-}0.033, 0.093]$^a$ & +0.122 [0.067, 0.178]$^a$ \\
+EM on hits, NQ (n = 1,841) & +0.060 [0.055, 0.066] & +0.038 [0.031, 0.045] & +0.078 [0.071, 0.085] \\
+EM on hits, HotpotQA (n = 1,901) & +0.052 [0.047, 0.057] & +0.051 [0.044, 0.057] & +0.053 [0.047, 0.059] \\
+\quad NQ $-$ HotpotQA & +0.008 [0.001, 0.016] & \ensuremath{-}0.037 [\ensuremath{-}0.069, \ensuremath{-}0.005]$^a$ & +0.091 [0.058, 0.124]$^a$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize $^a$Per-family rows of the dataset difference give the difference-in-difference of the largest minus the smallest reader (Qwen3 14B $-$ 1.7B; Gemma~3 12B $-$ 1B), not a slope. Datasets resampled independently (NQ seed 0, HotpotQA seed 1).}
+\end{table*}

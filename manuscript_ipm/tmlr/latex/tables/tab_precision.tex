@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Quantization control (Phase~5, Part~Q). Pooled transfer ratio $\bar T$ (Eq.~\ref{eq:pooled}; five dense encoders, all queries) of the same Qwen3 weights at 4-bit (Phase~4) and at higher precision, with 95\% bootstrap intervals; ``difference'' is the paired difference higher $-$ 4-bit.}
+\label{tab:precision}
+\begin{tabular}{llccc}
+\toprule
+Reader & Precision & NQ, Hit@5 & HotpotQA, Hit@5 & HotpotQA, Both@5 \\
+\midrule
+Qwen3-1.7B & 4-bit & 0.19 [0.06, 0.32] & 0.44 [0.33, 0.56] & 0.19 [0.14, 0.24] \\
+ & 16-bit & 0.20 [0.08, 0.33] & 0.57 [0.45, 0.69] & 0.25 [0.20, 0.29] \\
+ & \textit{difference} & +0.01 [\ensuremath{-}0.11, 0.13] & +0.13 [0.03, 0.22] & +0.06 [0.01, 0.09] \\[2pt]
+Qwen3-4B & 4-bit & 0.20 [0.08, 0.32] & 0.59 [0.48, 0.71] & 0.26 [0.21, 0.30] \\
+ & 8-bit & 0.19 [0.08, 0.31] & 0.62 [0.50, 0.74] & 0.27 [0.22, 0.31] \\
+ & \textit{difference} & \ensuremath{-}0.01 [\ensuremath{-}0.10, 0.08] & +0.03 [\ensuremath{-}0.04, 0.10] & +0.01 [\ensuremath{-}0.02, 0.04] \\[2pt]
+Qwen3-8B & 4-bit & 0.25 [0.13, 0.37] & 0.74 [0.62, 0.88] & 0.32 [0.27, 0.37] \\
+ & 8-bit & 0.30 [0.19, 0.42] & 0.76 [0.64, 0.89] & 0.33 [0.28, 0.38] \\
+ & \textit{difference} & +0.05 [\ensuremath{-}0.03, 0.14] & +0.02 [\ensuremath{-}0.05, 0.09] & +0.01 [\ensuremath{-}0.02, 0.04] \\[2pt]
+\midrule
+\multicolumn{2}{l}{8B $-$ 1.7B, 4-bit (Q4)} & +0.06 [\ensuremath{-}0.09, 0.20] & +0.30 [0.19, 0.43] & +0.13 [0.08, 0.18] \\
+\multicolumn{2}{l}{8B $-$ 1.7B, higher precision (Q5)} & +0.10 [\ensuremath{-}0.04, 0.24] & +0.19 [0.08, 0.31] & +0.08 [0.03, 0.13] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Higher precision: Qwen3-1.7B in 16 bits, Qwen3-4B and Qwen3-8B in 8 bits (Q8\_0). Share of identical normalized answers between precisions: 1.7B 0.63, 4B 0.74, 8B 0.80 (34,040 items each). Q5 reading (pre-specified in the Phase~5 design, OSF registration): NQ, Hit@5: no change detected; HotpotQA, Hit@5: rises; HotpotQA, Both@5: rises.}
+\end{table*}

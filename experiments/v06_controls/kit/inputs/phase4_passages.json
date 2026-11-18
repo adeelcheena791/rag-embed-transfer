@@ -1,0 +1,10 @@
+{
+ "nq": {
+  "passages_sha256": "72c1608b2d58753bf431987d479e9d0f1950d3984aa058c4beae0888512059e1",
+  "n_passages": 30328
+ },
+ "hp": {
+  "passages_sha256": "8ea4e3ba4b4f1e82d0df37adaf0d97484758710d59391eb7301577910391ddc9",
+  "n_passages": 29791
+ }
+}

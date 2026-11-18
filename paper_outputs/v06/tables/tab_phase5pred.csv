@@ -1,0 +1,8 @@
+id,question,outcome,note
+P12,Q5 contrast on HotpotQA (Both@5) has a lower bound above 0,met,"+0.08 [0.03, 0.13]"
+Q5,"$\bar T$, Qwen3 8B $-$ 1.7B at higher precision",NQ: no change detected; HotpotQA: rises; Both@5: rises,
+Q6,Precision effect per size; 8B vs 1.7B,Qwen3-1.7B: n.c./rises/rises; Qwen3-4B: n.c./n.c./n.c.; Qwen3-8B: n.c./n.c./n.c.,difference 8B vs 1.7B: n.c./n.c./n.c.
+P13,EM(BOTH) $>$ EM(ONE) for five 4-bit readers,met,all Holm $p$ $<$0.001
+Q7,$\Delta$ changes with reader size,Qwen3: rises; Gemma~3: rises,
+Q8,"$\bar T$ under A3, Qwen3 8B $-$ 1.7B, NQ",no change detected,"+0.08 [\ensuremath{-}0.05, 0.21]"
+Q9,"Two-encoder $\bar T$, largest $-$ smallest reader, all queries",Qwen3: n.c./rises/rises; Gemma~3: rises/rises/rises,NQ/HotpotQA Hit@5/HotpotQA Both@5

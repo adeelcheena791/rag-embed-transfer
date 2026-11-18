@@ -1,0 +1,69 @@
+\section{Results}\label{sec:results}
+
+\subsection{Retrieval quality}\label{sec:res-retrieval}
+The encoders differed far more on NQ than on HotpotQA. On NQ, Hit@5 ranged from \ev{HIT.nq.R1} for MiniLM-L6 to \ev{HIT.nq.R5} for e5-base-v2, and nDCG@10 ordered the retrievers in the same way (Table~\ref{tab:retrieval}). On HotpotQA, Hit@5 was close to saturation for every dense encoder except MiniLM-L6, but Both@5, which requires both supporting passages, still separated them: bge-large retrieved both passages for \ev{BOTH.hp.R4} of the questions and MiniLM-L6 for \ev{BOTH.hp.R1}.
+
+\subsection{How much of the retrieval gain reaches the answer}\label{sec:res-transfer}
+With the two Phase~2 readers, retrieval gains reached the answer only in small part (Table~\ref{tab:transfer}, Fig.~\ref{fig:transfer}). On NQ, each Hit@5 point that a dense encoder gained over MiniLM-L6 bought between \ev{T.lnq.R4} and \ev{T.lnq.R3} EM points. For e5-base-v2 with Qwen2.5, for example, Hit@5 rose by \ev{DH.qnq.R5} and EM by only \ev{DE.qnq.R5}. These ratios refer to encoder pairs that met the reporting rule of Section~\ref{sec:ratio}; they describe the upgrades tested here, not an average over all possible upgrades. Retrieval closed only part of the distance between the two reference conditions: closed-book EM was \ev{EM.qnq.CB}, the best retriever reached \ev{EM.qnq.R5}, and the gold passage \ev{EM.qnq.GOLD}.
+
+On HotpotQA, the picture depended on the retrieval metric, as Section~\ref{sec:theory} anticipates. Measured with Hit@5, the ratios were much larger and some upper bounds exceeded 1, so prediction P1 failed in one cell. Measured with Both@5, the ratios fell to \ev{V4.both.hp.min}--\ev{V4.both.hp.max}, close to the NQ range. The ratio also depended on the number of passages read: in an exploratory check it was largest at $k=1$ and smallest at $k=10$ (Table~\ref{tab:transferk}), so all ratios refer to a reading depth of five.
+
+The single-hop result was stable. On NQ, the ratios stayed well below 1 under token F1, answer containment and a BM25 baseline (Table~\ref{tab:sensitivity}). When Phase~3 reran both readers on retrieval from the full corpus of \ev{V6.enc.rows} passages, the dense encoders lost Hit@5 and EM, but the ratios of e5-base-v2 stayed inside their sub-corpus intervals (P7 and P8 met; Fig.~\ref{fig:fulltransfer}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figs/fig1_transfer_ratios.pdf}
+\caption{Transfer ratio $T(R)=\Delta\mathrm{EM}/\Delta\mathrm{Hit@5}$ against MiniLM-L6 for the Phase~2 readers, with 95\% bootstrap intervals (NQ: 2,255 queries; HotpotQA: 2,000). The dashed line marks $T=1$, a reference point. n.e.: not estimable under the reporting rule.}
+\label{fig:transfer}
+\end{figure}
+
+\input{tables/tab_transfer}
+
+\subsection{What the single-hop ratio measures}\label{sec:res-measure}
+Part of the gap between retrieval gain and answer gain on NQ is measurement. NQ relevance labels are sparse: \ev{V6.as.miss.sub.dense} of the dense encoders' Hit@5 misses had a reference answer string among their top five passages. In a human audit of 100 misses of e5-base-v2, the two annotators judged the reader's answer correct for \ev{V6.au.C.yes} and \ev{V8.ans.yes2} of the questions, where EM counted \ev{V6.au.EM}. These artifacts lower the measured ratio but do not explain it: counting any top-five passage that contains a reference answer as a hit (AHit@5) raised the pooled NQ ratio only to \ev{V8.aa.range} across seven readers (Appendix~\ref{app:measure}).
+
+\subsection{Reader size and transfer}\label{sec:res-scaling}
+Table~\ref{tab:largefull} and Fig.~\ref{fig:largefull} compare the seven readers of 1--14B parameters on a common basis: all queries, with bge-large and e5-base-v2 pooled against MiniLM-L6. All readers read the same passages, so the denominator of each ratio is the same for all of them.
+
+\paragraph{Single-hop questions} On NQ, the ratio stayed well below 1 for every reader; no reader had an upper bound above \ev{V8.lt.nq.ubmax}. Its change with size was small and differed between the families. Within Qwen3, the pre-specified contrasts detected no change from 1.7B to 8B or to 14B. Within Gemma~3, the ratio rose from 1B to 12B, starting from a 1B reader with the lowest EM of all readers. Fitted across all seven readers, the ratio rose by \ev{V8.sl.nq.all} per doubling of parameters (post hoc; Table~\ref{tab:slopes}). This interval reflects the sampling of questions only; with seven models from two families, it does not describe readers in general.
+
+\paragraph{Multi-hop questions} On HotpotQA, the ratio scored with Both@5 rose with reader size in both families, from \ev{V8.lt.q17.hpb} to \ev{V8.lt.q14.hpb} for Qwen3 and from \ev{V8.lt.g1.hpb} to \ev{V8.lt.g12.hpb} for Gemma~3, and the pre-specified contrasts read ``rises'' in both. Most of the Qwen3 rise occurred between 1.7B and 8B; the 14B reader added little. With Hit@5 in the denominator, the ratios were larger and rose more steeply, and those of the largest readers approached 1, which reflects the near-saturation of Hit@5 rather than near-complete transfer.
+
+\paragraph{Comparing the two kinds of question} Under Hit@5 for both datasets, the multi-hop ratio rose faster with reader size than the single-hop ratio. Under Both@5, the primary multi-hop metric, the two rose at similar rates per doubling (\ev{V8.sl.hpb.all} for HotpotQA and \ev{V8.sl.nq.all} for NQ), and the pre-specified dataset differences were not detected. The two kinds of question differed instead in how larger readers achieved their gains (Section~\ref{sec:res-where}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figs/fig20_largefull.pdf}
+\caption{Pooled transfer ratio $\bar T$ over bge-large and e5-base-v2 against MiniLM-L6, all queries (NQ \ev{N.nq.joined}; HotpotQA \ev{N.hp.gen}), against reader size, with 95\% bootstrap intervals. The retrieved passages are identical for every reader. Dashed line: $\bar T=1$, a reference point.}
+\label{fig:largefull}
+\end{figure}
+
+
+\paragraph{Numeric precision} All Phase~4 readers were 4-bit models, and quantization may cost small readers more than large ones, which would exaggerate a size trend. Repeating the Qwen3 readers at 8 and 16 bits (Table~\ref{tab:precision}) confirmed part of this concern: higher precision raised the multi-hop ratio of the 1.7B reader and did not detectably change any other ratio. The multi-hop contrast between 1.7B and 8B therefore shrank at higher precision, but it remained positive (\ev{V8.q5.hpb} with Both@5; P12 met), while the single-hop contrast was again not detected.
+
+
+\paragraph{Other checks} Three further analyses, which normalize the ratio by gold-passage EM, restrict it to questions not answerable closed book, or use an abstention prompt, leave this pattern in place (Appendix~\ref{app:readers}).
+
+\subsection{How readers use the evidence}\label{sec:res-where}
+\paragraph{Complete multi-hop evidence} The composition test changed one passage and nothing else (Table~\ref{tab:composition}, Fig.~\ref{fig:composition}). Replacing a distractor with the second supporting passage raised EM for every reader, by \ev{V8.e.range} for the five 4-bit readers of 1--8B (P13 met). The gain grew with reader size in both families (Q7), held at higher precision and extended to the 12B reader, while in Qwen3 it leveled off after 8B. It was concentrated in bridge questions, in which the second passage can supply the answer itself, and was small for comparison questions. Larger readers thus made more use of complete evidence when it was available. Because the added passage can itself contain the answer of a bridge question, the test establishes the value of evidence availability to each reader; it does not show whether the gain reflects reasoning across passages or better extraction from the passage that holds the answer.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figs/fig19_composition.pdf}
+\caption{Evidence composition on HotpotQA (Phase~5, Part~E; \ev{N.hp.gen} questions). (a) EM with one supporting passage and four distractors (ONE, open markers) and with the second supporting passage in place of one distractor (BOTH, filled markers). (b) The gain $\Delta$ = EM(BOTH) $-$ EM(ONE), with 95\% bootstrap intervals. 4-bit readers.}
+\label{fig:composition}
+\end{figure}
+
+
+\paragraph{Answers when retrieval fails} The two datasets differed most clearly in what larger readers did on retrieval misses, as the second consequence of Eq.~\ref{eq:decomp} suggests. On NQ, EM on the questions that e5-base-v2 missed rose steadily with reader size, from \ev{V8.miss.nq.q17} for Qwen3-1.7B to \ev{V8.miss.nq.q14} for Qwen3-14B. On HotpotQA it stayed near zero for every reader. Across all seven readers, the slope of EM on misses was larger on NQ than on HotpotQA (difference \ev{V8.miss.dsl} per doubling; post hoc), although in the reader-by-reader comparisons the difference was detected only in Gemma~3. Because EM on hits rose as well, the NQ hit--miss gap, and with it the ratio, changed little. Some of these NQ ``misses'' contained unlabeled answer-bearing passages (Section~\ref{sec:res-measure}), so the rise on misses is consistent with both parametric knowledge and better reading of unlabeled evidence; on HotpotQA, neither route appears to have been available without the supporting passages.
+
+\subsection{Encoder choice and retrieval-stage cost}\label{sec:res-cost}
+The encoders differed far more in cost than in answer quality (Table~\ref{tab:cost}, Fig.~\ref{fig:cost}). Encoding throughput on one T4 GPU differed \ev{E7.ratio.R1R6}-fold between the smallest and the largest encoder, and e5-base-v2 encoded \ev{E7.ratio.R5R4} times faster than bge-large. On NQ, neither bge-large nor Qwen3-Embedding-0.6B gave detectably higher EM than e5-base-v2 with either Phase~2 reader (P2 met). On HotpotQA, bge-large gave a small but significant gain over e5-base-v2 with both readers, in line with its higher Both@5 (P2 not met). In every Phase~2 cell, EM ranked the seven retrievers almost exactly as Hit@5 did (Spearman $\rho$ from \ev{RHO.lnq} to \ev{RHO.qnq}). These are retrieval-stage costs; with five passages per question the reader's cost differs little between encoders, and end-to-end latency was not measured. The context experiments in Appendix~\ref{sec:context} agree with earlier findings: one passage gave lower EM than five, and hard negatives next to the gold passage lowered EM.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\linewidth]{figs/fig5_cost_quality.pdf}
+\caption{Encoding throughput on one T4 GPU (median of five repetitions, log scale) against EM averaged over the four Phase~2 reader--dataset cells. The dashed line joins encoders that no other encoder beats on both axes.}
+\label{fig:cost}
+\end{figure}
+
