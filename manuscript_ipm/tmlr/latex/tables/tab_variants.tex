@@ -2,11 +2,11 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Post hoc variants of the pooled ratio $\bar T$ (five dense encoders against MiniLM-L6, all queries), with 95\% bootstrap intervals. Answer-aware: AHit@5 (a reference answer string in the top five passages) in the denominator, NQ. Headroom-normalised: $\bar T$ divided by the reader's EM with gold passages. Closed-book failures: $\bar T$ on the questions the reader answered wrongly without passages. Phase~2 readers (Qwen2.5, Llama-3.1) have no closed-book run on the Phase~4 stack.}
+\caption{Post hoc variants of the pooled ratio $\bar T$ (five dense encoders against MiniLM-L6, all queries), with 95\% bootstrap intervals. Answer-aware: AHit@5 (a reference answer string in the top five passages) in the denominator, NQ. Headroom-normalized: $\bar T$ divided by the reader's EM with gold passages. Closed-book failures: $\bar T$ on the questions the reader answered wrongly without passages. Phase~2 readers (Qwen2.5, Llama-3.1) have no closed-book run on the Phase~4 stack.}
 \label{tab:variants}
 \begin{tabular}{lccccc}
 \toprule
- & Answer-aware & \multicolumn{2}{c}{Headroom-normalised} & \multicolumn{2}{c}{Closed-book failures} \\
+ & Answer-aware & \multicolumn{2}{c}{Headroom-normalized} & \multicolumn{2}{c}{Closed-book failures} \\
 \cmidrule(lr){3-4}\cmidrule(lr){5-6}
 Reader & NQ & NQ & HotpotQA, Both@5 & NQ & HotpotQA, Both@5 \\
 \midrule
