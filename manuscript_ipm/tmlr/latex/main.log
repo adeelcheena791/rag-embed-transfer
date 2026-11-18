@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.10.23)  14 NOV 2026 19:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.10.23)  18 NOV 2026 14:19
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -597,7 +597,7 @@ File: figs/fig16_phases.pdf Graphic file (type pdf)
 Package pdftex.def Info: figs/fig16_phases.pdf  used on input line 42.
 (pdftex.def)             Requested size: 469.75499pt x 343.39146pt.
 [21 <./figs/fig16_phases.pdf>] [22]
-<figs/fig17_system.pdf, id=885, 394.95557pt x 161.48732pt>
+<figs/fig17_system.pdf, id=886, 394.95557pt x 161.48732pt>
 File: figs/fig17_system.pdf Graphic file (type pdf)
 <use figs/fig17_system.pdf>
 Package pdftex.def Info: figs/fig17_system.pdf  used on input line 79.
@@ -614,13 +614,13 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 Underfull \vbox (badness 1028) has occurred while \output is active []
 
 [27]
-<figs/fig9_retrieval.pdf, id=976, 491.2089pt x 144.22821pt>
+<figs/fig9_retrieval.pdf, id=977, 491.2089pt x 144.22821pt>
 File: figs/fig9_retrieval.pdf Graphic file (type pdf)
 <use figs/fig9_retrieval.pdf>
 Package pdftex.def Info: figs/fig9_retrieval.pdf  used on input line 45.
 (pdftex.def)             Requested size: 469.75499pt x 137.93373pt.
 (./tables/tab_retrieval.tex) (./tables/tab_ci.tex)
-<figs/fig2_hit_vs_em.pdf, id=983, 490.38707pt x 326.59592pt>
+<figs/fig2_hit_vs_em.pdf, id=984, 490.38707pt x 326.59592pt>
 File: figs/fig2_hit_vs_em.pdf Graphic file (type pdf)
 <use figs/fig2_hit_vs_em.pdf>
 Package pdftex.def Info: figs/fig2_hit_vs_em.pdf  used on input line 55.
@@ -636,19 +636,19 @@ es/tab_bridge.tex)
 Underfull \vbox (badness 3803) has occurred while \output is active []
 
 [30]
-<figs/fig14_reader_scaling.pdf, id=1049, 491.74466pt x 173.07863pt>
+<figs/fig14_reader_scaling.pdf, id=1050, 491.74466pt x 173.07863pt>
 File: figs/fig14_reader_scaling.pdf Graphic file (type pdf)
 <use figs/fig14_reader_scaling.pdf>
 Package pdftex.def Info: figs/fig14_reader_scaling.pdf  used on input line 90.
 (pdftex.def)             Requested size: 469.75499pt x 165.34544pt.
-<figs/fig15_hit_miss_scaling.pdf, id=1056, 491.41907pt x 165.63481pt>
+<figs/fig15_hit_miss_scaling.pdf, id=1057, 491.41907pt x 165.63481pt>
 File: figs/fig15_hit_miss_scaling.pdf Graphic file (type pdf)
 <use figs/fig15_hit_miss_scaling.pdf>
 Package pdftex.def Info: figs/fig15_hit_miss_scaling.pdf  used on input line 97
 .
 (pdftex.def)             Requested size: 469.75499pt x 158.33531pt.
 (./tables/tab_posthoc.tex) (./tables/tab_posthoc_like.tex)
-<figs/fig18_precision.pdf, id=1061, 487.71262pt x 161.9129pt>
+<figs/fig18_precision.pdf, id=1062, 487.71262pt x 161.9129pt>
 File: figs/fig18_precision.pdf Graphic file (type pdf)
 <use figs/fig18_precision.pdf>
 Package pdftex.def Info: figs/fig18_precision.pdf  used on input line 110.
@@ -669,14 +669,14 @@ it.tex)
 Underfull \vbox (badness 4940) has occurred while \output is active []
 
 [36]
-<figs/fig10_error.pdf, id=1139, 533.25578pt x 245.59772pt>
+<figs/fig10_error.pdf, id=1140, 533.25578pt x 245.59772pt>
 File: figs/fig10_error.pdf Graphic file (type pdf)
 <use figs/fig10_error.pdf>
 Package pdftex.def Info: figs/fig10_error.pdf  used on input line 154.
 (pdftex.def)             Requested size: 469.75499pt x 216.3515pt.
 (./tables/tab_components.tex) (./tables/tab_decomp.tex) (./tables/tab_share.tex
 ) (./tables/tab_idk.tex)
-<figs/fig13_fullcorpus_T.pdf, id=1146, 234.88942pt x 123.6035pt>
+<figs/fig13_fullcorpus_T.pdf, id=1147, 234.88942pt x 123.6035pt>
 File: figs/fig13_fullcorpus_T.pdf Graphic file (type pdf)
 <use figs/fig13_fullcorpus_T.pdf>
 Package pdftex.def Info: figs/fig13_fullcorpus_T.pdf  used on input line 169.
@@ -686,20 +686,20 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 [37 <./figs/fig14_reader_scaling.pdf> <./figs/fig15_hit_miss_scaling.pdf>] (./t
 ables/tab_fullreader.tex) [38]
-<figs/fig6_full_corpus.pdf, id=1204, 234.68115pt x 121.52966pt>
+<figs/fig6_full_corpus.pdf, id=1205, 234.68115pt x 121.52966pt>
 File: figs/fig6_full_corpus.pdf Graphic file (type pdf)
 <use figs/fig6_full_corpus.pdf>
 Package pdftex.def Info: figs/fig6_full_corpus.pdf  used on input line 185.
 (pdftex.def)             Requested size: 281.85585pt x 145.97392pt.
 (./tables/tab_full_corpus.tex) [39 <./figs/fig18_precision.pdf>] (./tables/tab_
 gee.tex) (./tables/tab_pairwise.tex)
-<figs/fig3_topk.pdf, id=1236, 297.25066pt x 172.11867pt>
+<figs/fig3_topk.pdf, id=1237, 297.25066pt x 172.11867pt>
 File: figs/fig3_topk.pdf Graphic file (type pdf)
 <use figs/fig3_topk.pdf>
 Package pdftex.def Info: figs/fig3_topk.pdf  used on input line 205.
 (pdftex.def)             Requested size: 399.2946pt x 231.2287pt.
 (./tables/tab_topk.tex) [40]
-<figs/fig4_mechanism.pdf, id=1252, 314.22583pt x 128.1363pt>
+<figs/fig4_mechanism.pdf, id=1253, 314.22583pt x 128.1363pt>
 File: figs/fig4_mechanism.pdf Graphic file (type pdf)
 <use figs/fig4_mechanism.pdf>
 Package pdftex.def Info: figs/fig4_mechanism.pdf  used on input line 215.
@@ -709,12 +709,12 @@ Package pdftex.def Info: figs/fig4_mechanism.pdf  used on input line 215.
 Underfull \vbox (badness 6268) has occurred while \output is active []
 
 [41]
-<figs/fig11_pareto.pdf, id=1268, 495.81987pt x 326.59592pt>
+<figs/fig11_pareto.pdf, id=1269, 495.81987pt x 326.59592pt>
 File: figs/fig11_pareto.pdf Graphic file (type pdf)
 <use figs/fig11_pareto.pdf>
 Package pdftex.def Info: figs/fig11_pareto.pdf  used on input line 235.
 (pdftex.def)             Requested size: 469.75499pt x 309.42714pt.
-<figs/fig12_latency.pdf, id=1269, 481.14922pt x 150.01822pt>
+<figs/fig12_latency.pdf, id=1270, 481.14922pt x 150.01822pt>
 File: figs/fig12_latency.pdf Graphic file (type pdf)
 <use figs/fig12_latency.pdf>
 Package pdftex.def Info: figs/fig12_latency.pdf  used on input line 241.
@@ -752,7 +752,7 @@ Here is how much of TeX's memory you used:
  38646 multiletter control sequences out of 15000+600000
  693617 words of font info for 329 fonts, out of 8000000 for 9000
  59 hyphenation exceptions out of 8191
- 75i,14n,79p,3044b,686s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,14n,79p,3036b,686s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texmf/fonts/type1/public/lm/lmbx10.pfb></usr/share/texmf/fonts/ty
 pe1/public/lm/lmbx7.pfb></usr/share/texmf/fonts/type1/public/lm/lmbx8.pfb></usr
 /share/texmf/fonts/type1/public/lm/lmbx9.pfb></usr/share/texmf/fonts/type1/publ
@@ -772,10 +772,10 @@ public/lm/lmsy6.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy7.pfb></usr/sha
 re/texmf/fonts/type1/public/lm/lmsy8.pfb></usr/share/texmf/fonts/type1/public/l
 m/lmsy9.pfb></usr/share/texmf/fonts/type1/public/lm/lmtt10.pfb></usr/share/texm
 f/fonts/type1/public/lm/lmtt9.pfb>
-Output written on main.pdf (55 pages, 1076115 bytes).
+Output written on main.pdf (55 pages, 1076106 bytes).
 PDF statistics:
- 1693 PDF objects out of 1728 (max. 8388607)
- 1418 compressed objects within 15 object streams
+ 1694 PDF objects out of 1728 (max. 8388607)
+ 1419 compressed objects within 15 object streams
  386 named destinations out of 1000 (max. 500000)
  71219 words of extra memory for PDF output out of 74296 (max. 10000000)
 
