@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{NQ query selection: Hit@5 of the 2,255 judged queries joined to NQ-open (the generation set) and of the 1,197 unjoined judged queries, per retriever, with the difference and its 95\% bootstrap interval (independent resamples). Post hoc.}
+\label{tab:joinsel}
+\begin{tabular}{lccc}
+\toprule
+Retriever & Joined & Unjoined & Difference \\
+\midrule
+BM25 & 0.363 & 0.391 & \ensuremath{-}0.028 [\ensuremath{-}0.062, 0.006] \\
+MiniLM-L6 & 0.664 & 0.690 & \ensuremath{-}0.026 [\ensuremath{-}0.059, 0.007] \\
+bge-small & 0.729 & 0.729 & \ensuremath{-}0.000 [\ensuremath{-}0.032, 0.031] \\
+bge-base & 0.770 & 0.765 & +0.005 [\ensuremath{-}0.024, 0.034] \\
+bge-large & 0.796 & 0.795 & +0.001 [\ensuremath{-}0.027, 0.029] \\
+e5-base-v2 & 0.816 & 0.820 & \ensuremath{-}0.003 [\ensuremath{-}0.030, 0.024] \\
+Qwen3-Emb-0.6B & 0.744 & 0.764 & \ensuremath{-}0.019 [\ensuremath{-}0.049, 0.011] \\
+\bottomrule
+\end{tabular}
+\end{table}

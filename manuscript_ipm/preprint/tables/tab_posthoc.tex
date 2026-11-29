@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Post hoc tests of reader size. Paired difference of the pooled ratio $\bar T$ between a larger and a smaller reader of one family, with 95\% bootstrap intervals; the last two rows test whether the change differs between the datasets. Columns 1--2: all queries, five dense encoders (the pre-specified Q4 and Q4-G contrasts are the EM rows). Columns 3--4: leading 1,000 queries, bge-large and e5-base-v2 pooled, the basis of the 14B and 12B readers. $^{*}$Interval excludes 0.}
+\label{tab:posthoc}
+\begin{tabular}{lcccc}
+\toprule
+Ratio & Qwen3 8B $-$ 1.7B & Gemma~3 4B $-$ 1B & Qwen3 14B $-$ 1.7B & Gemma~3 12B $-$ 1B \\
+\midrule
+NQ, EM / Hit@5 & +0.06 [\ensuremath{-}0.09, 0.20] & +0.10 [\ensuremath{-}0.06, 0.27] & +0.08 [\ensuremath{-}0.13, 0.29] & +0.23 [0.02, 0.46]$^{*}$ \\
+NQ, F1 / Hit@5 & +0.01 [\ensuremath{-}0.12, 0.14] & +0.21 [0.06, 0.37]$^{*}$ & +0.00 [\ensuremath{-}0.18, 0.18] & +0.18 [\ensuremath{-}0.02, 0.39] \\
+NQ, AC / Hit@5 & +0.08 [\ensuremath{-}0.07, 0.23] & +0.21 [0.03, 0.40]$^{*}$ & +0.07 [\ensuremath{-}0.14, 0.28] & +0.19 [\ensuremath{-}0.05, 0.43] \\
+\midrule
+HotpotQA, EM / Hit@5 & +0.30 [0.19, 0.43]$^{*}$ & +0.24 [0.12, 0.37]$^{*}$ & +0.31 [0.11, 0.51]$^{*}$ & +0.54 [0.33, 0.77]$^{*}$ \\
+HotpotQA, EM / Both@5 & +0.13 [0.08, 0.18]$^{*}$ & +0.11 [0.05, 0.16]$^{*}$ & +0.11 [0.04, 0.19]$^{*}$ & +0.20 [0.12, 0.28]$^{*}$ \\
+\midrule
+HotpotQA $-$ NQ (Hit@5) & +0.25 [0.06, 0.44]$^{*}$ & +0.14 [\ensuremath{-}0.07, 0.35] & +0.23 [\ensuremath{-}0.06, 0.52] & +0.31 [\ensuremath{-}0.00, 0.62] \\
+HotpotQA (Both@5) $-$ NQ & +0.08 [\ensuremath{-}0.08, 0.23] & +0.00 [\ensuremath{-}0.17, 0.18] & +0.04 [\ensuremath{-}0.18, 0.25] & \ensuremath{-}0.03 [\ensuremath{-}0.27, 0.20] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize AC: answer containment. Dataset rows: (HotpotQA contrast) $-$ (NQ contrast), EM in the numerator, with the two datasets resampled independently. Not registered; added after an internal review.}
+\end{table*}

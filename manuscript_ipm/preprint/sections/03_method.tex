@@ -1,0 +1,54 @@
+\section{Measuring Retrieval-to-Answer Transfer}\label{sec:method}
+
+\subsection{Transfer ratio}\label{sec:ratio}
+Let $Q$ be a fixed set of questions. For retriever $R$ and question $q$, let $h_R(q)\in\{0,1\}$ indicate that at least one gold passage of $q$ is among the top five retrieved passages, and let $e_R(q)\in\{0,1\}$ be the exact match of the reader's answer given those five passages. Write $\bar h_R$ and $\bar e_R$ for the means over $Q$. With a baseline encoder $R_1$, the \emph{transfer ratio} is
+\begin{equation}
+T(R) = \frac{\bar e_R - \bar e_{R_1}}{\bar h_R - \bar h_{R_1}},
+\label{eq:ratio}
+\end{equation}
+the number of EM points gained per Hit@5 point gained. Both differences are paired: same questions, reader, prompt and decoding. A value near 1 means that answer accuracy rose as much as retrieval did; a small positive value means that most of the retrieval gain did not change the answer; a negative value means that answers worsened while retrieval improved. $T(R)$ is a ratio of aggregate changes, not the probability that an extra hit yields an extra correct answer, and the value 1 is a reference point rather than a target.
+
+A ratio with a near-zero denominator is unstable, so we report $T(R)$ only when $|\bar h_R-\bar h_{R_1}|$ exceeds two percentage points and the Hit@5 difference is significant after Holm correction; otherwise we mark it as not estimable. The reported ratios therefore describe encoder pairs with a clear retrieval gain, not an average over all possible upgrades. To compare readers, we pool a set of dense encoders $D$:
+\begin{equation}
+\bar T = \frac{\sum_{R\in D}(\bar e_R-\bar e_{R_1})}{\sum_{R\in D}(\bar h_R-\bar h_{R_1})},
+\label{eq:pooled}
+\end{equation}
+the EM gain per Hit@5 point averaged over the encoders in $D$, weighted by their retrieval gains.
+
+\subsection{What determines the ratio}\label{sec:theory}
+Let $a_R=P(e_R=1\mid h_R=1)$ and $b_R=P(e_R=1\mid h_R=0)$ be the reader's EM rates on retrieval hits and misses. Since $\bar e_R=\bar h_R a_R+(1-\bar h_R)b_R$, Eq.~(\ref{eq:ratio}) splits exactly into
+\begin{equation}
+T(R) = \underbrace{(a_{R_1}-b_{R_1})}_{\text{hit--miss gap}} + \underbrace{\frac{\bar h_R\,(a_R-a_{R_1}) + (1-\bar h_R)\,(b_R-b_{R_1})}{\bar h_R-\bar h_{R_1}}}_{\text{change in conditional EM}}.
+\label{eq:decomp}
+\end{equation}
+If a better encoder only turned misses into hits and left the conditional rates unchanged, the ratio would equal the baseline hit--miss gap $a-b$. The identity is an accounting device, not a causal model, but it organizes the results in three ways.
+
+\emph{The ratio should lie well below 1.} The gap $a-b$ reaches 1 only for a reader that is always right when retrieval succeeds and never right when it fails. Real readers miss some answers that are in the passages (lowering $a$) and answer some questions without the gold passage, from memory or from unlabeled relevant passages (raising $b$). A ratio below 1 is therefore not a finding in itself; what matters is its size, which tells a builder what an upgrade is worth, and how it varies across readers.
+
+\emph{Two reader properties pull in opposite directions.} Better reading of evidence raises $a$ and the ratio; more parametric knowledge raises $b$ and lowers it. A larger reader that improves at both can leave the ratio unchanged while answering more questions. On single-hop questions about popular facts, both $a$ and $b$ may rise with reader size. On multi-hop questions, answering without the supporting passages requires knowing and combining several facts, so $b$ should stay low and better reading should raise the ratio more directly.
+
+\emph{The retrieval metric defines what a hit is.} On multi-hop questions, Hit@5 counts a question with only one of its two supporting passages as a hit, so $a$ mixes complete and incomplete evidence. Both@5, which requires both passages, aligns a hit with sufficient evidence, and we use it as the primary multi-hop metric.
+
+\subsection{Frozen-passage protocol}\label{sec:protocol}
+End-to-end comparisons change the retriever, the evidence and the reader at once. We separate them by storing the retrieved passages and replaying them (Algorithm~\ref{alg:protocol}). Every reader then sees the same passages for the same questions, in the same order, with the same prompt and decoding, so the denominator of Eq.~(\ref{eq:ratio}) is identical for all readers and differences between readers in $T$ are differences in answer gains on the same retrieval gains. Reader comparisons are paired through one bootstrap index shared by all readers. The design does not isolate reader \emph{size}: readers of different size also differ in architecture, training data and instruction tuning, so comparisons describe associations with the evaluated readers.
+
+\begin{algorithm}[t]
+\caption{Frozen-passage transfer evaluation. Steps 1--3 run once per dataset; steps 4--6 once per reader.}
+\label{alg:protocol}
+\small
+\begin{algorithmic}[1]
+\Require questions $Q$ with reference answers and relevance labels; corpus; baseline encoder $R_1$; candidate encoders $D$; readers $\mathcal{M}$; reading depth $k$
+\State For each retriever in $\{R_1\}\cup D$, retrieve the top $k$ passages for every $q\in Q$ and \textbf{store the passage identifiers}.
+\State Compute $h_R(q)$ (Hit@$k$; for multi-hop questions also Both@$k$) from the stored lists.
+\State Fix the reporting rule, the reader contrasts and one bootstrap index shared by all readers.
+\ForAll{readers $M\in\mathcal{M}$}
+  \State Build each prompt from the \emph{stored} passages, verify it against a recorded hash, and decode greedily; add closed-book and gold-passage references.
+  \State Score $e^{M}_R(q)$ and compute $T(R)$ and $\bar T$ by Eqs.~(\ref{eq:ratio})--(\ref{eq:pooled}), with paired bootstrap intervals.
+\EndFor
+\State \textbf{Composition test} (multi-hop): give each question one supporting passage and four distractors (\textsc{one}), and the same list with one distractor replaced by the second supporting passage (\textsc{both}); report $\Delta=\mathrm{EM}(\textsc{both})-\mathrm{EM}(\textsc{one})$ per reader.
+\State Compare readers by paired differences of $\bar T$ and $\Delta$ on the shared index; call a difference a rise or fall only if its 95\% interval excludes 0.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Composition test}\label{sec:composition}
+Because the passages are fixed, the evidence itself can be manipulated. For each multi-hop question, the \textsc{one} list contains one of the two supporting passages, chosen by a seeded draw, and four non-supporting passages taken from the stored retrieval lists; the \textsc{both} list is identical except that one distractor is replaced, in its slot, by the second supporting passage. The two inputs differ in exactly one passage, so $\Delta$ estimates how much a given reader gains from complete evidence. For bridge questions the added passage can contain the answer itself, so $\Delta$ measures the value of evidence availability rather than of reasoning across passages alone.

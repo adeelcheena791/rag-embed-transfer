@@ -1,0 +1,80 @@
+\noindent\textbf{\Large Appendix}\par\medskip
+\noindent The study was carried out in five stages, called Phases~1--5 below (Appendix~\ref{app:prereg}). Phases~1--3 used the two main readers; Phase~4 added the Qwen3 and Gemma~3 readers on the stored passages; Phase~5 added the precision control, the composition test, the abstention prompt and the 12B and 14B readers on all questions. Further records (context and reranking experiments, approximate search, the excluded LLM judge, the pooled regression model, every prediction by scope, the design documents and all deviations) are in an extended technical report (\texttt{supplementary\_report.pdf}) in the code repository.
+
+\section{Experimental details}\label{app:setup}
+
+\paragraph{Hardware and software.} Phases~1--3 used free Kaggle notebook sessions with two NVIDIA Tesla T4 GPUs (15~GB each), four virtual CPUs and 31.3~GiB of memory. Readers ran with vLLM 0.30.0, PyTorch 2.13.0 (CUDA 13.0) and Transformers 5.17.0, in half precision with a maximum model length of 4,096 tokens; retrieval used bm25s 0.3.11 and faiss-cpu 1.15.1. The code of every session was checked against a fixed version-control tree hash before it ran. Phases~4 and~5 ran on one laptop with an NVIDIA GeForce RTX 4070 Laptop GPU (8~GB) and 16~GB of memory, with Ollama \ev{V7.ollama}; one script prepared the prompts, ran each reader and recorded model digests, software versions and per-item latency. Phase~4 produced \ev{V7.n.out} answers; median latency per prompt ranged from \ev{V7.lat.min}~s to \ev{V7.lat.max}~s across readers.
+
+\paragraph{Readers in Phases~4 and~5.} The Qwen3 and Gemma~3 readers ran as 4-bit GGUF models (Q4\_K\_M), one request at a time. Readers up to 8B answered all questions in all nine conditions; the 14B and 12B readers, which ran partly on the CPU, answered the first 1,000 questions in five conditions in Phase~4 and all questions in Phase~5. Each question received exactly the passage identifiers the main readers had received, and the prompts were rebuilt from the pinned corpora and checked against the committed passage texts before generation. The precision control ran Qwen3-1.7B in 16 bits and Qwen3-4B and 8B in 8 bits (Q8\_0); 16-bit 4B and 8B models did not fit the GPU. In the composition test, the \textsc{one} list holds one of the two supporting passages (seeded draw) and four non-supporting passages taken in a fixed order from the stored top-five lists, in seeded slot order; in \textsc{both}, the fourth of these distractors is replaced, in its slot, by the other supporting passage.
+
+\paragraph{Decoding.} Decoding was greedy (temperature 0), with at most 32 new tokens and a stop at a newline. In Ollama the options also fixed top-$k=1$, top-$p=1$, no repetition penalty, seed 0 and a 4,096-token context, and Qwen3's thinking mode was disabled through the request's \texttt{think} flag.
+
+\paragraph{Determinism and serving stacks.} Greedy decoding is deterministic within a session up to floating-point effects, so each condition ran once. Across two Kaggle images, \ev{CS.same} of \ev{CS.n} identical prompts produced identical outputs; rerunning 100 Qwen3-8B prompts gave \ev{V7.det} identical outputs; and the 10,000 items that Qwen3-14B and Gemma~3 12B answered in both Phases~4 and~5 gave identical outputs for \ev{V8.det.q14} and \ev{V8.det.g12} of the items and the same EM for \ev{V8.det.q14.em} and \ev{V8.det.g12.em}. Because Phases~4--5 used a different serving stack and quantization format from Phases~1--3, we ran Qwen2.5-7B on both. On the first 500 NQ questions, the transfer ratio of e5-base-v2 was \ev{V7.br.T.vllm} on the first stack and \ev{V7.br.T.ollama} on the second (paired difference \ev{V7.ph.br.T}). Ratios are therefore compared only within a stack; all reader-size comparisons use one stack.
+
+\paragraph{Verification.} One analysis script per phase reads only the committed raw outputs and writes all statistics, tables and figures, and every number in this paper is inserted from those outputs by script. Independent scripts, written without the project code, re-scored the answers and recomputed the retrieval and EM means, transfer ratios, pairwise tests and pre-specified contrasts; they found no disagreement.
+
+\input{tables/tab_revisions}
+\input{tables/tab_models}
+\input{tables/tab_data}
+
+\section{Additional results}\label{app:results}
+
+\input{tables/tab_retrieval}
+\input{tables/tab_largefull}
+\input{tables/tab_precision}
+\input{tables/tab_composition}
+\input{tables/tab_sensitivity}
+\input{tables/tab_transfer_k}
+\input{tables/tab_fullreader}
+\input{tables/tab_slopes}
+\input{tables/tab_cost}
+
+\subsection{Measurement checks on Natural Questions}\label{app:measure}
+We checked both sides of the ratio. On the retrieval side, NQ relevance labels are sparse: \ev{V6.as.miss.sub.dense} of the dense encoders' Hit@5 misses had a reference answer string among their top five passages. In a human audit of 100 misses of e5-base-v2, drawn with a seed fixed in the Phase~3 design, the two annotators found a passage with a correct answer for \ev{V6.au.A.yes} and \ev{V8.k.yes2} of the questions and agreed well ($\kappa$ = \ev{V8.k.bin}). On the answer side, they judged the reader's answer correct for \ev{V6.au.C.yes} and \ev{V8.ans.yes2} of the same questions, where EM counted \ev{V6.au.EM}; their agreement was moderate ($\kappa$ = \ev{V8.ans.k}). The first annotator is the author, who labeled passages without seeing the gold passage or the automatic flag; the second annotator, who is not an author, labeled independently without access to the first labels but knew the aims of the study. Replacing Hit@5 by AHit@5 shrank the retrieval gain and raised the pooled NQ ratio only to \ev{V8.aa.range} across seven readers (Table~\ref{tab:variants}).
+
+\subsection{Further checks of the reader comparison}\label{app:checks}
+Three post hoc variants test what the ratio measures (Table~\ref{tab:variants}). Divided by the reader's gold-passage EM, the multi-hop ratio still rose with size, so the rise is not only a rise in what readers achieve with perfect evidence. Restricted to questions a reader could not answer closed book, the multi-hop ratio was higher for the larger reader. Under a prompt that allowed the reader to abstain, readers rarely did so and the single-hop contrast was again not detected (Table~\ref{tab:abstention}). Qwen3-0.6B, which mostly answered in full sentences, is not interpreted, and Gemma~3 and Qwen3 are compared by their trends rather than their EM levels.
+
+\input{tables/tab_variants}
+\input{tables/tab_abstention}
+
+\section{Study stages and pre-specified predictions}\label{app:prereg}
+Phase~1 (Qwen2.5 reader, NQ) was designed and committed before any data were generated, and each later phase began with a dated design addendum committed before its first run (Figure~\ref{fig:phases}). The documents fixed directional predictions (P) and two-sided questions (Q); Table~\ref{tab:predsum} lists each with its outcome. Not all were risky tests. The Phase~1 Qwen2.5--NQ cell and part of the $k$ ablation existed before P1, P2 and P4 were written; the Phase~3 and Phase~4 predictions were written after earlier results were known; P1, P7, P9 and P10 only asked that upper bounds stay below 1 after earlier ratios had been well below 1; and P10 adopted Both@5 after Phase~2 had shown Hit@5-based ratios near 1 on HotpotQA. The design documents of Phases~1--4 are dated and version-controlled but were not deposited in a public registry. The Phase~5 design was registered on the Open Science Framework before any Phase~5 prompt was prepared, and the registered file is identical to the committed design. Of the thirteen directional predictions, ten were met in every scope tested; P1 failed in one cell, P2 in both HotpotQA cells, and P6, a position effect of the gold passage, not at all. The most informative tests are the two-sided reader-size questions and the registered Phase~5 predictions.
+
+\paragraph{Deviations.} The departures from the design documents that bear on the main results are: the NQ join gate was replaced by a minimum of 1,000 joined queries before any outcome was observed; approximate search ran for three of the six encoders; the planned Matryoshka dimension ablation of Qwen3-Embedding-0.6B was not run; one annotator instead of two labeled the judge-validation sample; and a display fault on the second annotator's answer-labeling page invalidated a first attempt, after which the answers were labeled again on a separate page (passage labels were unaffected). Phases~4 and~5 ran as designed. No run was repeated to obtain a different result, and no result was discarded.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig16_phases.pdf}
+\caption{Study stages. Each phase started with a dated design document committed before its first run; the Phase~5 design was also registered on OSF. Phases~1--3 ran on free Kaggle sessions with T4 GPUs; Phases~4 and~5 on one laptop GPU (RTX 4070 Laptop, 8~GB).}
+\label{fig:phases}
+\end{figure}
+
+\input{tables/tab_pred_summary}
+
+\section{Further related work}\label{app:related}
+Method papers treat the divergence between retrieval and answer quality as a design goal: they gate retrieval by the reader's confidence or by properties of the query \citep{liu2027retrieval,xiong2027sarrag}, or rebuild the retrieved evidence so that it is consistent and usable \citep{shao2027consistency}. Domain studies report retrieval gains that did not improve answers \citep{mathur2026policy,medrano2026fusion,ghosh2026evidence}, and \citet{bala2026recall} show that the recall of the retrieved set can differ from what reaches the reader under a context budget. Readers are also sensitive to the passages placed next to the gold passage: irrelevant context distracts language models \citep{shi2023distracted}, and hard negatives explain much of the drop in quality at large retrieval depth \citep{jin2024longcontext}; position effects reported for long contexts \citep{liu2024lost} are marginal in realistic retrieval settings \citep{cuconasu2025positional}. Cost is rarely measured together with quality; \citet{elassadi2026embedder} compare the cost of embedding models and language models on embedding tasks, without a reader. RAG evaluation frameworks use language models as judges \citep{es2024ragas,saadfalcon2024ares,zheng2023judge}, and benchmarks package many retrievers and readers \citep{rau2024bergen,petroni2021kilt}. For significance testing we follow advice from NLP and IR: paired tests, multiplicity control and effect sizes with intervals \citep{dror2018,smucker2007,sakai2014}.
+
+\input{tables/tab_related}
+
+\section{Threats to validity in detail}\label{app:limits}
+
+\paragraph{Datasets, corpus and reading depth.} The sub-corpora contain every gold passage and the strongest BM25 competitors but not those of the dense encoders, so they inflate absolute retrieval scores and favor dense retrieval relative to BM25. The full-corpus rerun preserved the order of four retrievers and kept the NQ ratios of e5-base-v2 inside their sub-corpus intervals, but it covers NQ, two dense encoders and the two main readers only; the HotpotQA results and the reader comparisons rest on the sub-corpus. The training data of the encoders are only partly documented and may include the training splits of NQ or HotpotQA; the evaluation questions come from held-out splits.
+
+\paragraph{Reader comparisons.} Seven models from two families support the reader-size results, and the slope intervals reflect sampling of questions, not of models. The multi-hop difference between readers leveled off between 8B and 14B in Qwen3. The 12B and 14B readers ran at four bits only. Each condition ran once; reruns reproduced almost all outputs, but not all.
+
+\paragraph{Measurement.} Exact match on retrieval misses mixes parametric knowledge with reading of unlabeled evidence, and the answer-aware metric that corrects for this is itself lexical. These limitations affect the absolute ratios more than the comparisons between readers, which use the same labels and metric.
+
+\paragraph{Statistics.} The transfer ratio is a ratio of means and becomes unstable when the retrieval gain is small; the reporting rule removes the worst cases but restricts reported ratios to encoder pairs with a clear retrieval gain. Isolated significant results among the post hoc analyses should be read with caution. The LLM judge of faithfulness failed its pre-specified validation and was excluded, so no faithfulness result is reported.
+
+\input{sections/A_prompts}
+
+\section{Ethics, data availability and use of AI tools}\label{app:data}
+
+\paragraph{Data and licenses.} We used public resources under their licenses, as listed on their Hugging Face cards (accessed 17 October 2026): the BEIR versions of Natural Questions and HotpotQA (CC BY-SA 4.0), NQ-open (CC BY-SA 3.0) and HotpotQA (CC BY-SA 4.0). The encoders are released under Apache-2.0 (all-MiniLM-L6-v2, Qwen3-Embedding-0.6B) or MIT (bge, e5); Qwen2.5-7B-Instruct-AWQ and the Qwen3 models under Apache-2.0; the Llama-3.1-8B-Instruct AWQ build under the Llama 3.1 Community License; and the Gemma~3 models under the Gemma Terms of Use (accessed 31 October 2026). We used each for research evaluation. The questions are public benchmark questions over Wikipedia, and no personal data were collected. Human labels were provided by the author and one volunteer annotator who is not an author.
+
+\paragraph{Compute.} Phases~1--3 ran on free Kaggle sessions and Phases~4 and~5 on one privately owned laptop GPU; the study had no monetary cost.
+
+\paragraph{Data availability.} Code, prompts, design documents with their commit dates, raw reader outputs, scored answers, analysis scripts and the extended technical report are available at \url{https://github.com/adeelcheena791/rag-embed-transfer}. The Phase~5 registration can be viewed at \url{https://osf.io/62sm9/overview?view_only=acdbdc38306343b29f0733a39121b351}. Exact model and dataset revisions are listed in Table~\ref{tab:revisions}.
+
+\paragraph{Use of AI tools.} The author used Claude (Anthropic) to help write analysis code, check references, and draft and edit text. The author reviewed all such content and takes full responsibility for it.

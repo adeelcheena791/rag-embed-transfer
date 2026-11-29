@@ -1,0 +1,22 @@
+\section{Reader prompts}\label{app:prompts}
+The prompts below are copied from the code that ran the readers (\texttt{src/generation/prompts.py}). Every generation record stores a hash of the system prompt; all \ev{IC.n} scored answers of Phases~1--3 carry the hash of the prompt printed here (A1: \ev{N.gen.A1}, A2: \ev{N.gen.A2}, A3: \ev{N.gen.A3} records). Each prompt was rendered with the reader's own chat template.
+
+\paragraph{User message (A1 and A3)} Passages appear in rank order, each as ``[$i$] title'', a line break and the passage text, separated by blank lines:
+\begin{quote}\small\ttfamily
+Passages:\\
+{[}1{]} \{title 1\}\\
+\{text 1\}\\[0.5ex]
+{[}2{]} \{title 2\}\\
+\{text 2\}\\
+\ldots\\[0.5ex]
+Question: \{question\}\\
+Answer:
+\end{quote}
+
+\paragraph{A1 (main prompt, with passages)} System: \emph{``You are a question answering assistant. Answer the question using the passages provided. If the passages do not contain the answer, give your best short answer anyway. Reply with the answer only, as a short phrase of a few words, with no explanation.''}
+
+\paragraph{A2 (closed book)} System: \emph{``You are a question answering assistant. Reply with the answer only, as a short phrase of a few words, with no explanation.''} User: \texttt{Question: \{question\}} followed by a line break and \texttt{Answer:}.
+
+\paragraph{A3 (abstention prompt)} System: \emph{``You are a question answering assistant. Answer the question using only the passages provided. If the passages do not contain the answer, reply exactly: I don't know. Otherwise reply with the answer only, as a short phrase of a few words, with no explanation.''} User message as for A1.
+
+The gold-passage condition uses A1 with the gold passages only. Phase~4 used the same system and user strings, rebuilt by the run script and checked against these hashes, rendered with each model's own chat template in Ollama; for Qwen3 the request disabled the thinking mode. Phase~5 used A1 (and A3 in Part~D) with the same strings, checked against the same hashes.
