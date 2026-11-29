@@ -19,7 +19,7 @@
 
 \paragraph{Multi-hop transfer depends on the metric.} On HotpotQA, ratios measured with Hit@5 were much larger, and some upper bounds exceeded 1. Measured with Both@5, which counts only complete evidence as a hit, they fell to \ev{V4.both.hp.min}--\ev{V4.both.hp.max}, close to the NQ range. Most of the dense encoders' advantage on HotpotQA lay in retrieving the \emph{second} supporting passage, which Hit@5 does not count; a Hit@5 denominator therefore understates the retrieval gain and inflates the ratio.
 
-\paragraph{Robustness.} The single-hop result was stable. NQ ratios stayed well below 1 under token F1, answer containment and a BM25 baseline (Appendix Table~\ref{tab:sensitivity}). When both main readers were rerun on retrieval from the full NQ corpus of \ev{V6.enc.rows} passages, the dense encoders lost Hit@5 and EM, but the ratios of e5-base-v2 stayed inside their sub-corpus intervals. The ratio does depend on reading depth: it was largest at $k=1$ and smallest at $k=10$ (Appendix Table~\ref{tab:transferk}), so all ratios refer to $k=5$.
+\paragraph{Robustness.} The single-hop result was stable. NQ ratios stayed well below 1 under token F1, answer containment and a BM25 baseline (Appendix Table~\ref{tab:sensitivity}). When both main readers were rerun on retrieval from the full NQ corpus of \ev{V6.enc.rows} passages, the dense encoders lost Hit@5 and EM, but the ratios of e5-base-v2 stayed inside their sub-corpus intervals. The ratio does depend on reading depth: it was largest at $k=1$ and smallest at $k=10$ (see the technical report in the repository), so all ratios refer to $k=5$.
 
 \paragraph{Measurement explains part of the gap, not all of it.} NQ relevance labels are sparse: \ev{V6.as.miss.sub.dense} of the dense encoders' Hit@5 misses had a reference answer string among their top five passages. In a human audit of 100 misses of e5-base-v2, two annotators judged the reader's answer correct for \ev{V6.au.C.yes} and \ev{V8.ans.yes2} of the questions, where EM counted \ev{V6.au.EM}. These artifacts lower the measured ratio but do not account for it: counting any top-five passage that contains a reference answer as a hit (AHit@5) raised the pooled NQ ratio only to \ev{V8.aa.range} across seven readers (Appendix~\ref{app:measure}).
 
@@ -65,7 +65,7 @@ The encoders differed far more in cost than in answer quality (Figure~\ref{fig:c
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.55\linewidth]{figs/fig5_cost_quality.pdf}
+\includegraphics[width=0.45\linewidth]{figs/fig5_cost_quality.pdf}
 \caption{Encoding throughput on one T4 GPU (median of five runs, log scale) against EM averaged over the four main reader--dataset cells. The dashed line joins encoders that no other encoder beats on both axes.}
 \label{fig:cost}
 \end{figure}

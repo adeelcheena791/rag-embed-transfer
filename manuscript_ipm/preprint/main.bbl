@@ -1,4 +1,4 @@
-\begin{thebibliography}{61}
+\begin{thebibliography}{42}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -13,18 +13,6 @@ Chen Amiraz, Florin Cuconasu, Simone Filice, and Zohar Karnin.
   for Computational Linguistics (ACL 2025)}, pages 18228--18258, 2025.
 \newblock \doi{10.18653/v1/2025.acl-long.892}.
 \newblock {arXiv}:2505.06914.
-
-\bibitem[Assadi et~al.(2026)Assadi, Muennighoff, and Lee]{elassadi2026embedder}
-Adnan~El Assadi, Niklas Muennighoff, and Jinhyuk Lee.
-\newblock {The Embedder's Dilemma: LLMs Are Better, but at What Cost?}
-\newblock arXiv preprint arXiv:2608.12875, 2026.
-\newblock Accepted to COLM 2026.
-
-\bibitem[Bala(2026)]{bala2026recall}
-Ananto~Nayan Bala.
-\newblock {Recall Is Not Enough: A Reader-Context Diagnostic for
-  Budget-Constrained Retrieval-Augmented Generation}.
-\newblock arXiv preprint arXiv:2607.00725, 2026.
 
 \bibitem[Banerjee et~al.(2026)Banerjee, Aijaz, Tabassum, Xie, Nakov, and
   Stoyanov]{banerjee2026bottleneck}
@@ -44,38 +32,11 @@ Florin Cuconasu, Giovanni Trappolini, Federico Siciliano, Simone Filice, Cesare
   2024.
 \newblock \doi{10.1145/3626772.3657834}.
 
-\bibitem[Cuconasu et~al.(2025)Cuconasu, Filice, Horowitz, Maarek, and
-  Silvestri]{cuconasu2025positional}
-Florin Cuconasu, Simone Filice, Guy Horowitz, Yoelle Maarek, and Fabrizio
-  Silvestri.
-\newblock {Do RAG Systems Really Suffer From Positional Bias?}
-\newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
-  Natural Language Processing}, pages 28022--28036, 2025.
-\newblock \doi{10.18653/v1/2025.emnlp-main.1422}.
-\newblock {arXiv}:2505.15561.
-
-\bibitem[Dror et~al.(2018)Dror, Baumer, Shlomov, and Reichart]{dror2018}
-Rotem Dror, Gili Baumer, Segev Shlomov, and Roi Reichart.
-\newblock {The Hitchhiker's Guide to Testing Statistical Significance in
-  Natural Language Processing}.
-\newblock In \emph{Proceedings of the 56th Annual Meeting of the Association
-  for Computational Linguistics (Volume 1: Long Papers)}, pages 1383--1392.
-  Association for Computational Linguistics, 2018.
-\newblock \doi{10.18653/v1/p18-1128}.
-
 \bibitem[Efron and Tibshirani(1993)]{efron1993bootstrap}
 Bradley Efron and Robert~J. Tibshirani.
 \newblock \emph{{An Introduction to the Bootstrap}}.
 \newblock Springer US, 1993.
 \newblock \doi{10.1007/978-1-4899-4541-9}.
-
-\bibitem[Es et~al.(2024)Es, James, Espinosa~Anke, and Schockaert]{es2024ragas}
-Shahul Es, Jithin James, Luis Espinosa~Anke, and Steven Schockaert.
-\newblock {RAGAs: Automated Evaluation of Retrieval Augmented Generation}.
-\newblock In \emph{Proceedings of the 18th Conference of the European Chapter
-  of the Association for Computational Linguistics: System Demonstrations},
-  pages 150--158. Association for Computational Linguistics, 2024.
-\newblock \doi{10.18653/v1/2024.eacl-demo.16}.
 
 \bibitem[{Gemma Team} et~al.(2025){Gemma Team}, Kamath, Ferret, Pathak,
   Vieillard, et~al.]{gemma2025gemma3}
@@ -83,13 +44,6 @@ Shahul Es, Jithin James, Luis Espinosa~Anke, and Steven Schockaert.
   et~al.
 \newblock {Gemma 3 Technical Report}.
 \newblock arXiv preprint arXiv:2503.19786, 2025.
-
-\bibitem[Ghosh et~al.(2026)Ghosh, Mukhopadhyay, and
-  Chatterjee]{ghosh2026evidence}
-Utshab~Kumar Ghosh, Debayan Mukhopadhyay, and Shubham Chatterjee.
-\newblock {Assessing the Downstream Utility of Evidence-Aware Retrieval in
-  RAG}.
-\newblock arXiv preprint arXiv:2608.26379, 2026.
 
 \bibitem[Grattafiori et~al.(2024)Grattafiori, Dubey, Jauhri, Pandey, Kadian,
   Al-Dahle, Letman, Mathur, Schelten, Vaughan, Yang, Fan,
@@ -131,12 +85,6 @@ Gautier Izacard and Edouard Grave.
   of the Association for Computational Linguistics: Main Volume}, pages
   874--880. Association for Computational Linguistics, 2021.
 \newblock \doi{10.18653/v1/2021.eacl-main.74}.
-
-\bibitem[Jin et~al.(2024)Jin, Yoon, Han, and Arik]{jin2024longcontext}
-Bowen Jin, Jinsung Yoon, Jiawei Han, and Sercan~O. Arik.
-\newblock {Long-Context LLMs Meet RAG: Overcoming Challenges for Long Inputs in
-  RAG}.
-\newblock arXiv preprint arXiv:2410.05983, 2024.
 
 \bibitem[Johnson et~al.(2021)Johnson, Douze, and Jegou]{johnson2021faiss}
 Jeff Johnson, Matthijs Douze, and Herve Jegou.
@@ -223,24 +171,6 @@ Ji~Lin, Jiaming Tang, Haotian Tang, Shang Yang, Wei-Ming Chen, Wei-Chen Wang,
   2024.
 \newblock {arXiv}:2306.00978.
 
-\bibitem[Liu et~al.(2024)Liu, Lin, Hewitt, Paranjape, Bevilacqua, Petroni, and
-  Liang]{liu2024lost}
-Nelson~F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua,
-  Fabio Petroni, and Percy Liang.
-\newblock {Lost in the Middle: How Language Models Use Long Contexts}.
-\newblock \emph{Transactions of the Association for Computational Linguistics},
-  12:\penalty0 157--173, 2024.
-\newblock \doi{10.1162/tacl_a_00638}.
-
-\bibitem[Liu et~al.(2027)Liu, Huang, Yang, Zeng, Zhou, Wu, and
-  Gao]{liu2027retrieval}
-Yuhang Liu, Heyan Huang, Yizhe Yang, Zhizhuo Zeng, Youchao Zhou, Zhijing Wu,
-  and Yang Gao.
-\newblock {Retrieval is NOT always needed: Exploring the timing of retrieval in
-  dynamic retrieval-augmented generation}.
-\newblock \emph{Expert Systems with Applications}, 333:\penalty0 133921, 2027.
-\newblock \doi{10.1016/j.eswa.2026.133921}.
-
 \bibitem[L{\`u}(2024)]{lu2024bm25s}
 Xing~Han L{\`u}.
 \newblock {BM25S: Orders of magnitude faster lexical search via eager sparse
@@ -258,26 +188,12 @@ Alex Mallen, Akari Asai, Victor Zhong, Rajarshi Das, Daniel Khashabi, and
   2023.
 \newblock \doi{10.18653/v1/2023.acl-long.546}.
 
-\bibitem[Mathur et~al.(2026)Mathur, Rittner, Thakur, Schiff, and
-  Islam]{mathur2026policy}
-Saahil Mathur, Ryan~David Rittner, Vedant~Ajit Thakur, Daniel~Stuart Schiff,
-  and Tunazzina Islam.
-\newblock {Retrieval Improvements Do Not Guarantee Better Answers: A Study of
-  RAG for AI Policy QA}.
-\newblock arXiv preprint arXiv:2603.24580, 2026.
-
 \bibitem[McNemar(1947)]{mcnemar1947}
 Quinn McNemar.
 \newblock {Note on the Sampling Error of the Difference Between Correlated
   Proportions or Percentages}.
 \newblock \emph{Psychometrika}, 12\penalty0 (2):\penalty0 153--157, 1947.
 \newblock \doi{10.1007/bf02295996}.
-
-\bibitem[Medrano et~al.(2026)Medrano, Verma, and Chhabra]{medrano2026fusion}
-Luigi Medrano, Arush Verma, and Mukul Chhabra.
-\newblock {Scaling Retrieval Augmented Generation with RAG Fusion: Lessons from
-  an Industry Deployment}.
-\newblock arXiv preprint arXiv:2603.02153, 2026.
 
 \bibitem[Muennighoff et~al.(2023)Muennighoff, Tazi, Magne, and
   Reimers]{muennighoff2023mteb}
@@ -312,19 +228,6 @@ Shiyao Peng, Qianhe Zheng, Zhuodi Hao, Zichen Tang, Rongjin Li, Qing Huang,
   1899--1910, 2026.
 \newblock \doi{10.1145/3774904.3792093}.
 \newblock {arXiv}:2604.27852.
-
-\bibitem[Petroni et~al.(2021)Petroni, Piktus, Fan, Lewis, Yazdani, De~Cao,
-  Thorne, Jernite, Karpukhin, Maillard, Plachouras, Rockt{\"a}schel,
-  et~al.]{petroni2021kilt}
-Fabio Petroni, Aleksandra Piktus, Angela Fan, Patrick Lewis, Majid Yazdani,
-  Nicola De~Cao, James Thorne, Yacine Jernite, Vladimir Karpukhin, Jean
-  Maillard, Vassilis Plachouras, Tim Rockt{\"a}schel, et~al.
-\newblock {KILT: a Benchmark for Knowledge Intensive Language Tasks}.
-\newblock In \emph{Proceedings of the 2021 Conference of the North American
-  Chapter of the Association for Computational Linguistics: Human Language
-  Technologies}, pages 2523--2544. Association for Computational Linguistics,
-  2021.
-\newblock \doi{10.18653/v1/2021.naacl-main.200}.
 
 \bibitem[Press et~al.(2023)Press, Zhang, Min, Schmidt, Smith, and
   Lewis]{press2023compositionality}
@@ -378,23 +281,6 @@ Stephen Robertson and Hugo Zaragoza.
   (1-2):\penalty0 1--174, 2009.
 \newblock \doi{10.1561/1500000019}.
 
-\bibitem[Saad-Falcon et~al.(2024)Saad-Falcon, Khattab, Potts, and
-  Zaharia]{saadfalcon2024ares}
-Jon Saad-Falcon, Omar Khattab, Christopher Potts, and Matei Zaharia.
-\newblock {ARES: An Automated Evaluation Framework for Retrieval-Augmented
-  Generation Systems}.
-\newblock In \emph{Proceedings of the 2024 Conference of the North American
-  Chapter of the Association for Computational Linguistics: Human Language
-  Technologies (Volume 1: Long Papers)}, pages 338--354. Association for
-  Computational Linguistics, 2024.
-\newblock \doi{10.18653/v1/2024.naacl-long.20}.
-
-\bibitem[Sakai(2014)]{sakai2014}
-Tetsuya Sakai.
-\newblock {Statistical reform in information retrieval?}
-\newblock \emph{ACM SIGIR Forum}, 48\penalty0 (1):\penalty0 3--12, 2014.
-\newblock \doi{10.1145/2641383.2641385}.
-
 \bibitem[Salemi and Zamani(2024)]{salemi2024erag}
 Alireza Salemi and Hamed Zamani.
 \newblock {Evaluating Retrieval Quality in Retrieval-Augmented Generation}.
@@ -414,31 +300,6 @@ Saron Samuel, Alexander Martin, Eugene Yang, Andrew Yates, Dawn Lawrie, Ian
   2026.
 \newblock \doi{10.1145/3805713.3820424}.
 \newblock {arXiv}:2603.08819.
-
-\bibitem[Shao et~al.(2027)Shao, Zhang, Wang, and Xie]{shao2027consistency}
-Huihui Shao, Shuaiyu Zhang, Fanyu Wang, and Zhenping Xie.
-\newblock {Consistency-driven evidence reconstruction for retrieval-augmented
-  generation}.
-\newblock \emph{Expert Systems with Applications}, 332:\penalty0 133704, 2027.
-\newblock \doi{10.1016/j.eswa.2026.133704}.
-
-\bibitem[Shi et~al.(2023)Shi, Chen, Misra, Scales, Dohan, Chi, Sch{\"a}rli, and
-  Zhou]{shi2023distracted}
-Freda Shi, Xinyun Chen, Kanishka Misra, Nathan Scales, David Dohan, Ed~Chi,
-  Nathanael Sch{\"a}rli, and Denny Zhou.
-\newblock {Large Language Models Can Be Easily Distracted by Irrelevant
-  Context}.
-\newblock In \emph{Proceedings of the 40th International Conference on Machine
-  Learning (ICML 2023)}, volume 202 of \emph{PMLR}, pages 31210--31227, 2023.
-\newblock {arXiv}:2302.00093.
-
-\bibitem[Smucker et~al.(2007)Smucker, Allan, and Carterette]{smucker2007}
-Mark~D. Smucker, James Allan, and Ben Carterette.
-\newblock {A comparison of statistical significance tests for information
-  retrieval evaluation}.
-\newblock In \emph{Proceedings of the sixteenth ACM conference on Conference on
-  information and knowledge management}, pages 623--632. ACM, 2007.
-\newblock \doi{10.1145/1321440.1321528}.
 
 \bibitem[Thakur et~al.(2021)Thakur, Reimers, R{\"u}ckl{\'e}, Srivastava, and
   Gurevych]{thakur2021beir}
@@ -482,13 +343,6 @@ Shitao Xiao, Zheng Liu, Peitian Zhang, Niklas Muennighoff, Defu Lian, and
   2024.
 \newblock \doi{10.1145/3626772.3657878}.
 
-\bibitem[Xiong et~al.(2027)Xiong, Ji, Wu, and Wang]{xiong2027sarrag}
-Jun Xiong, Yuejun Ji, Gaoxiang Wu, and Yunqian Wang.
-\newblock {SaR-RAG: A selective and refined retrieval-augmented generation
-  framework for high-quality query answering}.
-\newblock \emph{Expert Systems with Applications}, 332:\penalty0 133604, 2027.
-\newblock \doi{10.1016/j.eswa.2026.133604}.
-
 \bibitem[Yang et~al.(2025)Yang, Li, Yang, Zhang, Hui, Zheng, Yu, Gao,
   et~al.]{yang2025qwen3}
 An~Yang, Anfeng Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo~Zheng, Bowen
@@ -514,15 +368,5 @@ Yanzhao Zhang, Mingxin Li, Dingkun Long, Xin Zhang, Huan Lin, Baosong Yang,
 \newblock {Qwen3 Embedding: Advancing Text Embedding and Reranking Through
   Foundation Models}.
 \newblock arXiv preprint arXiv:2506.05176, 2025.
-
-\bibitem[Zheng et~al.(2023)Zheng, Chiang, Sheng, Zhuang, Wu, Zhuang, Lin, Li,
-  Li, Xing, Zhang, Gonzalez, et~al.]{zheng2023judge}
-Lianmin Zheng, Wei-Lin Chiang, Ying Sheng, Siyuan Zhuang, Zhanghao Wu, Yonghao
-  Zhuang, Zi~Lin, Zhuohan Li, Dacheng Li, Eric~P. Xing, Hao Zhang, Joseph~E.
-  Gonzalez, et~al.
-\newblock {Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena}.
-\newblock In \emph{Advances in Neural Information Processing Systems 36
-  (NeurIPS 2023), Datasets and Benchmarks Track}, 2023.
-\newblock {arXiv}:2306.05685.
 
 \end{thebibliography}
