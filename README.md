@@ -1,12 +1,21 @@
 # rag-embed-transfer
 
-Code, design documents, raw outputs and analysis scripts for the manuscript *How much of a retrieval gain reaches the
-answer? A frozen-passage study of embedding models, reader size and multi-hop evidence*.
+Code, design documents, raw outputs and analysis scripts for the paper
+**"Retrieval Gains Are Not Answer Gains: A Frozen-Passage Study of Encoders and Readers in Retrieval-Augmented Generation"**
+(Muhammad Adeel, School of Software Engineering, Zhengzhou University).
 
-The study stores the retrieved passages of BM25 and six open embedding models once and replays them to ten open readers
-(0.6B–14B parameters) on Natural Questions and HotpotQA. It ran in five phases between September and November 2026.
-Each phase started from a dated design document in `design/`; only the Phase 5 document (`design/addendum_v0.6.md`)
-was also registered on OSF before its data existed.
+Retrieval-augmented generation (RAG) systems are usually built around the embedding model with the best retrieval score.
+This study measures how much of a retrieval gain actually reaches the answer. The passages that BM25 and six open embedding
+models retrieve are stored once and replayed unchanged to ten open readers (0.6B-14B parameters) on Natural Questions and
+HotpotQA, so readers are compared on identical retrieval gains. A composition test changes one supporting passage at a time.
+
+**Paper and supplementary material**
+- Manuscript (journal version): `manuscript_ipm/vjcs/` (LaTeX source; build with `latexmk -pdf main.tex`)
+- Preprint version: `manuscript_ipm/preprint/main.pdf`
+- Extended technical report with all tables, records and deviations: `manuscript_ipm/preprint/supplementary_report.pdf`
+
+The study ran in five phases between September and November 2026. Each phase started from a dated design document in
+`design/`; only the Phase 5 document (`design/addendum_v0.6.md`) was also registered on OSF before its data existed.
 
 ## Layout
 | Folder | Content |
@@ -18,7 +27,8 @@ was also registered on OSF before its data existed.
 | `paper_inputs/` | raw run outputs: retrieved passages, reader answers, run metadata (model revisions, digests, software versions) |
 | `paper_outputs/` | analysis results (JSON, CSV) from which every number in the manuscript is generated |
 | `annotation/` | human-label pages and labels (judge validation, miss audit, second annotator) |
-| `manuscript_ipm/revision_v07/latex/` | manuscript and supplementary LaTeX sources |
+| `manuscript_ipm/vjcs/`, `manuscript_ipm/preprint/` | current paper sources (journal and preprint versions) |
+| `manuscript_ipm/revision_v07/latex/` | earlier manuscript and supplementary LaTeX sources used for the technical report |
 | `manuscript_ipm/revision_v04/scripts/` | scripts that write the number macros, tables and figures, and the consistency checks |
 | `tests/` | unit tests (`python -m pytest -q`) |
 
