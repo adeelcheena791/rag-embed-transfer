@@ -12,11 +12,6 @@
 
 \paragraph{Further checks of the reader comparison.}\label{app:checks} Divided by the reader's gold-passage EM, the multi-hop ratio still rose with size; restricted to questions a reader could not answer closed book, it was higher for the larger reader (Table~\ref{tab:variants}). Under a prompt allowing abstention, readers rarely abstained and the single-hop contrast was again not detected.
 
-\input{tables/tab_largefull}
-\input{tables/tab_precision}
-\input{tables/tab_composition}
-\input{tables/tab_sensitivity}
-\input{tables/tab_variants}
 
 \section{Pre-specified predictions}\label{app:prereg}
 Each phase began with a dated design document, committed before its first run, that fixed directional predictions and two-sided reader contrasts. Not all were risky tests: some Phase~1 results existed before the Phase~2 predictions were written, the Phase~3 and~4 predictions were written after earlier results were known, and Both@5 was adopted as a denominator after Hit@5-based ratios had been seen. The Phase~1--4 documents were not deposited in a public registry; the Phase~5 design was registered on OSF before any Phase~5 data existed, and the registered file is identical to the committed design. Of thirteen directional predictions, ten were met in every scope; one failed in one cell (an upper bound above 1 on HotpotQA with Hit@5), one in both HotpotQA cells (bge-large gave a significant EM gain over e5-base-v2), and one, a position effect of the gold passage, not at all. All registered Phase~5 predictions were met.
@@ -26,3 +21,11 @@ Passages appear in rank order as ``[$i$] title'', a line break and the passage t
 
 \section{Ethics and licenses}\label{app:data}
 All datasets and models are public and were used under their licenses (BEIR NQ and HotpotQA, CC BY-SA 4.0; NQ-open, CC BY-SA 3.0; encoders under Apache-2.0 or MIT; Qwen models under Apache-2.0; Llama~3.1 and Gemma~3 under their own license terms). No personal data were collected; human labels came from the author and one volunteer annotator who is not an author. The study used free cloud sessions and one laptop GPU and had no monetary cost. Data and code availability are stated before the references.
+
+% Appendix tables, placed after all appendix text in the order they are cited
+\clearpage
+\input{tables/tab_largefull}
+\input{tables/tab_precision}
+\input{tables/tab_composition}
+\input{tables/tab_sensitivity}
+\input{tables/tab_variants}
