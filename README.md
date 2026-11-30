@@ -1,55 +1,84 @@
 # rag-embed-transfer
 
-Code, design documents, raw outputs and analysis scripts for the paper
-**"Retrieval Gains Are Not Answer Gains: A Frozen-Passage Study of Encoders and Readers in Retrieval-Augmented Generation"**
-(Muhammad Adeel, School of Software Engineering, Zhengzhou University).
+Code, design documents, prompts, raw outputs and analysis scripts for the paper
 
-Retrieval-augmented generation (RAG) systems are usually built around the embedding model with the best retrieval score.
-This study measures how much of a retrieval gain actually reaches the answer. The passages that BM25 and six open embedding
-models retrieve are stored once and replayed unchanged to ten open readers (0.6B-14B parameters) on Natural Questions and
-HotpotQA, so readers are compared on identical retrieval gains. A composition test changes one supporting passage at a time.
+**Retrieval Gains Are Not Answer Gains: A Frozen-Passage Study of Encoders and Readers in Retrieval-Augmented Generation**
+Muhammad Adeel, School of Software Engineering, Zhengzhou University.
 
-**Paper and supplementary material**
-- Manuscript (journal version): `manuscript_ipm/vjcs/` (LaTeX source; build with `latexmk -pdf main.tex`)
-- Preprint version: `manuscript_ipm/preprint/main.pdf`
-- Extended technical report with all tables, records and deviations: `manuscript_ipm/preprint/supplementary_report.pdf`
+The study is complete. All results reported in the paper are generated from the raw outputs in this repository.
 
-The study ran in five phases between September and November 2026. Each phase started from a dated design document in
-`design/`; only the Phase 5 document (`design/addendum_v0.6.md`) was also registered on OSF before its data existed.
+## Research question
+Embedding models for retrieval-augmented generation (RAG) are usually chosen by their retrieval scores, but system
+builders pay for answer quality. The paper asks how much of a retrieval gain reaches the answer, and whether this
+depends on the language model that reads the passages (the *reader*).
 
-## Layout
-| Folder | Content |
+## Frozen-passage protocol
+The top-5 passages each retriever returns for each question are stored once and replayed unchanged to every reader,
+with the same prompt and greedy decoding. Every reader therefore sees the same retrieval gain, and differences between
+readers in the answer gain reflect the readers alone. The conversion is summarized by the transfer ratio
+T = ΔEM / ΔHit@5 against a baseline encoder (all-MiniLM-L6-v2). A composition test on HotpotQA gives each question
+one supporting passage plus four distractors (ONE), or the same list with one distractor replaced by the second
+supporting passage (BOTH), so the two inputs differ in exactly one passage.
+
+## Setup
+| | |
 |---|---|
-| `design/` | design document and addenda, one per phase (v0.2–v0.6), with the deviations recorded later in the manuscript |
-| `src/` | retrieval, generation, evaluation and analysis code (`src/v05`: Phase 4, `src/v06`: Phase 5 and post hoc analyses) |
-| `notebooks/` | Kaggle notebooks for Phases 1–3 |
-| `experiments/` | run kits for Phases 4 (`v05_reader_scaling`) and 5 (`v06_controls`), run on one laptop GPU with Ollama |
-| `paper_inputs/` | raw run outputs: retrieved passages, reader answers, run metadata (model revisions, digests, software versions) |
-| `paper_outputs/` | analysis results (JSON, CSV) from which every number in the manuscript is generated |
-| `annotation/` | human-label pages and labels (judge validation, miss audit, second annotator) |
-| `manuscript_ipm/vjcs/`, `manuscript_ipm/preprint/` | current paper sources (journal and preprint versions) |
-| `manuscript_ipm/revision_v07/latex/` | earlier manuscript and supplementary LaTeX sources used for the technical report |
-| `manuscript_ipm/revision_v04/scripts/` | scripts that write the number macros, tables and figures, and the consistency checks |
-| `tests/` | unit tests (`python -m pytest -q`) |
+| Datasets | Natural Questions (BEIR test, joined to NQ-open answers: 2,255 questions); HotpotQA (BEIR, fullwiki answers: 2,000 questions) |
+| Corpus | one 300,000-passage sub-corpus per dataset, containing all gold passages; plus a full-corpus rerun on NQ |
+| Retrievers | BM25; all-MiniLM-L6-v2 (baseline), bge-small/base/large-en-v1.5, e5-base-v2, Qwen3-Embedding-0.6B |
+| Main readers | Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct (4-bit AWQ, vLLM) |
+| Reader-size study | Qwen3 0.6B, 1.7B, 4B, 8B, 14B and Gemma 3 1B, 4B, 12B (4-bit GGUF, Ollama), plus 8-bit and 16-bit Qwen3 controls |
+| Metrics | Hit@5, Both@5 (both HotpotQA supporting passages), exact match (EM), token F1, answer containment, AHit@5 |
 
-## Rebuilding the manuscript numbers, tables and figures (from the repository root)
+## Study phases
+The study ran in five phases between September and November 2026. Each phase began with a dated design document,
+committed to `design/` before its runs. Only the Phase 5 design (`design/addendum_v0.6.md`) was also registered
+publicly on OSF before its data existed:
+https://osf.io/62sm9/overview?view_only=acdbdc38306343b29f0733a39121b351
+
+| Phase | Content | Design document |
+|---|---|---|
+| 1 | NQ, Qwen2.5-7B reader, seven retrievers | `design/experiment_design_v0.2.md` and addenda v0.2.x |
+| 2 | HotpotQA and Llama-3.1-8B reader | `design/addendum_v0.3*.md` |
+| 3 | full-corpus rerun on NQ and passage-text checks | `design/addendum_v0.4*.md` |
+| 4 | Qwen3 and Gemma 3 readers on the stored passages | `design/addendum_v0.5*.md` |
+| 5 | precision control, composition test, abstention prompt, 12B/14B readers (OSF-registered) | `design/addendum_v0.6.md` |
+
+## Where to find what the paper reports
+| Paper item | Location |
+|---|---|
+| Paper sources (journal version) | `manuscript_ipm/vjcs/` (`latexmk -pdf main.tex`) |
+| Preprint version | `manuscript_ipm/preprint/main.pdf` |
+| Extended technical report (all tables, records, deviations) | `manuscript_ipm/preprint/supplementary_report.pdf` |
+| Reader prompts (paper, Appendix D) | `src/generation/prompts.py`; Phase 4/5 run kits `experiments/v05_reader_scaling/kit/v05.py`, `experiments/v06_controls/kit/v06.py` |
+| Dated design documents | `design/` |
+| Retrieval, generation and evaluation code | `src/`; Kaggle notebooks for Phases 1–3 in `notebooks/` |
+| Raw outputs (stored passage IDs, reader answers, run metadata, model digests) | `paper_inputs/` |
+| Analysis results behind every number | `paper_outputs/` |
+| Human labels (miss audit, second annotator) | `annotation/` |
+| Scripts that write number macros, tables and figures | `manuscript_ipm/revision_v04/scripts/` |
+| Unit tests | `tests/` (`python -m pytest -q`) |
+
+Every number in the paper is inserted from the macro files `numbers*.tex`. The copies in `manuscript_ipm/vjcs/` are
+identical to those written by the scripts below into `manuscript_ipm/revision_v07/latex/`.
+
+## Reproducing the results (from the repository root, no GPU needed)
 ```
-python3 -m src.v05.analysis && python3 -m src.v05.posthoc             # Phase 4 analysis and its post hoc tables
-python3 -m src.v06.analysis                                          # Phase 5 analysis
+python3 -m src.v05.analysis && python3 -m src.v05.posthoc             # Phase 4 analysis and post hoc tables
+python3 -m src.v06.analysis                                          # Phase 5 (registered) analysis
 python3 -m src.v06.posthoc2 && python3 -m src.v06.posthoc3           # post hoc analyses (not registered)
 python3 manuscript_ipm/revision_v04/scripts/audit_answers_v06.py     # two-annotator agreement
 python3 manuscript_ipm/revision_v04/scripts/make_v07_scaling.py      # Phase 4 tables and figures
 python3 manuscript_ipm/revision_v04/scripts/make_v08_phase5.py       # Phase 5 tables and figures
 python3 manuscript_ipm/revision_v04/scripts/make_v08_review_tables.py
-python3 manuscript_ipm/revision_v04/scripts/make_v07_tex.py          # number macros (\ev{...}) and prediction tables
-python3 manuscript_ipm/revision_v04/scripts/prepare_v07_latex.py     # copy tables and figures, cross-document labels
-cd manuscript_ipm/revision_v07/latex && latexmk -pdf supplementary.tex && latexmk -pdf manuscript.tex && cd -
+python3 manuscript_ipm/revision_v04/scripts/make_v07_tex.py          # number macros (\ev{...})
+python3 manuscript_ipm/revision_v04/scripts/prepare_v07_latex.py     # copy tables and figures
 python3 -I manuscript_ipm/revision_v04/scripts/independent_check_v08.py   # recomputes Phase 5 results from raw outputs
-python3 manuscript_ipm/revision_v04/scripts/numeric_report.py manuscript_ipm/revision_v07/latex
 ```
-Phases 1–3 results come from the Kaggle notebooks; their outputs are stored in `paper_inputs/` and need no GPU to
-re-analyse. Rerunning the readers needs a GPU; the Phase 4 and 5 run metadata record the Ollama version and model digests.
+The independent check recomputes the registered Phase 5 contrasts from the raw reader outputs without using the project
+code, and reports the number of mismatches. Phases 1–3 outputs are stored in `paper_inputs/` and can be re-analysed
+without a GPU. Rerunning the readers needs a GPU; the run metadata record model revisions, Ollama version and model digests.
 
 ## Licences
-Datasets and models are used under their own licences (listed in the manuscript's ethics statement and the
-supplementary revision table). An archived copy of this repository with a DOI will be deposited on acceptance.
+Datasets and models are used under their own licences, listed in the paper (Appendix E). An archived copy of this
+repository with a DOI will be deposited on acceptance.
