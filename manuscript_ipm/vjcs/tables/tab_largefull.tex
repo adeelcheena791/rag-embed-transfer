@@ -1,4 +1,4 @@
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \footnotesize
 \caption{All readers on a common basis (Phase~5, Part~L): pooled ratio $\bar T$ over bge-large and e5-base-v2 against MiniLM-L6, all queries (NQ 2,255; HotpotQA 2,000), with 95\% bootstrap intervals. The 14B and 12B readers ran on all queries in Phase~5; the smaller readers' values come from their Phase~4 outputs on the same queries and encoders.}
@@ -23,4 +23,4 @@ Gemma~3 12B $-$ Gemma~3 1B (Q9) & +0.32 [0.18, 0.46] & +0.59 [0.44, 0.75] & +0.2
 \bottomrule
 \end{tabular}
 \par\smallskip\parbox{\linewidth}{\footnotesize HotpotQA $-$ NQ: difference of the two contrasts, datasets resampled independently; for the Both@5 column, HotpotQA Both@5 against NQ Hit@5. Determinism: the 10,000 items the 14B and 12B readers had answered in Phase~4 gave identical outputs for 0.985 (Qwen3-14B) and 0.987 (Gemma~3 12B), and the same EM for 0.998 and 0.997.}
-\end{table*}
+\end{table}

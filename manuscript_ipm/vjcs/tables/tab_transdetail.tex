@@ -1,4 +1,4 @@
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \footnotesize
 \caption{Query-level transitions for bge-large and e5-base-v2 against MiniLM-L6. All 20 encoder--reader--dataset combinations are in the repository (transitions\_hit5.csv). Post hoc, descriptive.}
@@ -51,4 +51,4 @@ Group & $n$ & EM MiniLM-L6 & EM encoder & wrong$\to$right / right$\to$wrong & Co
 \bottomrule
 \end{tabular}}
 \par\smallskip\parbox{\linewidth}{\footnotesize Intervals: percentile bootstrap over queries ($B=10{,}000$, seed 0); each query keeps its group, so group sizes vary across resamples and the interval is for the group's contribution to the population EM difference.}
-\end{table*}
+\end{table}

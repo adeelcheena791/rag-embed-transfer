@@ -1,4 +1,4 @@
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \footnotesize
 \caption{Approximate search (HNSW, $M{=}32$, efConstruction 200) against exact search on the NQ sub-corpus, CPU, all 3,452 judged NQ queries.}
@@ -13,4 +13,4 @@ e5-base-v2 & 0.817 & 77.7 & 0.995 & 0.915 & 0.815 & 0.80 & 0.997 & 0.970 & 0.817
 \bottomrule
 \end{tabular}
 \par\smallskip\parbox{\linewidth}{\footnotesize Ov@5 / Ov@100: mean share of the exact top 5 / top 100 that HNSW also returns. Hit@5 here is over all judged queries, not the 2,255 generation queries. ms: median batch-1 query latency on 4 vCPUs. No reader was run on HNSW results.}
-\end{table*}
+\end{table}

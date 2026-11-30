@@ -1,4 +1,4 @@
-\begin{table*}[t]
+\begin{table}[t]
 \centering
 \footnotesize
 \caption{Change with reader size (post hoc). Slope per doubling of parameters, from a regression on $\log_2$(parameters) over the seven readers of 1--14B (Qwen3 1.7, 4, 8, 14B; Gemma~3 1, 4, 12B) on all queries; pooled with one intercept per family, and per family. $\bar T$: two-encoder pooled ratio (bge-large, e5-base-v2 against MiniLM-L6). EM on misses and hits: EM of e5-base-v2 on its Hit@5 misses and hits. 95\% bootstrap intervals over questions (the regression is refitted in each replicate; models are treated as fixed).}
@@ -20,4 +20,4 @@ EM on hits, HotpotQA (n = 1,901) & +0.052 [0.047, 0.057] & +0.051 [0.044, 0.057]
 \bottomrule
 \end{tabular}
 \par\smallskip\parbox{\linewidth}{\footnotesize $^a$Per-family rows of the dataset difference give the difference-in-difference of the largest minus the smallest reader (Qwen3 14B $-$ 1.7B; Gemma~3 12B $-$ 1B), not a slope. Datasets resampled independently (NQ seed 0, HotpotQA seed 1).}
-\end{table*}
+\end{table}
