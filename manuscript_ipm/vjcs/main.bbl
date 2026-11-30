@@ -104,10 +104,10 @@ G.~Trappolini, F.~Cuconasu, S.~Filice, Y.~Maarek and F.~Silvestri, {Redefining
 
 \bibitem{samuel2026beyond}
 S.~Samuel, A.~Martin, E.~Yang, A.~Yates, D.~Lawrie, I.~Soboroff, L.~Dietz and
-  B.~V. Durme, {Beyond Relevance: On the Relationship Between Retrieval and RAG
-  Information Coverage}, in {\em Proceedings of the 2026 ACM SIGIR
+  B.~{Van Durme}, {Beyond Relevance: On the Relationship Between Retrieval and
+  RAG Information Coverage}, in {\em Proceedings of the 2026 ACM SIGIR
   International Conference on Innovative Concepts and Theories in Information
-  Retrieval (ICTIR '26)\/},  2026.
+  Retrieval (ICTIR '26)\/},  2026, pp. 337--348.
 \newblock {arXiv}:2603.08819.
 
 \bibitem{peng2026neocorrag}
