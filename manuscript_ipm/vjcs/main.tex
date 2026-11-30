@@ -11,6 +11,8 @@
 \usepackage{url}
 \usepackage[hypertexnames=false,colorlinks=true,linkcolor={blue!60!black},citecolor={blue!60!black},urlcolor={blue!60!black}]{hyperref}
 \usepackage[super,sort,compress]{cite}
+% Submission copy: drop the template's draft date line and crop marks (the class prints them on every page)
+\makeatletter\let\trimmarks\relax\makeatother
 \makeatletter\renewcommand\paragraph[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}\makeatother
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \input{math_commands.tex}
