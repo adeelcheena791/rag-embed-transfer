@@ -1,0 +1,9 @@
+\section{Limitations}\label{sec:limits}
+
+\paragraph{Scope.} The study covers two English Wikipedia question-answering datasets, open encoders of at most 0.6B parameters, one main prompt and five passages per question. Retrieval used 300,000-passage sub-corpora that contain every gold passage and favor the dense encoders relative to BM25; the full-corpus rerun covers only NQ, two dense encoders and the two main readers. Absolute ratios depend on the baseline encoder, the retrieval metric and the reading depth, so the findings are best read comparatively. Other domains, languages, larger encoders and longer contexts may give different ratios.
+
+\paragraph{Readers.} Reader size is confounded with architecture, training data and instruction tuning, and the reader-size results rest on seven models from two families, mostly at four bits. They describe associations across these models, not a scaling law. Precision was controlled only for Qwen3 at 1.7B--8B, the change of serving stack moved one model's ratio by more than the differences between readers, and each condition ran once.
+
+\paragraph{Measurement.} Exact match is strict and NQ relevance labels are sparse. Answers were judged by hand only for 100 audited misses, by the author and a second annotator who knew the aims of the study, and their agreement on answer correctness was moderate. The composition test measures the value of evidence availability, not reasoning across passages.
+
+\paragraph{Pre-specification.} The decomposition-based analyses, the ratio variants and the size slopes are post hoc, and multiplicity is controlled within families of tests only. Only the final stage of the study was registered publicly before its data existed; earlier design documents are dated in the repository but were not deposited in a registry.

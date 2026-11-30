@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Software-stack bridge: Qwen2.5-7B-Instruct on the Phase 1 stack (vLLM, AWQ) and on the Phase 4 stack (Ollama, Q4\_K\_M), first 500 NQ generation queries.}
+\label{tab:bridge}
+\begin{tabular}{lccccc}
+\toprule
+Retriever & EM vLLM & EM Ollama & Difference [95\% CI] & $p$ & Same answer \\
+\midrule
+MiniLM-L6 & 0.484 & 0.460 & \ensuremath{-}0.024 [\ensuremath{-}0.048, \ensuremath{-}0.002] & 0.058 & 0.762 \\
+e5-base-v2 & 0.510 & 0.516 & 0.006 [\ensuremath{-}0.018, 0.030] & 0.743 & 0.744 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Exact McNemar test. Same answer: share of identical normalized answers. $T$(e5-base-v2) on these 500 queries: vLLM 0.15 [\ensuremath{-}0.07, 0.35], Ollama 0.32 [0.11, 0.53]. Determinism: rerunning 100 Qwen3-8B prompts gave 97 of 100 identical outputs.}
+\end{table}

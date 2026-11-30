@@ -1,0 +1,63 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{textcomp}
+\usepackage{natbib}
+\setcitestyle{authoryear,round}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{1.5pt plus 0.5pt}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage[section]{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor={blue!60!black},citecolor={blue!60!black},urlcolor={blue!60!black}]{hyperref}
+\usepackage{xurl}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+\input{math_commands.tex}
+\input{numbers}
+\input{numbers_v04}
+\input{numbers_v05}
+\input{numbers_v06}
+\input{numbers_v07}
+\newcommand{\EM}{\mathrm{EM}}
+\newcommand{\Hit}{\mathrm{Hit@5}}
+
+\title{\textbf{Retrieval Gains Are Not Answer Gains:\\ A Frozen-Passage Study of Encoders and Readers in RAG}}
+\author{Muhammad Adeel\\[2pt]
+\small School of Software Engineering, Zhengzhou University, Zhengzhou, China\\
+\small \texttt{muhammadadeel167@stu.zzu.edu.cn}}
+\date{}
+
+\begin{document}
+\maketitle
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_method}
+\input{sections/04_setup}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_limitations}
+\input{sections/08_conclusion}
+
+\section*{Acknowledgments}
+The author thanks the second annotator for the independent labels used in the agreement analysis.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{sections/A_appendix}
+\end{document}

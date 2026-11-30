@@ -1,0 +1,29 @@
+\section{Introduction}\label{sec:intro}
+
+Retrieval-augmented generation (RAG) answers a question in two steps: a retriever selects passages from a corpus, and a language model, the \emph{reader}, writes an answer from them \citep{lewis2020rag,izacard2021fid,ram2023incontext}. Building such a system involves choosing a text embedding model for the retriever, and that choice is usually guided by retrieval benchmarks such as BEIR \citep{thakur2021beir} and MTEB \citep{muennighoff2023mteb}. These benchmarks indicate which encoder retrieves better. They do not indicate how much better the answers become, which is the quantity that justifies the cost: a larger encoder is slower to run over a corpus and adds latency to every query, and if most of its retrieval gain is lost at the reader, a cheaper encoder may serve as well.
+
+The link between retrieval quality and answer quality is known to be loose. Relevance-based retrieval metrics correlate only weakly with downstream RAG performance \citep{salemi2024erag}, passages that look relevant but lack the answer can lower accuracy \citep{cuconasu2024power,amiraz2025distracting}, and readers differ in how they tolerate noisy context \citep{hsia2025ragged}. Correlations, however, tell us whether two metrics rank systems alike, not how many answer points a retrieval point buys. End-to-end comparisons cannot answer the second question cleanly either, because a change of reader changes not only how the evidence is used but also how many questions are answered without it. Whether the value of an encoder upgrade depends on the reader therefore remains unclear.
+
+We address this with a \emph{frozen-passage} design (Figure~\ref{fig:overview}). The passages each retriever returns for each question are stored once and replayed, unchanged, to every reader. The retrieval gain of one encoder over another is then identical for all readers, so any difference between readers in the resulting answer gain reflects the readers alone. We summarize the conversion by a \emph{transfer ratio}, the gain in exact match (EM) per unit gain in Hit@5, and decompose it algebraically into how often a reader is right when retrieval succeeds and when it fails. Because the passages are fixed, the evidence can also be manipulated directly: a \emph{composition test} gives each multi-hop question either one or both of its supporting passages among otherwise identical passages.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figs/fig_overview}}
+\caption{The frozen-passage protocol. Each retriever's top-five passages are stored once per question and replayed unchanged to every reader, so all readers see identical retrieval gains. The transfer ratio $T$ expresses the answer gain per unit of retrieval gain over a baseline encoder. The composition test (right) changes a single passage: the second supporting passage of a multi-hop question replaces one distractor.}
+\label{fig:overview}
+\end{figure}
+
+We apply the protocol to BM25 and six open embedding models on a single-hop dataset, Natural Questions (NQ), and a multi-hop dataset, HotpotQA, with ten open readers of 0.6B--14B parameters from four model families. Three findings stand out.
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Most of a retrieval gain does not reach the answer.} On NQ, a Hit@5 point gained over the baseline encoder bought \ev{T.lnq.R4}--\ev{T.lnq.R3} EM points with 7--8B readers. EM nevertheless ranked the encoders almost exactly as Hit@5 did: retrieval metrics identify the better encoder but overstate the size of its benefit.
+\item \textbf{On single-hop questions, larger readers do not convert much more.} Larger readers answered more questions both with and without the gold passage. The two effects largely offset each other in the ratio, which rose at most modestly with reader size.
+\item \textbf{On multi-hop questions, transfer depends on the reader.} Scored by whether both supporting passages were retrieved, the ratio rose with reader size in two model families (in Qwen3 also under a numeric-precision control), and larger readers gained more when the second supporting passage was supplied.
+\end{itemize}
+
+\noindent Our contributions are as follows.
+\begin{itemize}[leftmargin=1.5em]
+\item A frozen-passage evaluation protocol (Algorithm~\ref{alg:protocol}) that compares readers on identical retrieval gains, with paired intervals and a single-passage composition test, and that runs on a single GPU.
+\item Paired estimates of retrieval-to-answer transfer for six retrievers, two datasets and ten readers, interpreted through an exact decomposition and checked against measurement artifacts with an answer-aware retrieval metric, a full-corpus rerun and a two-annotator audit.
+\item Evidence that the value of an encoder upgrade depends on the reader and on whether the retrieval metric reflects complete evidence, with practical guidance for choosing encoder and reader together.
+\end{itemize}
+Code, prompts, raw reader outputs and the dated study design documents are released with the paper (Appendix~\ref{app:data}).

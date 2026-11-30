@@ -1,0 +1,17 @@
+Dear Editor-in-Chief,
+
+Please consider the enclosed manuscript, "Retrieval Gains Are Not Answer Gains: A Frozen-Passage Study of Encoders and Readers in RAG", for publication as a research article in the Vietnam Journal of Computer Science.
+
+Retrieval-augmented generation (RAG) systems are usually built around the embedding model with the best retrieval benchmark score. This paper measures how much of a retrieval gain actually reaches the answer, using a frozen-passage protocol that replays the same retrieved passages to every language-model reader. This lets readers be compared on identical retrieval gains, and lets multi-hop evidence be changed one passage at a time.
+
+Across BM25, six open embedding models, two question-answering datasets and ten open readers (0.6B-14B parameters), only a small part of each retrieval gain reached the answer on single-hop questions. On multi-hop questions, transfer was higher for larger readers. The protocol runs on a single GPU, and all code, prompts and raw outputs are publicly released. We believe the work fits the journal's scope in artificial intelligence, machine learning and intelligent information systems, and that it offers practitioners a low-cost way to decide whether an encoder upgrade is worth its cost.
+
+The manuscript is original, has not been published previously, and is not under consideration for publication elsewhere. The author has no competing interests to declare, and the research received no specific funding. The use of AI tools is declared in the manuscript, following World Scientific's policy.
+
+Thank you for your consideration.
+
+Sincerely,
+Muhammad Adeel
+School of Software Engineering, Zhengzhou University, Zhengzhou, Henan, China
+Email: muhammadadeel167@stu.zzu.edu.cn
+ORCID: 0009-0006-8541-4422

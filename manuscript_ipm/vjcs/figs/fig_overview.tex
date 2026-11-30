@@ -1,0 +1,33 @@
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt},
+  arr/.style={-{Stealth[length=1.8mm]}, thick},
+  psg/.style={draw, minimum width=0.32cm, minimum height=0.40cm, inner sep=0pt}
+]
+% columns (x in cm)
+\node[box, text width=1.55cm] (q) at (0.85,0) {Questions\\(NQ,\\HotpotQA)};
+\node[box, fill=blue!7, text width=2.05cm] (r1) at (3.55,0.72) {Baseline $R_1$\\MiniLM-L6};
+\node[box, fill=blue!7, text width=2.05cm] (r2) at (3.55,-0.72) {Candidate $R$\\e.g.\ e5-base-v2};
+\node[box, fill=orange!14, text width=1.75cm, minimum height=2.3cm] (st) at (6.35,0) {\textbf{Stored top-5 passage IDs}\\[3pt]frozen once per question};
+\node[box, fill=green!8, text width=1.8cm] (m1) at (9.0,0.85) {Reader 0.6B};
+\node[box, fill=green!8, text width=1.8cm] (m2) at (9.0,0) {Reader 4B};
+\node[box, fill=green!8, text width=1.8cm] (m3) at (9.0,-0.85) {Reader 14B};
+\node[font=\scriptsize, align=center] at (9.0,-1.55) {same passages, prompt\\and decoding for all};
+\node[box, fill=gray!8, text width=2.0cm] (t) at (11.75,0) {$T=\dfrac{\Delta\,\mathrm{EM}}{\Delta\,\mathrm{Hit@5}}$\\[3pt]per reader};
+\draw[arr] (q.east) -- (r1.west);
+\draw[arr] (q.east) -- (r2.west);
+\draw[arr] (r1.east) -- (st.west |- r1.east);
+\draw[arr] (r2.east) -- (st.west |- r2.east);
+\foreach \m in {m1,m2,m3} {\draw[arr] (st.east) -- (\m.west); \draw[arr] (\m.east) -- (t.west);}
+% composition test
+\draw[gray!60, dashed] (13.15,1.5) -- (13.15,-1.75);
+\node[font=\footnotesize\bfseries, anchor=west] at (13.35,1.2) {Composition test};
+\node[font=\scriptsize, anchor=west] at (13.35,0.55) {\textsc{one}};
+\foreach \i/\c in {0/orange!60,1/gray!25,2/gray!25,3/gray!25,4/gray!25}
+  \node[psg, fill=\c] at (14.35+0.38*\i,0.55) {};
+\node[font=\scriptsize, anchor=west] at (13.35,-0.15) {\textsc{both}};
+\foreach \i/\c in {0/orange!60,1/orange!60,2/gray!25,3/gray!25,4/gray!25}
+  \node[psg, fill=\c] at (14.35+0.38*\i,-0.15) {};
+\draw[-{Stealth[length=1.4mm]}, red!70!black, thick] (14.73,0.33) -- (14.73,0.07);
+\node[font=\scriptsize, align=left, anchor=north west] at (13.35,-0.55) {\textcolor{orange!80!black}{$\blacksquare$} supporting passage\\\textcolor{gray!70}{$\blacksquare$} distractor\\$\Delta=\mathrm{EM}(\textsc{both})-\mathrm{EM}(\textsc{one})$};
+\end{tikzpicture}
