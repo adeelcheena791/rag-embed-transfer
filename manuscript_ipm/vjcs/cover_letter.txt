@@ -1,4 +1,4 @@
-Date: [SUBMISSION DATE]
+Date: 7 December 2026
 
 Dear Editor-in-Chief,
 
@@ -8,7 +8,7 @@ Embedding models for retrieval-augmented generation are usually chosen by their 
 
 The study compares BM25, six open embedding models and ten open readers. It therefore fits the journal's stated scope of "evaluations of existing intelligent systems and tools, emphasising comparative studies".
 
-The manuscript is not under consideration for publication elsewhere. [IF A PREPRINT IS POSTED: A preprint of this manuscript is available on arXiv (arXiv:[ARXIV ID]).] The author declares no conflict of interest. The use of AI tools is declared in the manuscript.
+The manuscript is not under consideration for publication elsewhere. The author declares no conflict of interest. The use of AI tools is declared in the manuscript.
 
 Sincerely,
 Muhammad Adeel
