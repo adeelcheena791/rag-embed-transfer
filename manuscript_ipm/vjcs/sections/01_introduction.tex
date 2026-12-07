@@ -13,12 +13,7 @@ We address this with a \emph{frozen-passage} design (Figure~\ref{fig:overview}).
 \label{fig:overview}
 \end{figure}
 
-We apply the protocol to BM25 and six open embedding models on a single-hop dataset, Natural Questions (NQ), and a multi-hop dataset, HotpotQA, with ten open readers of 0.6B--14B parameters from four model families. Three findings stand out.
-\begin{itemlist}
-\item \textbf{Most of a retrieval gain does not reach the answer.} On NQ, a Hit@5 point gained over the baseline encoder bought \ev{T.lnq.R4}--\ev{T.lnq.R3} EM points with 7--8B readers. EM nevertheless ranked the encoders almost exactly as Hit@5 did: retrieval metrics identify the better encoder but overstate the size of its benefit.
-\item \textbf{On single-hop questions, larger readers do not convert much more.} Larger readers answered more questions both with and without the gold passage. The two effects largely offset each other in the ratio, which rose at most modestly with reader size.
-\item \textbf{On multi-hop questions, transfer depends on the reader.} Scored by whether both supporting passages were retrieved, the ratio rose with reader size in two model families (in Qwen3 also under a numeric-precision control), and larger readers gained more when the second supporting passage was supplied.
-\end{itemlist}
+We apply the protocol to BM25 and six open embedding models on a single-hop dataset, Natural Questions (NQ), and a multi-hop dataset, HotpotQA, with ten open readers of 0.6B--14B parameters from four model families. Three findings stand out. First, most of a retrieval gain does not reach the answer. On NQ, a Hit@5 point gained over the baseline encoder bought \ev{T.lnq.R4}--\ev{T.lnq.R3} EM points with 7--8B readers, although EM ranked the encoders almost exactly as Hit@5 did; retrieval metrics thus identify the better encoder but overstate the size of its benefit. Second, on single-hop questions larger readers do not convert much more. They answered more questions both with and without the gold passage, and the two effects largely offset each other in the ratio, which rose at most modestly with reader size. Third, on multi-hop questions transfer depends on the reader. Scored by whether both supporting passages were retrieved, the ratio rose with reader size in two model families (in Qwen3 also under a numeric-precision control), and larger readers gained more when the second supporting passage was supplied.
 
 \noindent Our contributions are as follows.
 \begin{itemlist}
