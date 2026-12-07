@@ -3,6 +3,7 @@
 \footnotesize
 \caption{Quantization control (Phase~5, Part~Q). Pooled transfer ratio $\bar T$ of Eq.~(\ref{eq:pooled}) (five dense encoders, all queries) of the same Qwen3 weights at 4-bit (Phase~4) and at higher precision, with 95\% bootstrap intervals; ``difference'' is the paired difference higher $-$ 4-bit.}
 \label{tab:precision}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{llccc}
 \toprule
 Reader & Precision & NQ, Hit@5 & HotpotQA, Hit@5 & HotpotQA, Both@5 \\
@@ -21,5 +22,6 @@ Qwen3-8B & 4-bit & 0.25 [0.13, 0.37] & 0.74 [0.62, 0.88] & 0.32 [0.27, 0.37] \\
 \multicolumn{2}{l}{8B $-$ 1.7B, higher precision (Q5)} & +0.10 [\ensuremath{-}0.04, 0.24] & +0.19 [0.08, 0.31] & +0.08 [0.03, 0.13] \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \par\smallskip\parbox{\linewidth}{\footnotesize Higher precision: Qwen3-1.7B in 16 bits, Qwen3-4B and Qwen3-8B in 8 bits (Q8\_0). Share of identical normalized answers between precisions: 1.7B 0.63, 4B 0.74, 8B 0.80 (34,040 items each). Q5 reading (pre-specified in the Phase~5 design, OSF registration): NQ, Hit@5: no change detected; HotpotQA, Hit@5: rises; HotpotQA, Both@5: rises.}
 \end{table}

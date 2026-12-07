@@ -4,6 +4,7 @@
 \setlength{\tabcolsep}{3pt}
 \caption{Post hoc variants of the pooled ratio $\bar T$ (five dense encoders against MiniLM-L6, all queries), with 95\% bootstrap intervals. Answer-aware: AHit@5 (a reference answer string in the top five passages) in the denominator, NQ. Headroom-normalized: $\bar T$ divided by the reader's EM with gold passages. Closed-book failures: $\bar T$ on the questions the reader answered wrongly without passages. Phase~2 readers (Qwen2.5, Llama-3.1) have no closed-book run on the Phase~4 stack.}
 \label{tab:variants}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lccccc}
 \toprule
  & Answer-aware & \multicolumn{2}{c}{Headroom-normalized} & \multicolumn{2}{c}{Closed-book failures} \\
@@ -22,5 +23,6 @@ Qwen3 8B $-$ 1.7B & +0.07 [\ensuremath{-}0.12, 0.25] & +0.05 [\ensuremath{-}0.22
 Gemma~3 4B $-$ 1B & +0.13 [\ensuremath{-}0.08, 0.34] & +0.22 [\ensuremath{-}0.12, 0.57] & +0.20 [0.07, 0.33] & -- & -- \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \par\smallskip\parbox{\linewidth}{\footnotesize Number of closed-book failures, NQ / HotpotQA: Qwen3-1.7B 2,103 / 1,802; Qwen3-4B 2,011 / 1,741; Qwen3-8B 1,878 / 1,641; Gemma 3 1B 2,108 / 1,808; Gemma 3 4B 2,088 / 1,840. Summed Hit@5 gain of the five dense encoders on NQ: 0.54; AHit@5: 0.42. Not pre-specified.}
 \end{table}

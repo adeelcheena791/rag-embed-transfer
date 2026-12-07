@@ -3,6 +3,7 @@
 \small
 \caption{Retrieval quality on the generation questions (300,000-passage sub-corpora, exact search). Both@5: both supporting passages in the top five.}
 \label{tab:retrieval-main}
+\begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{lrcccc}
 \toprule
  & & \multicolumn{2}{c}{NQ (2,255)} & \multicolumn{2}{c}{HotpotQA (2,000)} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}
@@ -17,4 +18,5 @@ e5-base-v2 & 109M & \textbf{0.816} & \textbf{0.667} & 0.951 & 0.544 \\
 Qwen3-Emb-0.6B & 596M & 0.744 & 0.600 & 0.945 & 0.444 \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 \end{table}
