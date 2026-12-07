@@ -13,6 +13,13 @@
 \usepackage[super,sort,compress]{cite}
 % Submission copy: drop the template's draft date line and crop marks (the class prints them on every page)
 \makeatletter\let\trimmarks\relax\makeatother
+% Submission copy: page = the journal's trim size, text block centred with equal left/right margins
+\makeatletter
+\setlength\oddsidemargin{\dimexpr(\trimwidth-\textwidth)/2\relax}
+\setlength\evensidemargin{\oddsidemargin}
+\hoffset=-1in \voffset=-1in
+\pdfpagewidth=\trimwidth \pdfpageheight=\trimheight
+\makeatother
 \makeatletter\renewcommand\paragraph[1]{\par\addvspace{6pt}\noindent\textbf{#1}\enspace\ignorespaces}\makeatother
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \input{math_commands.tex}
@@ -24,7 +31,7 @@
 
 \begin{document}
 
-\markboth{M. Adeel}{Retrieval Gains Are Not Answer Gains}
+\markboth{Retrieval Gains Are Not Answer Gains}{Retrieval Gains Are Not Answer Gains}
 
 % \catchline{}{}{}{}{}  % journal header omitted in the submission copy; added by the publisher
 
